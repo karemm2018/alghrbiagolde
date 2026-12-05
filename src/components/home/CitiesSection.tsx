@@ -76,7 +76,7 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
           <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-extrabold text-text-primary mb-3 liquid-gold-heading">
             اختر وجهتك المفضلة في المملكة
           </motion.h2>
-          <motion.p variants={fadeUpVariants} className="text-xs sm:text-sm text-text-secondary max-w-xl mx-auto">
+          <motion.p variants={fadeUpVariants} className="text-[max(1rem,16px)] text-text-secondary max-w-xl mx-auto">
             نساعدك على امتلاك منزل أحلامك في أرقى أحياء المدن الرئيسية
           </motion.p>
         </motion.div>

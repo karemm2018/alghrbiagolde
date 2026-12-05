@@ -132,7 +132,7 @@ export default function ContactFormSection() {
             <div className="h-[2px] w-12 bg-gold-primary"></div>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold text-white leading-tight font-el-messiri">أبق على اتصال</h2>
-          <p className="text-xs sm:text-sm text-text-secondary leading-relaxed max-w-xl mx-auto font-el-messiri">
+          <p className="text-[max(1rem,16px)] text-text-secondary leading-relaxed max-w-xl mx-auto font-el-messiri">
             تمتلك شركتنا العقارية عدداً من القوائم الفاخرة والحصرية المثالية للعملاء الراغبين في التملك أو الاستثمار.
           </p>
         </div>
