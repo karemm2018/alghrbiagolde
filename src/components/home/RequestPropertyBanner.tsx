@@ -25,7 +25,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
       {/* Light Background Divider */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] -skew-y-2 origin-top-right border-y border-border-gold/25 z-0 shadow-inner"></div>
 
-      <div className="relative w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-6 sm:px-8 z-10 flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16 lg:gap-16">
+      <div className="relative w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8 z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-12">
 
         {/* Text Column */}
         <motion.div
@@ -36,9 +36,9 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             hidden: {},
             visible: { transition: { staggerChildren: 0.12 } }
           }}
-          className="flex-[0.5] w-full md:w-[35%] text-center md:text-start space-y-6 z-10 flex flex-col items-center md:items-start"
+          className="md:col-span-5 w-full text-center md:text-start space-y-6 z-10 flex flex-col items-center md:items-start"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-extrabold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
+          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-extrabold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
             خدمة اطلب عقارك المتميزة
           </motion.span>
           <motion.h2 variants={fadeUpVariants} className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-bg-midnight mb-2 liquid-gold-heading">
@@ -47,13 +47,13 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
 
           {/* Calligraphy Brush stroke style text */}
           <motion.div
-            initial={{ scale: shouldReduceMotion ? 1 : 1.8, opacity: 0 }}
+            initial={{ scale: shouldReduceMotion ? 1 : 1.15, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{
               type: "spring",
-              stiffness: 35,
-              damping: 16,
+              stiffness: 45,
+              damping: 18,
               delay: 0.1
             }}
             className="relative inline-block"
@@ -73,7 +73,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             </span>
           </motion.div>
 
-          <motion.p variants={fadeUpVariants} className="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed mt-4">
+          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 max-w-lg leading-relaxed mt-4">
             لا داعي للبحث الطويل والمجهد. حدد مواصفات منزلك أو استثمارك العقاري وسيقوم مستشارونا الماليون والعقاريون بتوفير أفضل الفرص المتوافقة مع تطلعاتك.
           </motion.p>
 
@@ -81,32 +81,33 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="py-3.5 px-12 text-xs sm:text-sm font-extrabold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 min-h-[2.75rem]"
+              className="py-3.5 px-12 text-base font-extrabold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 min-h-[2.75rem]"
             >
               اطلب الآن
             </button>
           </motion.div>
         </motion.div>
 
-        {/* Image Column */}
+        {/* Image Column — Balanced flush against end edge to mirror start text margin */}
         <motion.div
-          initial={{ scale: shouldReduceMotion ? 1 : 1.4, opacity: 0 }}
+          initial={{ scale: shouldReduceMotion ? 1 : 1.08, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{
             type: "spring",
-            stiffness: 28,
+            stiffness: 38,
             damping: 18,
-            delay: 0.3
+            delay: 0.15
           }}
-          className="flex-none md:flex-[1.3] w-full md:w-[65%] h-[17.5rem] sm:h-[23.75rem] md:h-[35rem] lg:h-[40rem] relative z-10 group bg-transparent"
+          className="md:col-span-7 w-full aspect-[594/362] relative z-10 group bg-transparent"
         >
           <Image
             src="/projects/villa_3d_render.webp"
             alt="تصميم ثلاثي الأبعاد لفيلا فخمة"
             fill
-            sizes="(max-width: 768px) 100vw, 60vw"
-            className="object-contain transition-transform duration-[6000ms] ease-luxury group-hover:translate-y-[-10px] group-hover:scale-105"
+            loading="eager"
+            sizes="(max-width: 768px) 100vw, 55vw"
+            className="object-contain object-center md:object-left transition-transform duration-[6000ms] ease-luxury group-hover:translate-y-[-10px] group-hover:scale-105"
           />
         </motion.div>
       </div>

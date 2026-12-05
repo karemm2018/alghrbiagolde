@@ -486,15 +486,15 @@ body {
 }
 
 /* 2. Low-Res Readability Floor on 1024x600 / 1366x768:
- * While layout containers, cards, and headings shrink to 60%-64% on 1024px screens,
- * protect small body and metadata text from dropping below crisp 1dpr legibility (12px / 11px).
+ * Scoped to explicit utility classes (not bare p/small) so Tailwind text-base (1rem / 16px)
+ * and other component typography utilities are never overridden by unlayered rules.
  */
 @media (min-width: 64rem) and (max-width: 86rem) {
-  .pf-type-body, p {
-    font-size: max(var(--pf-type-body, 0.9375rem), 12px);
+  .pf-type-body {
+    font-size: max(var(--pf-type-body, 1rem), 14px);
   }
-  .pf-type-caption, .pf-type-micro, small {
-    font-size: max(var(--pf-type-caption, 0.8125rem), 11px);
+  .pf-type-caption, .pf-type-micro {
+    font-size: max(var(--pf-type-caption, 0.875rem), 12px);
   }
 }
 

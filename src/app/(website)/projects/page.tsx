@@ -9,6 +9,7 @@ import { PROJECTS, Project } from '@/lib/mockData';
 import { getProjectsListAdmin } from '@/app/actions/properties';
 import { normalizeProject } from '@/lib/normalizers';
 import CustomSelect from '@/components/ui/CustomSelect';
+import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import { useInquiryStore } from '@/store/useInquiryStore';
 import {
   Search,
@@ -89,7 +90,8 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
                 <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" />
                 <span>{project.location.city} • {project.location.district}</span>
               </div>
-              <Link href={`/projects/${project.slug}`}>
+              <Link href={`/projects/${project.slug}`} className="flex items-center gap-1.5 group/title">
+                <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
                 <h3 className="text-base sm:text-lg font-extrabold text-white leading-tight font-el-messiri group-hover:text-gold-primary transition-colors">
                   {project.name}
                 </h3>
@@ -97,8 +99,10 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
             </div>
             <div className="text-right lg:text-left">
               <span className="text-[9px] text-text-muted block mb-0.5">نطاق الأسعار</span>
-              <span className="text-lg sm:text-xl font-extrabold text-gold-primary font-el-messiri">
-                {formatPrice(project.priceRange.min)} - {formatPrice(project.priceRange.max)}
+              <span className="text-lg sm:text-xl font-extrabold text-gold-primary font-el-messiri inline-flex items-center gap-1.5 flex-wrap">
+                <PriceDisplay amount={project.priceRange.min} />
+                <span>-</span>
+                <PriceDisplay amount={project.priceRange.max} />
               </span>
             </div>
           </div>
@@ -225,8 +229,9 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
             <span>{project.location.city} • {project.location.district}</span>
           </div>
 
-          <Link href={`/projects/${project.slug}`}>
-            <h3 className="text-lg font-extrabold text-white mb-2 leading-tight font-el-messiri group-hover:text-gold-primary transition-colors">
+          <Link href={`/projects/${project.slug}`} className="flex items-center gap-1.5 mb-2">
+            <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
+            <h3 className="text-lg font-extrabold text-white leading-tight font-el-messiri group-hover:text-gold-primary transition-colors">
               {project.name}
             </h3>
           </Link>
@@ -253,7 +258,7 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
             <div className="text-right min-w-0">
               <span className="text-[9px] text-text-muted block">تبدأ الأسعار من</span>
               <span className="text-xs sm:text-sm lg:text-base font-extrabold text-gold-primary font-el-messiri whitespace-nowrap">
-                {formatPrice(project.priceRange.min)}
+                <PriceDisplay amount={project.priceRange.min} />
               </span>
             </div>
             
@@ -932,7 +937,11 @@ export default function ProjectsPage() {
 
                             {/* Price */}
                             <td className="py-3 px-5 font-bold text-gold-primary text-xs sm:text-sm font-el-messiri border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-right whitespace-nowrap">
-                              {formatPriceRange(project.priceRange.min, project.priceRange.max)}
+                              <span className="inline-flex items-center gap-1.5">
+                                <PriceDisplay amount={project.priceRange.min} />
+                                <span>-</span>
+                                <PriceDisplay amount={project.priceRange.max} />
+                              </span>
                             </td>
 
                             {/* Actions */}

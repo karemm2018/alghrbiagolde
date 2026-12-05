@@ -4,12 +4,9 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { MapPin, Download, ArrowLeft } from 'lucide-react';
+import { MapPin, Download, ArrowLeft, Building2, Layers, Calendar, Tag, CheckCircle2, Compass } from 'lucide-react';
 import { Project } from '@/lib/mockData';
-
-const formatPrice = (price: number) => {
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(price) + ' ر.س';
-};
+import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 
 function FeaturedProjectCard({ project }: { project: Project }) {
   return (
@@ -42,7 +39,7 @@ function FeaturedProjectCard({ project }: { project: Project }) {
         <div className="order-2 lg:order-1 lg:col-span-5 p-6 sm:p-8 md:p-10 flex flex-col justify-between text-start">
           <div>
             <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-gold-primary font-el-messiri">
-              <span className="w-2 h-2 rounded-full bg-gold-primary"></span>
+              <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
               <span>{project.tagline}</span>
             </div>
 
@@ -64,38 +61,54 @@ function FeaturedProjectCard({ project }: { project: Project }) {
             <div className="grid grid-cols-2 gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/5 mb-6 text-xs text-text-secondary">
               <div className="min-w-0">
                 <span className="block text-text-muted mb-1 text-[10px] sm:text-xs uppercase tracking-wider">تاريخ التسليم</span>
-                <span className="font-bold text-text-primary text-xs sm:text-sm">{project.specs.completionDate}</span>
+                <div className="flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+                  <span className="font-bold text-text-primary text-xs sm:text-sm truncate">{project.specs.completionDate}</span>
+                </div>
               </div>
               <div className="min-w-0">
                 <span className="block text-text-muted mb-1 text-[10px] sm:text-xs uppercase tracking-wider">إجمالي الوحدات</span>
-                <span className="font-bold text-text-primary font-mono text-xs sm:text-sm">{project.specs.totalUnits} وحدة</span>
+                <div className="flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+                  <span className="font-bold text-text-primary font-mono text-xs sm:text-sm truncate">{project.specs.totalUnits} وحدة</span>
+                </div>
               </div>
               <div className="min-w-0">
                 <span className="block text-text-muted mb-1 text-[10px] sm:text-xs uppercase tracking-wider">نطاق الأسعار</span>
-                <span className="font-bold text-gold-primary font-mono text-xs sm:text-sm truncate block">تبدأ من {formatPrice(project.priceRange.min)}</span>
+                <div className="flex items-center gap-1.5">
+                  <Tag className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+                  <span className="font-bold text-gold-primary font-mono text-xs sm:text-sm inline-flex items-center gap-1 flex-wrap">
+                    <span>تبدأ من</span>
+                    <PriceDisplay amount={project.priceRange.min} />
+                  </span>
+                </div>
               </div>
               <div className="min-w-0">
                 <span className="block text-text-muted mb-1 text-[10px] sm:text-xs uppercase tracking-wider">الوحدات المتاحة</span>
-                <span className="font-bold text-status-available font-mono text-xs sm:text-sm">{project.specs.availableUnits} وحدة</span>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-status-available shrink-0" aria-hidden="true" />
+                  <span className="font-bold text-status-available font-mono text-xs sm:text-sm truncate">{project.specs.availableUnits} وحدة</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col 2xl:flex-row gap-3 pt-2 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-2 w-full">
             <a
               href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
               target={project.brochureUrl ? "_blank" : undefined}
               rel={project.brochureUrl ? "noopener noreferrer" : undefined}
               download={!project.brochureUrl}
-              className="w-full 2xl:flex-1 py-3.5 px-4 sm:px-6 text-xs sm:text-sm font-extrabold btn-premium-gold flex items-center justify-center text-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
+              className="w-full py-2.5 px-3 text-[11px] sm:text-xs font-extrabold btn-premium-gold flex items-center justify-center text-center gap-1.5 whitespace-nowrap cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
             >
-              <Download className="w-4 h-4 shrink-0" />
+              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>تحميل البروفايل (PDF)</span>
             </a>
             <Link
               href={`/projects/${project.slug}`}
-              className="w-full 2xl:flex-1 py-3.5 px-4 sm:px-6 text-xs sm:text-sm font-extrabold btn-premium-glass flex items-center justify-center text-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
+              className="w-full py-2.5 px-3 text-[11px] sm:text-xs font-extrabold btn-premium-glass flex items-center justify-center text-center gap-1.5 whitespace-nowrap cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
             >
+              <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>استعرض المشروع</span>
             </Link>
           </div>
@@ -127,28 +140,35 @@ function SimplifiedProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="p-4 sm:p-5 flex flex-col flex-1 text-start">
-        <Link href={`/projects/${project.slug}`}>
-          <h4 className="text-xs sm:text-sm font-extrabold text-text-primary line-clamp-1 mb-2 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
+        <Link href={`/projects/${project.slug}`} className="flex items-center gap-1.5 mb-2 group/title">
+          <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
+          <h4 className="text-xs sm:text-sm font-extrabold text-text-primary line-clamp-1 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
             {project.name}
           </h4>
         </Link>
 
-        <div className="flex items-center gap-1 text-xs text-text-muted mb-3 font-el-messiri">
+        <div className="flex items-center gap-1.5 text-xs text-text-muted mb-3 font-el-messiri">
           <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" />
           <span className="line-clamp-1">{project.location.district}، {project.location.city}</span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-text-secondary border-t border-white/5 pt-2 mb-4 font-el-messiri">
-          <span className="font-semibold">{project.specs.totalUnits} وحدة</span>
-          <span className="w-1 h-1 rounded-full bg-white/20"></span>
-          <span className="font-mono">{project.specs.completionDate}</span>
+        <div className="flex items-center gap-3 text-xs text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
+          <span className="inline-flex items-center gap-1.5 font-semibold">
+            <Layers className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+            <span>{project.specs.totalUnits} وحدة</span>
+          </span>
+          <span className="w-px h-3.5 bg-white/15" aria-hidden="true"></span>
+          <span className="inline-flex items-center gap-1.5 font-mono">
+            <Calendar className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+            <span>{project.specs.completionDate}</span>
+          </span>
         </div>
 
         <div className="mt-auto pt-2 border-t border-white/5 flex items-center justify-between gap-2">
           <div>
             <p className="text-xs text-text-muted font-el-messiri">يبدأ من</p>
             <p className="text-xs sm:text-sm font-extrabold text-gold-primary font-el-messiri font-mono">
-              {formatPrice(project.priceRange.min)}
+              <PriceDisplay amount={project.priceRange.min} />
             </p>
           </div>
 
@@ -307,7 +327,12 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
                       </span>
                     </td>
                     <td className="py-3 px-5 font-bold text-gold-primary font-mono border-x border-border-gold/10 text-start whitespace-nowrap">
-                      من {project.priceRange.min.toLocaleString()} إلى {project.priceRange.max.toLocaleString()} ر.س
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>من</span>
+                        <PriceDisplay amount={project.priceRange.min} />
+                        <span>إلى</span>
+                        <PriceDisplay amount={project.priceRange.max} />
+                      </span>
                     </td>
                     <td className="py-3 px-5 text-center border-x border-border-gold/10">
                       <div className="flex items-center justify-center gap-2">

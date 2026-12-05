@@ -16,6 +16,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { getProjectsListAdmin, deleteProject } from '@/app/actions/properties';
+import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 
 const STATUS_LABELS: Record<string, { label: string; class: string }> = {
   under_construction: { label: 'تحت الإنشاء', class: 'neu-badge-warning neu-badge-dot' },
@@ -145,9 +146,8 @@ export default function ProjectsPage() {
                       </div>
                       <div>
                         <span className="text-[var(--neu-gold)] font-bold">
-                          {minPrice ? minPrice.toLocaleString('en-US') : '0'}
+                          <PriceDisplay amount={minPrice || 0} />
                         </span>
-                        <span className="text-xs text-[var(--neu-text-muted)] ms-1">ر.س</span>
                       </div>
                     </div>
 

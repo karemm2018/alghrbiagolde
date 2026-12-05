@@ -10,6 +10,7 @@ import { getPropertiesListAdmin } from '@/app/actions/properties';
 import { normalizeProperty } from '@/lib/normalizers';
 import PropertyCard from '@/components/property/PropertyCard';
 import CustomSelect from '@/components/ui/CustomSelect';
+import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import { useInquiryStore } from '@/store/useInquiryStore';
 import {
   Search,
@@ -85,7 +86,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
           <div className="flex flex-wrap justify-between items-start gap-4 mb-3">
             <div>
               <div className="flex items-center gap-1.5 mb-1.5 text-xs text-text-muted">
-                <span className="w-1.5 h-1.5 rounded-full bg-gold-primary"></span>
+                <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
                 <span>{property.project.name}</span>
               </div>
               <h3 className="text-base sm:text-lg font-extrabold text-white leading-tight font-el-messiri group-hover:text-gold-primary transition-colors">
@@ -95,11 +96,11 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
             <div className="text-right lg:text-left">
               <span className="text-[9px] text-text-muted block mb-0.5">السعر الإجمالي</span>
               <span className="text-lg sm:text-xl font-extrabold text-gold-primary font-el-messiri">
-                {formatPrice(property.pricing.price)}
+                <PriceDisplay amount={property.pricing.price} />
               </span>
               {property.pricing.pricePerMeter > 0 && (
-                <span className="block text-[10px] text-text-secondary mt-0.5 font-mono">
-                  ({formatPrice(property.pricing.pricePerMeter)} / م²)
+                <span className="flex items-center justify-end gap-1 text-[10px] text-text-secondary mt-0.5 font-mono">
+                  (<PriceDisplay amount={property.pricing.pricePerMeter} /> / م²)
                 </span>
               )}
             </div>
@@ -1043,7 +1044,7 @@ export default function PropertiesPage() {
 
                               {/* Price */}
                               <td className="py-3 px-5 font-bold text-gold-primary font-mono border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-right whitespace-nowrap">
-                                {new Intl.NumberFormat('en-US').format(property.pricing.price)} ر.س
+                                <PriceDisplay amount={property.pricing.price} />
                               </td>
 
                               {/* Details button */}

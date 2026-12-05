@@ -19,6 +19,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { getPropertiesListAdmin, deleteProperty } from '@/app/actions/properties';
+import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 
 const STATUS_LABELS: Record<string, { label: string; class: string }> = {
   available: { label: 'متاح', class: 'neu-badge-success neu-badge-dot' },
@@ -213,9 +214,8 @@ export default function PropertiesPage() {
                         </td>
                         <td className="hidden sm:table-cell">
                           <span className="font-semibold text-[var(--neu-gold)]">
-                            {priceVal ? priceVal.toLocaleString('en-US') : '0'}
+                            <PriceDisplay amount={priceVal || 0} />
                           </span>
-                          <span className="text-xs text-[var(--neu-text-muted)] ms-1">ر.س</span>
                         </td>
                         <td className="hidden lg:table-cell">
                           <span className="text-sm text-[var(--neu-text-secondary)]">
@@ -319,7 +319,7 @@ export default function PropertiesPage() {
                       <div>
                         <span className="text-[10px] text-[var(--neu-text-muted)] block">السعر</span>
                         <span className="font-extrabold text-[var(--neu-gold)]">
-                          {priceVal ? priceVal.toLocaleString('en-US') : '0'} ر.س
+                          <PriceDisplay amount={priceVal || 0} />
                         </span>
                       </div>
                       <div>

@@ -6,7 +6,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Property } from '@/lib/mockData';
-import { Bed, Bath, Ruler, MapPin, ArrowLeft } from 'lucide-react';
+import { Bed, Bath, Ruler, MapPin, ArrowLeft, Building2 } from 'lucide-react';
+import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 
 interface PropertyCardProps {
   property: Property;
@@ -35,13 +36,6 @@ const itemVariants = {
 };
 
 export default function PropertyCard({ property }: PropertyCardProps) {
-  // Format currency with English numerals
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-US', {
-      maximumFractionDigits: 0,
-    }).format(price) + ' ر.س';
-  };
-
   // Format area with English numerals
   const formatArea = (area: number) => {
     return `${new Intl.NumberFormat('en-US').format(area)} م²`;
@@ -129,7 +123,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
 
         {/* Premium Image with slow pan/scale effect on hover */}
         <Image 
-          src={getPropertyImage(property.type)} 
+          src={property.media.thumbnail || getPropertyImage(property.type)} 
           alt={property.title}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
@@ -141,9 +135,9 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       <div className="flex flex-col flex-1 p-3.5 sm:p-4 text-right justify-between min-w-0">
         <div>
           {/* Project Name */}
-          <motion.div variants={itemVariants} className="flex items-center gap-1 mb-1 text-[11px] font-semibold text-text-muted">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold-primary"></span>
-            <span>{property.project.name}</span>
+          <motion.div variants={itemVariants} className="flex items-center gap-1.5 mb-1 text-[11px] font-semibold text-text-muted">
+            <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+            <span className="line-clamp-1">{property.project.name}</span>
           </motion.div>
 
           {/* Title */}
@@ -182,7 +176,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           <div className="text-right min-w-0">
             <span className="text-[9px] text-text-muted block leading-none mb-1">السعر الإجمالي</span>
             <span className="text-xs sm:text-sm lg:text-base font-extrabold text-gold-primary font-el-messiri whitespace-nowrap leading-none block">
-              {formatPrice(property.pricing.price)}
+              <PriceDisplay amount={property.pricing.price} />
             </span>
           </div>
           <Link

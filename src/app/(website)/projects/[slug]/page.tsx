@@ -14,6 +14,7 @@ import MediaGallery from '@/components/ui/MediaGallery';
 import { ProjectSidebarInquiry } from '@/components/property/ProjectActions';
 import UnitsCarousel from '@/components/property/UnitsCarousel';
 import FloorPlansSection from '@/components/property/FloorPlansSection';
+import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import {
   Building2,
   MapPin,
@@ -173,11 +174,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <span className="text-[10px] text-text-muted block mb-1">نطاق أسعار وحدات المشروع السكنية</span>
               <h2 className="text-xl sm:text-2xl font-bold text-gold-primary font-el-messiri leading-tight">
                 <span className="font-sans text-xs block text-text-secondary font-normal mb-1">تبدأ من:</span>
-                <span className="font-sans text-3xl font-bold">{formatPrice(project.priceRange.min)}</span>
+                <span className="font-sans text-3xl font-bold"><PriceDisplay amount={project.priceRange.min} /></span>
                 {project.priceRange.max > project.priceRange.min && (
                   <>
                     <span className="mx-2 text-text-muted text-sm font-normal">إلى</span>
-                    <span className="font-sans text-3xl font-bold block mt-1">{formatPrice(project.priceRange.max)}</span>
+                    <span className="font-sans text-3xl font-bold block mt-1"><PriceDisplay amount={project.priceRange.max} /></span>
                   </>
                 )}
               </h2>

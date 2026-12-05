@@ -3,7 +3,8 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Phone, Mail, MapPin, MessageCircle, Instagram, Linkedin, Facebook, Youtube } from 'lucide-react';
+import Link from 'next/link';
+import { Phone, Mail, MapPin, Building2, ArrowUpLeft, Home, Building, Layers, Info, PhoneCall, Instagram, Linkedin, Facebook, Youtube } from 'lucide-react';
 import { useInquiryStore } from '../../store/useInquiryStore';
 
 export default function Footer() {
@@ -21,7 +22,7 @@ export default function Footer() {
 
       <div className="relative w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8 z-10">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 text-right">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 mb-16 text-right">
 
           {/* Column 1: Brand & Credentials */}
           <div className="flex flex-col space-y-6">
@@ -36,16 +37,16 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <h4 className="text-md font-extrabold text-white leading-tight font-el-messiri">
+                <h4 className="text-xl font-extrabold text-white leading-tight font-el-messiri">
                   الغربية الذهبية
                 </h4>
-                <p className="text-[8px] text-white/80 tracking-[0.2em] font-serif uppercase font-medium mt-1">
+                <p className="text-xs text-white/80 tracking-[0.2em] font-serif uppercase font-medium mt-1">
                   GOLDEN WESTERN
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed font-el-messiri">
+            <p className="text-base text-slate-300 leading-relaxed font-el-messiri">
               أرقى المجمعات السكنية والفلل الفاخرة في المملكة العربية السعودية. نجسّد الفخامة في كل تفصيل إنشائي وتصميمي لنقدم تجربة عيش تليق بتطلعات عملائنا.
             </p>
 
@@ -54,8 +55,8 @@ export default function Footer() {
               {/* License Row */}
               <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 shadow-sm hover:border-gold-primary/50 transition-all duration-300">
                 <div className="text-right">
-                  <span className="block text-[8px] text-slate-500">الترخيص العقاري (فال)</span>
-                  <span className="block text-[11px] font-bold text-slate-800 font-mono">1200021665</span>
+                  <span className="block text-xs text-slate-500">الترخيص العقاري (فال)</span>
+                  <span className="block text-sm font-bold text-slate-800 font-mono">1200021665</span>
                 </div>
                 <div className="relative w-11 h-11 flex items-center justify-center shrink-0">
                   <Image
@@ -71,8 +72,8 @@ export default function Footer() {
               {/* Rega Card */}
               <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 shadow-sm hover:border-gold-primary/50 transition-all duration-300">
                 <div className="text-right">
-                  <span className="block text-[8px] text-slate-500">الهيئة العامة للعقار</span>
-                  <span className="block text-[11px] font-bold text-slate-800 font-mono">الترخيص: 1100018593</span>
+                  <span className="block text-xs text-slate-500">الهيئة العامة للعقار</span>
+                  <span className="block text-sm font-bold text-slate-800 font-mono">الترخيص: 1100018593</span>
                 </div>
                 <div className="relative w-18 h-10 flex items-center justify-center shrink-0">
                   <Image
@@ -89,60 +90,87 @@ export default function Footer() {
 
           {/* Column 2: Quick Links */}
           <div className="flex flex-col space-y-5">
-            <h3 className="text-sm font-bold text-white border-r-2 border-gold-primary pr-3 leading-none font-el-messiri">روابط سريعة</h3>
-            <ul className="space-y-3 text-xs text-slate-300">
-              <li><a href="/" className="hover:text-gold-primary hover:ps-1 transition-all duration-300 block">الرئيسية</a></li>
-              <li><a href="/#listings-section" className="hover:text-gold-primary hover:ps-1 transition-all duration-300 block">الوحدات العقارية المعروضة</a></li>
-              <li><a href="/#projects-section" className="hover:text-gold-primary hover:ps-1 transition-all duration-300 block">مشاريعنا المميزة</a></li>
-              <li><a href="/#about-section" className="hover:text-gold-primary hover:ps-1 transition-all duration-300 block">لماذا الغربية الذهبية؟</a></li>
-              <li><a href="/#contact-section" className="hover:text-gold-primary hover:ps-1 transition-all duration-300 block">اتصل بنا</a></li>
+            <h3 className="text-lg font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">روابط سريعة</h3>
+            <ul className="space-y-2.5 text-base text-slate-200">
+              {[
+                { href: '/', label: 'الرئيسية', Icon: Home },
+                { href: '/properties', label: 'الوحدات العقارية المعروضة', Icon: Building },
+                { href: '/projects', label: 'مشاريعنا المميزة', Icon: Layers },
+                { href: '/about', label: 'لماذا الغربية الذهبية؟', Icon: Info },
+                { href: '/contact', label: 'اتصل بنا', Icon: PhoneCall },
+              ].map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="group flex items-center justify-between gap-1.5 px-2.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold-primary/50 hover:bg-gold-primary/[0.09] text-slate-100 hover:text-gold-light transition-all duration-300 font-el-messiri"
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <Icon className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
+                      <span className="leading-snug">{label}</span>
+                    </span>
+                    <ArrowUpLeft className="w-4 h-4 text-gold-primary/75 group-hover:text-gold-primary group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Column 3: Featured Projects */}
           <div className="flex flex-col space-y-5">
-            <h3 className="text-sm font-bold text-white border-r-2 border-gold-primary pr-3 leading-none font-el-messiri">مشاريعنا الفاخرة</h3>
-            <ul className="space-y-3.5 text-xs text-slate-300">
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-status-available"></span>
-                <a href="/#projects-section" className="hover:text-gold-primary transition-colors duration-200 font-el-messiri">مجمع أبو هايل نورت (متاح)</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-status-available"></span>
-                <a href="/#projects-section" className="hover:text-gold-primary transition-colors duration-200 font-el-messiri">فيلا مخطط السعيد (متاح)</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-status-soon"></span>
-                <a href="/#projects-section" className="hover:text-gold-primary transition-colors duration-200 font-el-messiri">ملحق روف أمل ستارز (قريباً)</a>
-              </li>
+            <h3 className="text-lg font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">مشاريعنا الفاخرة</h3>
+            <ul className="space-y-2.5 text-base text-slate-200">
+              {[
+                { href: '/projects/abu-hail-avenue', label: 'مجمع أبو هايل أفينيو', badge: 'متاح' },
+                { href: '/property/saeed-plan-premium-villa', label: 'فيلا مخطط السعيد', badge: 'متاح' },
+                { href: '/projects/amal-stars', label: 'مشروع أمل ستارز', badge: 'متاح' },
+              ].map(({ href, label, badge }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold-primary/50 hover:bg-gold-primary/[0.09] text-slate-100 hover:text-gold-light transition-all duration-300 font-el-messiri"
+                  >
+                    <span className="flex items-start gap-2.5 min-w-0">
+                      <Building2 className="w-4 h-4 text-gold-primary shrink-0 mt-1" aria-hidden="true" />
+                      <span className="flex flex-col min-w-0">
+                        <span className="leading-snug font-medium">{label}</span>
+                        <span className="inline-flex items-center gap-1.5 mt-1 text-xs font-semibold text-status-available">
+                          <span className="w-1.5 h-1.5 rounded-full bg-status-available shrink-0" aria-hidden="true" />
+                          {badge}
+                        </span>
+                      </span>
+                    </span>
+                    <ArrowUpLeft className="w-4 h-4 text-gold-primary/75 group-hover:text-gold-primary group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Column 4: Private Consultation */}
           <div className="flex flex-col space-y-5">
-            <h3 className="text-sm font-bold text-white border-r-2 border-gold-primary pr-3 leading-none font-el-messiri">الاستشارات العقارية</h3>
-            <p className="text-xs text-slate-300 leading-relaxed font-el-messiri">
+            <h3 className="text-lg font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">الاستشارات العقارية</h3>
+            <p className="text-base text-slate-300 leading-relaxed font-el-messiri">
               تواصل مباشر مع مستشارك العقاري لحجز جولات معاينة خاصة ومناقشة تفاصيل الحجز.
             </p>
 
-            <div className="space-y-3 text-xs text-slate-300">
-              <a href="tel:920016581" className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm">
-                <Phone className="w-4 h-4 text-gold-primary animate-pulse" />
-                <span className="font-bold text-white font-mono">الرقم الموحد: <bdi dir="ltr">920016581</bdi></span>
+            <div className="space-y-3 text-base text-slate-300">
+              <a href="tel:920016581" className="flex items-center gap-2.5 px-3 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm">
+                <Phone className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
+                <span className="font-bold text-white font-el-messiri whitespace-nowrap">الرقم الموحد: <bdi dir="ltr" className="font-mono">920016581</bdi></span>
               </a>
 
               <a href="tel:0558837846" className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm">
-                <Phone className="w-4 h-4 text-gold-primary" />
+                <Phone className="w-4 h-4 text-gold-primary shrink-0" />
                 <span className="font-bold text-white font-mono" dir="ltr">0558837846</span>
               </a>
 
               <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 shadow-sm hover:border-gold-primary/30 transition-all duration-300">
-                <MapPin className="w-4 h-4 text-gold-primary" />
+                <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
                 <span className="font-bold text-white">جدة ، حي الصفا</span>
               </div>
 
               <a href="mailto:info@alghrbia.sa" className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm">
-                <Mail className="w-4 h-4 text-gold-primary" />
+                <Mail className="w-4 h-4 text-gold-primary shrink-0" />
                 <span className="font-mono text-white">info@alghrbia.sa</span>
               </a>
             </div>
@@ -150,7 +178,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={openInquiry}
-              className="w-full py-3 px-4 text-xs btn-premium-gold cursor-pointer"
+              className="w-full py-3 px-4 text-base btn-premium-gold cursor-pointer"
             >
               طلب جولة معاينة خاصة
             </button>
@@ -161,7 +189,7 @@ export default function Footer() {
         {/* Social Row & Corporate details */}
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-6 mb-16 border-t border-white/5 relative z-10">
           {/* Social circle buttons */}
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 shrink-0">
             {/* WhatsApp */}
             <a href="https://api.whatsapp.com/send?phone=966558837846" target="_blank" rel="noopener noreferrer" className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-bg-royal/60 border border-gold-primary/35 flex items-center justify-center hover:bg-bg-royal hover:border-gold-primary text-gold-primary hover:text-white transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_rgba(201,169,110,0.4)] shadow-md" aria-label="WhatsApp">
               <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -193,9 +221,9 @@ export default function Footer() {
           </div>
 
           {/* Corporate Registration Info */}
-          <div className="text-center sm:text-right text-[10px] text-slate-400 leading-relaxed font-el-messiri break-words max-w-full">
-            <p className="font-semibold text-slate-300">شركة الغربية الذهبية للتطوير العقاري | سجل تجاري: 4030489953 | الرقم الموحد: <bdi dir="ltr">920016581</bdi></p>
-            <p className="break-all sm:break-normal">جدة، حي السلامة، طريق الأمير سلطان | البريد الإلكتروني: info@alghrbia.sa | Golden Western Real Estate Development</p>
+          <div className="text-center sm:text-right text-base text-slate-300 leading-relaxed font-el-messiri break-words max-w-full">
+            <p className="font-semibold text-slate-200">شركة الغربية الذهبية للتطوير العقاري | سجل تجاري: 4030489953 | الرقم الموحد: <bdi dir="ltr">920016581</bdi></p>
+            <p className="text-slate-400 break-all sm:break-normal mt-1">جدة، حي السلامة، طريق الأمير سلطان | البريد الإلكتروني: info@alghrbia.sa | Golden Western Real Estate Development</p>
           </div>
         </div>
 
@@ -203,9 +231,9 @@ export default function Footer() {
 
       {/* Skyline Footer Bottom Panel */}
       <div className="w-full relative z-10 border-t border-white/5 bg-[#060D1A]/90 backdrop-blur-md pt-8 pb-[clamp(4.5rem,8dvh,6rem)]">
-        <div className="w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 text-center text-slate-400 text-[10px] sm:text-xs">
-          <p className="font-mono">&copy; {new Date().getFullYear()} GOLDEN WESTERN. All Rights Reserved.</p>
-          <p className="opacity-75 font-el-messiri mt-1">
+        <div className="w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 text-center text-slate-300 text-base">
+          <p className="font-mono" dir="ltr">&copy; {new Date().getFullYear()} GOLDEN WESTERN. All Rights Reserved.</p>
+          <p className="text-slate-400 font-el-messiri mt-1.5">
             صُمم بالفخامة الرقمية لتلبية تطلعات الكود السعودي للبناء.
           </p>
         </div>

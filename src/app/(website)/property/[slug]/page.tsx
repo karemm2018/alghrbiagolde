@@ -13,6 +13,7 @@ import { getPropertyBySlug } from '@/app/actions/properties';
 import MediaGallery from '@/components/ui/MediaGallery';
 import FloorPlansSection from '@/components/property/FloorPlansSection';
 import { PropertyFavoriteShare, PropertySidebarInquiry } from '@/components/property/PropertyActions';
+import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import {
   Bed,
   Bath,
@@ -158,12 +159,13 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <span className={`px-3.5 py-1 text-xs font-extrabold border rounded-full font-sans ${statusColorClass}`}>
                 {propertyStatusLabel}
               </span>
-              {property.project.slug !== 'independent' && (
+              {property.project.slug !== 'independent' && property.project.slug && (
                 <Link
                   href={`/projects/${property.project.slug}`}
-                  className="px-3.5 py-1 text-xs font-extrabold border rounded-full bg-brand-primary/10 text-brand-light border-brand-primary/20 hover:border-gold-primary/40 hover:text-gold-light transition-all font-sans"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-extrabold border rounded-full bg-brand-primary/10 text-brand-light border-brand-primary/20 hover:border-gold-primary/40 hover:text-gold-light transition-all font-sans"
                 >
-                  {property.project.name}
+                  <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+                  <span>{property.project.name}</span>
                 </Link>
               )}
             </div>
@@ -197,13 +199,16 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               
               <span className="text-[10px] text-text-muted block mb-1">قيمة العقار الإجمالية</span>
               <h2 className="text-3xl sm:text-4xl font-bold text-gold-primary font-el-messiri leading-none mb-6">
-                {formatPrice(property.pricing.price)}
+                <PriceDisplay amount={property.pricing.price} />
               </h2>
 
               <div className="grid grid-cols-2 gap-3 sm:gap-4 border-t border-white/10 pt-5 text-xs text-text-secondary">
                 <div className="min-w-0">
                   <span className="text-[9px] text-text-muted block mb-1">سعر المتر المربع</span>
-                  <span className="font-extrabold text-white font-sans text-xs sm:text-sm">{formatPrice(property.pricing.pricePerMeter)} / م²</span>
+                  <span className="font-extrabold text-white font-sans text-xs sm:text-sm inline-flex items-center gap-1">
+                    <PriceDisplay amount={property.pricing.pricePerMeter} />
+                    <span>/ م²</span>
+                  </span>
                 </div>
                 <div className="min-w-0 border-s border-white/5 ps-3">
                   <span className="text-[9px] text-text-muted block mb-1">قابلية التفاوض</span>

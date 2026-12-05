@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { z } from 'zod';
 import { createSubmission } from '@/app/actions/submissions';
+import { SaudiRiyalIcon } from '@/components/ui/SaudiRiyal';
 import {
   AlertCircle, BadgeCheck, Bath, BedDouble, Building2, CheckCircle, Loader2,
   MapPin, MapPinned, Phone, Send, UserRound, Wallet,
@@ -264,7 +265,12 @@ export default function ContactFormSection() {
                       <input id="contact-bathrooms" name="bathrooms" type="number" inputMode="numeric" placeholder="مثال: 3" value={formData.bathrooms} onChange={handleChange} className={fieldClassName} />
                     </div>
                     <div className="min-w-0">
-                      <FieldLabel htmlFor="contact-budget" icon={Wallet}>الميزانية المتوقعة (ر.س)</FieldLabel>
+                      <FieldLabel htmlFor="contact-budget" icon={Wallet}>
+                        <span className="inline-flex items-center gap-1">
+                          <span>الميزانية المتوقعة</span>
+                          <SaudiRiyalIcon className="inline-block h-[0.95em] w-auto text-gold-primary" />
+                        </span>
+                      </FieldLabel>
                       <input id="contact-budget" name="budget" type="text" inputMode="decimal" placeholder="مثال: 800,000" value={formData.budget} onChange={handleChange} className={fieldClassName} />
                     </div>
                   </div>

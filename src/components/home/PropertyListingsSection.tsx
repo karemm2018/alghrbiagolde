@@ -3,9 +3,10 @@
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { MapPin, Building, DollarSign, Layers, Bed, Bath, Ruler, ArrowLeft } from 'lucide-react';
+import { MapPin, Building, Building2, DollarSign, Layers, Bed, Bath, Ruler, ArrowLeft } from 'lucide-react';
 import type { Property } from '@/lib/mockData';
 import CustomSelect from '@/components/ui/CustomSelect';
+import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 
 const CITY_OPTIONS = [
   { value: 'all', label: 'كل المدن' },
@@ -37,10 +38,6 @@ const PRICE_OPTIONS = [
   { value: '2000000', label: 'حتى 2,000,000 ر.س' },
   { value: '20000000', label: 'حتى 20,000,000 ر.س' }
 ];
-
-const formatPrice = (price: number) => {
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(price) + ' ر.س';
-};
 
 const formatArea = (area: number) => {
   return `${new Intl.NumberFormat('en-US').format(area)} م²`;
@@ -95,7 +92,7 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
           </div>
 
           <Image
-            src={getPropertyImage(property.type)}
+            src={property.media.thumbnail || getPropertyImage(property.type)}
             alt={property.title}
             fill
             priority
@@ -108,7 +105,7 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
         <div className="order-2 lg:order-1 lg:col-span-5 p-4 sm:p-6 lg:p-7 flex flex-col justify-between text-start">
           <div>
             <div className="flex items-center gap-1.5 mb-1.5 text-xs font-semibold text-text-muted font-el-messiri">
-              <span className="w-2 h-2 rounded-full bg-gold-primary"></span>
+              <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
               <span>{property.project.name}</span>
             </div>
 
@@ -160,11 +157,11 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
             <div className="min-w-0">
               <p className="text-[10px] sm:text-xs text-text-muted uppercase mb-0.5 font-el-messiri">السعر الإجمالي</p>
               <p className="text-sm sm:text-lg lg:text-xl font-extrabold text-gold-primary font-el-messiri whitespace-nowrap">
-                {formatPrice(property.pricing.price)}
+                <PriceDisplay amount={property.pricing.price} />
               </p>
               {property.pricing.monthlyInstallment && (
                 <p className="text-[10px] sm:text-xs text-text-muted mt-0.5 font-el-messiri whitespace-nowrap">
-                  قسط: <strong className="text-white font-mono">{new Intl.NumberFormat('en-US').format(property.pricing.monthlyInstallment)} ر.س</strong>
+                  قسط: <strong className="text-white font-mono"><PriceDisplay amount={property.pricing.monthlyInstallment} /></strong>
                 </p>
               )}
             </div>
@@ -191,7 +188,7 @@ function SimplifiedPropertyCard({ property }: { property: Property }) {
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-deep">
         <div className="absolute inset-0 bg-gradient-to-t from-bg-deep/50 to-transparent z-10 pointer-events-none"></div>
         <Image
-          src={getPropertyImage(property.type)}
+          src={property.media.thumbnail || getPropertyImage(property.type)}
           alt={property.title}
           fill
           sizes="(max-width: 768px) 200px, 290px"
@@ -205,6 +202,13 @@ function SimplifiedPropertyCard({ property }: { property: Property }) {
       </div>
 
       <div className="p-4 sm:p-5 flex flex-col flex-1 text-start">
+        {property.project?.name && property.project.name !== 'عقار منفصل' && (
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-gold-light/90 mb-1.5 font-el-messiri">
+            <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+            <span className="line-clamp-1">{property.project.name}</span>
+          </div>
+        )}
+
         <h4 className="text-xs sm:text-sm font-extrabold text-text-primary line-clamp-1 mb-2 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
           {property.title}
         </h4>
@@ -214,17 +218,23 @@ function SimplifiedPropertyCard({ property }: { property: Property }) {
           <span className="line-clamp-1">{property.location.district}</span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-text-secondary border-t border-white/5 pt-2 mb-4 font-el-messiri">
-          <span className="font-semibold">{property.specs.bedrooms} غرف</span>
-          <span className="w-1 h-1 rounded-full bg-white/20"></span>
-          <span className="font-mono">{formatArea(property.specs.area)}</span>
+        <div className="flex items-center gap-3 text-xs text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
+          <span className="inline-flex items-center gap-1.5 font-semibold">
+            <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+            <span>{property.specs.bedrooms} غرف</span>
+          </span>
+          <span className="w-px h-3.5 bg-white/15" aria-hidden="true"></span>
+          <span className="inline-flex items-center gap-1.5 font-mono">
+            <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+            <span>{formatArea(property.specs.area)}</span>
+          </span>
         </div>
 
         <div className="mt-auto pt-2 border-t border-white/5 flex items-center justify-between gap-2">
           <div>
             <p className="text-xs text-text-muted font-el-messiri">السعر</p>
             <p className="text-xs sm:text-sm font-extrabold text-gold-primary font-el-messiri">
-              {formatPrice(property.pricing.price)}
+              <PriceDisplay amount={property.pricing.price} />
             </p>
           </div>
 
@@ -511,7 +521,7 @@ export default function PropertyListingsSection({
                             {property.specs.bedrooms} غرف / {property.specs.bathrooms} حمام
                           </td>
                           <td className="py-3 px-5 font-bold text-gold-primary font-mono border-x border-border-gold/10 text-start whitespace-nowrap">
-                            {property.pricing.price.toLocaleString()} ر.س
+                            <PriceDisplay amount={property.pricing.price} />
                           </td>
                           <td className="py-3 px-5 text-center border-x border-border-gold/10">
                             <Link href={`/property/${property.slug}`} className="py-2 px-5 text-xs font-bold btn-premium-gold rounded-md inline-block font-el-messiri whitespace-nowrap min-w-[7.8125rem] min-h-[2.75rem] flex items-center justify-center">

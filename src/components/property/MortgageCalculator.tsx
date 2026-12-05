@@ -3,7 +3,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { Property } from '@/lib/mockData';
-import { Percent, Calendar, DollarSign, Calculator } from 'lucide-react';
+import { Percent, Calendar, Calculator } from 'lucide-react';
+import { PriceDisplay, SaudiRiyalIcon } from '@/components/ui/SaudiRiyal';
 
 interface MortgageCalculatorProps {
   selectedProperty?: Property | null;
@@ -59,11 +60,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
   }, [price, downPaymentPct, years, interestRate]);
 
   // Format currency helper
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      maximumFractionDigits: 0,
-    }).format(amount) + ' ر.س';
-  };
+  const formatCurrency = (amount: number) => <PriceDisplay amount={amount} />;
 
   const downPaymentAmount = price * (downPaymentPct / 100);
   const loanAmount = price - downPaymentAmount;
@@ -92,7 +89,10 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
         <div className="space-y-6">
           {/* Property Price Input */}
           <div>
-            <label htmlFor="mortgage-price" className="block text-xs font-semibold text-text-secondary mb-2">سعر العقار (ر.س)</label>
+            <label htmlFor="mortgage-price" className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary mb-2">
+              <span>سعر العقار</span>
+              <SaudiRiyalIcon className="inline-block h-[1em] w-auto text-gold-primary" />
+            </label>
             <div className="relative">
               <input
                 id="mortgage-price"
@@ -103,7 +103,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 value={price}
                 onChange={(e) => setPrice(Math.max(0, Number(e.target.value)))}
               />
-              <DollarSign className="absolute top-1/2 right-4 -translate-y-1/2 w-4 h-4 text-text-muted" />
+              <SaudiRiyalIcon className="absolute top-1/2 right-4 -translate-y-1/2 h-4 w-auto text-text-muted pointer-events-none" />
             </div>
           </div>
 
@@ -181,7 +181,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
               القسط الشهري المتوقع
             </h4>
              <p className="text-3xl md:text-4xl font-extrabold text-gold-primary font-el-messiri my-2">
-              {new Intl.NumberFormat('en-US').format(monthlyInstallment)} ر.س
+              <PriceDisplay amount={monthlyInstallment} />
             </p>
             <p className="text-[10px] text-text-subtle">
               *هذه الحسبة تقديرية وتخضع لموافقة الجهات التمويلية الشريكة
