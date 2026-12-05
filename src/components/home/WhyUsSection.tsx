@@ -110,7 +110,7 @@ export default function WhyUsSection() {
                   {card.title}
                 </h3>
 
-                <p className="text-[max(0.9375rem,15px)] text-slate-600 leading-relaxed font-el-messiri">
+                <p className="text-[0.9375rem] text-slate-600 leading-relaxed font-el-messiri">
                   {card.desc}
                 </p>
               </motion.article>

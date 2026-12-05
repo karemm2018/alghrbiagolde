@@ -107,7 +107,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-5">
+          <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-5 text-justify [text-align-last:right]">
             {project.description}
           </p>
 
@@ -236,7 +236,7 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
             </h3>
           </Link>
 
-          <p className="text-xs text-text-secondary leading-relaxed mb-4 line-clamp-2">
+          <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-4 line-clamp-2 text-start">
             {project.tagline || project.description}
           </p>
 
@@ -531,7 +531,7 @@ export default function ProjectsPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xs sm:text-base text-text-secondary leading-relaxed mb-10 max-w-2xl drop-shadow-md text-center"
+            className="text-base text-text-secondary leading-relaxed mb-10 max-w-2xl drop-shadow-md text-center"
           >
             نصنع مجتمعات سكنية متكاملة تواكب تطلعاتكم، ونقدم رؤية هندسية مبتكرة تجمع الأصالة بالحداثة في مواقع استراتيجية متميزة.
           </motion.p>
@@ -546,7 +546,7 @@ export default function ProjectsPage() {
             <button
               type="button"
               onClick={openInquiry}
-              className="w-full sm:w-auto py-3.5 px-10 text-xs sm:text-sm font-bold btn-premium-gold rounded-full flex items-center justify-center gap-2 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-lg shadow-gold-primary/10"
+              className="w-full sm:w-auto py-3.5 px-10 text-[0.9375rem] font-bold btn-premium-gold rounded-full flex items-center justify-center gap-2 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-lg shadow-gold-primary/10"
             >
               <Calendar className="w-4 h-4 shrink-0" />
               <span>تواصل معنا للاستفسار</span>
@@ -554,7 +554,7 @@ export default function ProjectsPage() {
 
             <Link
               href="/properties"
-              className="w-full sm:w-auto py-3.5 px-10 text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-primary/50 rounded-full flex items-center justify-center gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center"
+              className="w-full sm:w-auto py-3.5 px-10 text-[0.9375rem] font-bold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-primary/50 rounded-full flex items-center justify-center gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center"
             >
               <Compass className="w-4 h-4 shrink-0 text-gold-primary" />
               <span>تصفح الوحدات السكنية</span>

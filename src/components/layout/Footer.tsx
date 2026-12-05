@@ -71,8 +71,8 @@ export default function Footer() {
               </div>
             </Link>
 
-            <p className="text-[max(1rem,16px)] text-slate-300 leading-relaxed font-el-messiri">
-              أرقى المجمعات السكنية والفلل الفاخرة في المملكة العربية السعودية. نجسّد الفخامة في كل تفصيل إنشائي وتصميمي لنقدم تجربة عيش تليق بتطلعات عملائنا.
+            <p className="text-base text-slate-300 leading-relaxed font-el-messiri text-justify [text-align-last:right]">
+              نطوّر مجمعات سكنية وفللاً فاخرة في المملكة بمعايير معمارية راقية تليق بتطلعاتكم.
             </p>
 
             {/* Official Accreditation Plaques */}
@@ -116,7 +116,7 @@ export default function Footer() {
             <h3 className="text-lg font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">
               روابط سريعة
             </h3>
-            <ul className="space-y-3 text-[max(1rem,16px)]">
+            <ul className="space-y-3 text-base">
               {QUICK_LINKS.map(({ href, label, Icon }) => (
                 <li key={href}>
                   <Link
@@ -143,7 +143,7 @@ export default function Footer() {
             <h3 className="text-lg font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">
               مشاريعنا الفاخرة
             </h3>
-            <ul className="space-y-3 text-[max(1rem,16px)]">
+            <ul className="space-y-3 text-base">
               {FEATURED_PROJECTS.map(({ href, label }) => (
                 <li key={href}>
                   <Link
@@ -170,11 +170,11 @@ export default function Footer() {
             <h3 className="text-lg font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">
               الاستشارات العقارية
             </h3>
-            <p className="text-[max(1rem,16px)] text-slate-300 leading-relaxed font-el-messiri">
+            <p className="text-base text-slate-300 leading-relaxed font-el-messiri text-justify [text-align-last:right]">
               تواصل مباشر مع مستشارك العقاري لحجز جولات معاينة خاصة ومناقشة تفاصيل الحجز.
             </p>
 
-            <div className="space-y-3 text-[max(1rem,16px)] text-slate-300">
+            <div className="space-y-3 text-base text-slate-300">
               <a
                 href="tel:920016581"
                 className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm"
@@ -276,7 +276,7 @@ export default function Footer() {
           </div>
 
           {/* Centered Two Single-Line Corporate Details */}
-          <div className="text-center text-[max(1rem,16px)] text-slate-300 leading-relaxed font-el-messiri space-y-1.5 max-w-full">
+          <div className="text-center text-base text-slate-300 leading-relaxed font-el-messiri space-y-1.5 max-w-full">
             <p className="font-semibold text-slate-100 md:whitespace-nowrap">
               شركة الغربية الذهبية للتطوير العقاري | سجل تجاري: <bdi dir="ltr" className="font-mono">4030489953</bdi> | الرقم الموحد: <bdi dir="ltr" className="font-mono">920016581</bdi>
             </p>
@@ -289,7 +289,7 @@ export default function Footer() {
 
       {/* Footer Bottom Copyright Bar */}
       <div className="w-full relative z-10 border-t border-white/[0.06] bg-[#040913]/95 backdrop-blur-md pt-7 pb-[clamp(4.5rem,8dvh,6rem)]">
-        <div className="w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 text-center text-slate-300 text-[max(1rem,16px)]">
+        <div className="w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 text-center text-slate-300 text-base">
           <p className="font-mono" dir="ltr">
             &copy; {new Date().getFullYear()} GOLDEN WESTERN. All Rights Reserved.
           </p>

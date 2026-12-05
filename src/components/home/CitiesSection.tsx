@@ -76,7 +76,7 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
           <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-extrabold text-text-primary mb-3 liquid-gold-heading">
             اختر وجهتك المفضلة في المملكة
           </motion.h2>
-          <motion.p variants={fadeUpVariants} className="text-[max(1rem,16px)] text-text-secondary max-w-xl mx-auto">
+          <motion.p variants={fadeUpVariants} className="text-base text-text-secondary max-w-xl mx-auto">
             نساعدك على امتلاك منزل أحلامك في أرقى أحياء المدن الرئيسية
           </motion.p>
         </motion.div>
@@ -126,9 +126,9 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
                 </div>
 
                 <div className="absolute bottom-4 start-4 sm:bottom-6 sm:start-6 z-20 text-start">
-                  <h3 className="text-base sm:text-lg md:text-xl font-extrabold text-white mb-1 font-el-messiri">{city.name}</h3>
-                  <p className="text-xs text-gold-light font-semibold uppercase tracking-wider">{city.subtitle}</p>
-                  <p className="text-xs text-white/70 font-bold mt-1.5 font-mono">
+                  <h3 className="text-lg md:text-xl font-extrabold text-white mb-1 font-el-messiri">{city.name}</h3>
+                  <p className="text-[0.9375rem] text-gold-light font-semibold tracking-wide">{city.subtitle}</p>
+                  <p className="text-sm text-white/80 font-bold mt-1 font-mono">
                     {city.count} عقار متاح
                   </p>
                 </div>

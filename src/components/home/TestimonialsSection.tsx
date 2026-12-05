@@ -172,7 +172,7 @@ export default function TestimonialsSection() {
                     <h3 className="text-sm sm:text-base font-extrabold text-white">
                       {TESTIMONIALS[currentTestimonialIndex].author}
                     </h3>
-                    <p className="text-xs text-text-muted font-medium mt-0.5">
+                    <p className="text-[0.9375rem] text-text-muted font-medium mt-1">
                       {TESTIMONIALS[currentTestimonialIndex].project}
                     </p>
                   </div>

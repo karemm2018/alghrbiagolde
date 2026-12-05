@@ -73,7 +73,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             </span>
           </motion.div>
 
-          <motion.p variants={fadeUpVariants} className="text-[max(1.0625rem,16px)] text-slate-600 max-w-lg leading-relaxed mt-4">
+          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 max-w-lg leading-relaxed mt-4 text-justify [text-align-last:right]">
             لا داعي للبحث الطويل والمجهد. حدد مواصفات منزلك أو استثمارك العقاري وسيقوم مستشارونا الماليون والعقاريون بتوفير أفضل الفرص المتوافقة مع تطلعاتك.
           </motion.p>
 
@@ -81,7 +81,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="py-3.5 px-12 text-[max(1rem,16px)] font-extrabold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 min-h-[2.75rem]"
+              className="py-3.5 px-12 text-base font-extrabold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 min-h-[2.75rem]"
             >
               اطلب الآن
             </button>

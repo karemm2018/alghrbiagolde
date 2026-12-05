@@ -135,13 +135,13 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       <div className="flex flex-col flex-1 p-3.5 sm:p-4 text-right justify-between min-w-0">
         <div>
           {/* Project Name */}
-          <motion.div variants={itemVariants} className="flex items-center gap-1.5 mb-1 text-[11px] font-semibold text-text-muted">
+          <motion.div variants={itemVariants} className="flex items-center gap-1.5 mb-1.5 text-[0.9375rem] font-semibold text-text-muted">
             <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span className="line-clamp-1">{property.project.name}</span>
           </motion.div>
 
           {/* Title */}
-          <motion.h3 variants={itemVariants} className="text-sm sm:text-base font-extrabold text-text-primary mb-2.5 line-clamp-1 leading-snug hover-premium-gold">
+          <motion.h3 variants={itemVariants} className="text-base font-extrabold text-text-primary mb-2.5 line-clamp-1 leading-snug hover-premium-gold">
             {property.title}
           </motion.h3>
 

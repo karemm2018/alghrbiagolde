@@ -113,7 +113,7 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
               {property.title}
             </h3>
 
-            <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-3 sm:mb-3.5 line-clamp-2 sm:line-clamp-3">
+            <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-3 sm:mb-3.5 line-clamp-2 sm:line-clamp-3 text-justify [text-align-last:right]">
               {property.description}
             </p>
 
@@ -209,16 +209,16 @@ function SimplifiedPropertyCard({ property }: { property: Property }) {
           </div>
         )}
 
-        <h4 className="text-xs sm:text-sm font-extrabold text-text-primary line-clamp-1 mb-2 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
+        <h4 className="text-base font-extrabold text-text-primary line-clamp-1 mb-2 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
           {property.title}
         </h4>
 
-        <div className="flex items-center gap-1.5 text-xs text-text-muted mb-3 font-el-messiri">
+        <div className="flex items-center gap-1.5 text-[0.9375rem] text-text-muted mb-3 font-el-messiri">
           <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" />
           <span className="line-clamp-1">{property.location.district}</span>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
+        <div className="flex items-center gap-2.5 text-[0.9375rem] text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
           <span className="inline-flex items-center gap-1.5 font-semibold">
             <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span>{property.specs.bedrooms} غرف</span>

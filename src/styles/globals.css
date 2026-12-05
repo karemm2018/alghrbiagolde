@@ -383,22 +383,20 @@ body {
   }
 }
 
-/* Footer skyline parallax - subtle architectural watermark anchored at bottom */
+/* Footer skyline parallax - fixed doesn't work on mobile browsers */
 .footer-parallax-bg {
   background-image: url('/footer shape.webp');
-  background-position: center bottom;
+  background-position: center calc(100% + 4vh);
   background-repeat: no-repeat;
   background-size: contain;
   background-attachment: scroll;
-  opacity: 0.06;
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 80%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 80%);
+  opacity: 0.15;
 }
 
 @media (min-width: 768px) {
   .footer-parallax-bg {
     background-attachment: fixed;
-    background-position: center calc(100% + 14vh);
+    background-position: center calc(100% + 20vh);
   }
 }
 

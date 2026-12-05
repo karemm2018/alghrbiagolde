@@ -37,7 +37,7 @@ const initialFormData: ContactFormData = {
   budget: '',
 };
 
-const fieldClassName = 'w-full min-w-0 min-h-[3rem] bg-[#102344]/80 border border-white/20 focus:border-gold-primary/80 focus:bg-[#152a4c] rounded-xl px-3 py-2.5 text-base sm:text-sm text-white placeholder:text-text-muted/75 focus:outline-none focus:ring-2 focus:ring-gold-primary/35 transition-colors';
+const fieldClassName = 'w-full min-w-0 min-h-[3rem] bg-[#102344]/80 border border-white/20 focus:border-gold-primary/80 focus:bg-[#152a4c] rounded-xl px-3 py-2.5 text-[0.9375rem] text-white placeholder:text-text-muted/75 focus:outline-none focus:ring-2 focus:ring-gold-primary/35 transition-colors';
 const selectFieldClassName = `${fieldClassName} [&>option]:bg-[#102344] [&>option]:text-white`;
 
 function FieldLabel({ htmlFor, icon: Icon, children, required = false, tone = 'text-gold-primary' }: {
@@ -48,7 +48,7 @@ function FieldLabel({ htmlFor, icon: Icon, children, required = false, tone = 't
   tone?: string;
 }) {
   return (
-    <label htmlFor={htmlFor} className="flex items-center gap-1.5 text-xs font-semibold text-[#d5dfed] mb-1.5">
+    <label htmlFor={htmlFor} className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#d5dfed] mb-1.5">
       <Icon aria-hidden="true" className={`w-4 h-4 shrink-0 ${tone}`} />
       <span>{children}{required && <span className="text-gold-primary"> *</span>}</span>
     </label>
@@ -132,7 +132,7 @@ export default function ContactFormSection() {
             <div className="h-[2px] w-12 bg-gold-primary"></div>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold text-white leading-tight font-el-messiri">أبق على اتصال</h2>
-          <p className="text-[max(1rem,16px)] text-text-secondary leading-relaxed max-w-xl mx-auto font-el-messiri">
+          <p className="text-base text-text-secondary leading-relaxed max-w-xl mx-auto font-el-messiri">
             تمتلك شركتنا العقارية عدداً من القوائم الفاخرة والحصرية المثالية للعملاء الراغبين في التملك أو الاستثمار.
           </p>
         </div>
@@ -151,13 +151,13 @@ export default function ContactFormSection() {
               <div className="py-12 px-4 text-center space-y-4">
                 <CheckCircle className="w-16 h-16 text-status-available mx-auto" />
                 <h3 className="text-xl sm:text-2xl font-bold text-white font-el-messiri">تم إرسال طلبك بنجاح!</h3>
-                <p className="text-sm text-text-secondary max-w-md mx-auto">
+                <p className="text-[0.9375rem] text-text-secondary max-w-md mx-auto">
                   شكراً لتواصلك معنا. سيقوم مستشارنا العقاري بالاتصال بك في أقرب وقت.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitSuccess(false)}
-                  className="mt-4 py-3 px-8 text-xs sm:text-sm font-extrabold btn-premium-gold rounded-full min-h-[2.75rem]"
+                  className="mt-4 py-3 px-8 text-[0.9375rem] font-extrabold btn-premium-gold rounded-full min-h-[2.75rem]"
                 >
                   إرسال طلب آخر
                 </button>
@@ -173,7 +173,7 @@ export default function ContactFormSection() {
 
                 {/* Personal information */}
                 <div className="space-y-3.5">
-                  <h3 className="text-xs sm:text-sm font-bold text-gold-primary border-s-2 border-gold-primary ps-2.5">معلومات شخصية</h3>
+                  <h3 className="text-base font-bold text-gold-primary border-s-2 border-gold-primary ps-2.5">معلومات شخصية</h3>
                   <div className="grid grid-cols-1 min-[440px]:grid-cols-[minmax(120px,0.9fr)_minmax(0,2fr)] sm:grid-cols-[minmax(125px,1fr)_minmax(0,2fr)_minmax(0,2fr)] gap-3">
                     <div className="min-w-0">
                       <FieldLabel htmlFor="contact-title" icon={BadgeCheck}>اللقب</FieldLabel>
@@ -227,7 +227,7 @@ export default function ContactFormSection() {
 
                 {/* Property preferences */}
                 <div className="space-y-3.5 pt-1">
-                  <h3 className="text-xs sm:text-sm font-bold text-gold-primary border-s-2 border-gold-primary ps-2.5">معلومات العقار المطلوب</h3>
+                  <h3 className="text-base font-bold text-gold-primary border-s-2 border-gold-primary ps-2.5">معلومات العقار المطلوب</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     <div className="min-w-0">
                       <FieldLabel htmlFor="contact-property-type" icon={Building2}>نوع العقار</FieldLabel>
@@ -280,7 +280,7 @@ export default function ContactFormSection() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 px-6 text-xs sm:text-sm font-bold text-bg-midnight bg-gold-primary hover:bg-gold-warm rounded-xl transition-all duration-300 shadow-md hover:scale-[1.01] active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 min-h-[2.75rem]"
+                    className="w-full py-3 px-6 text-[0.9375rem] font-bold text-bg-midnight bg-gold-primary hover:bg-gold-warm rounded-xl transition-all duration-300 shadow-md hover:scale-[1.01] active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 min-h-[2.75rem]"
                   >
                     {isSubmitting ? (
                       <>

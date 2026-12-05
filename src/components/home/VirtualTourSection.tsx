@@ -51,13 +51,13 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
           <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-bg-midnight liquid-gold-heading lg:whitespace-nowrap">
             جولة افتراضية تفاعلية 360°
           </motion.h2>
-          <motion.p variants={fadeUpVariants} className="text-[max(1rem,16px)] text-slate-600 leading-relaxed max-w-md text-justify [text-align-last:right]">
+          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 leading-relaxed max-w-md text-justify [text-align-last:right]">
             عش تجربة التواجد الفعلي داخل أرقى مشاريعنا السكنية. اسحب الصورة البانورامية للمشاهدة حولك واكتشف التفاصيل الهندسية والتشطيبات الفاخرة للغرف المزدوجة والصالات الواسعة.
           </motion.p>
           <div className="flex flex-wrap gap-4 pt-2">
             <button
               type="button"
-              className="py-3 px-6 text-[max(1rem,16px)] font-extrabold btn-premium-gold min-w-[12.5rem] min-h-[2.75rem]"
+              className="py-3 px-6 text-base font-extrabold btn-premium-gold min-w-[12.5rem] min-h-[2.75rem]"
               onClick={onOpenInquiry}
             >
               احجز جولة حضورية خاصة

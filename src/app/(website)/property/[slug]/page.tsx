@@ -172,7 +172,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white font-el-messiri leading-tight">
               {property.title}
             </h1>
-            <div className="flex items-center gap-1.5 mt-2 text-xs sm:text-sm text-text-muted">
+            <div className="flex items-center gap-1.5 mt-2 text-[0.9375rem] text-text-muted">
               <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
               <span>{property.location.address}</span>
             </div>
@@ -235,7 +235,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                   <Map className="w-5 h-5 text-gold-primary" />
                   <span>الموقع الجغرافي</span>
                 </h2>
-                <p className="text-xs text-text-muted mt-1">يقع العقار في حي {property.location.district} بمدينة {property.location.city}</p>
+                <p className="text-[0.9375rem] text-text-muted mt-1">يقع العقار في حي {property.location.district} بمدينة {property.location.city}</p>
               </div>
             </div>
 
@@ -354,8 +354,8 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         {/* 6. Description (Full Width) */}
         <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 start-0 w-24 h-24 bg-gold-primary/5 rounded-full blur-2xl pointer-events-none" />
-          <h2 className="text-base sm:text-lg font-extrabold text-white mb-4 font-el-messiri">الوصف التفصيلي</h2>
-          <p className="text-sm text-text-secondary leading-relaxed font-sans whitespace-pre-line">
+          <h2 className="text-lg font-extrabold text-white mb-4 font-el-messiri">الوصف التفصيلي</h2>
+          <p className="text-base text-text-secondary leading-relaxed font-sans text-justify [text-align-last:right] whitespace-pre-line">
             {property.description}
           </p>
         </section>
@@ -379,7 +379,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                   {property.specs.features.map((feat, idx) => (
                     <div key={idx} className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.01] border border-white/5 hover:border-gold-primary/20 transition-colors">
                       <CheckCircle className="w-4 h-4 text-gold-primary shrink-0" />
-                      <span className="text-xs font-bold text-slate-100">{feat}</span>
+                      <span className="text-[0.9375rem] font-bold text-slate-100">{feat}</span>
                     </div>
                   ))}
                 </div>
@@ -397,14 +397,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 </div>
                 
                 <div>
-                  <h4 className="text-base font-extrabold text-white font-el-messiri">{property.project.name}</h4>
-                  <p className="text-xs text-text-muted mt-1 leading-relaxed">تنتمي هذه الشقة لمجمعنا السكني المكتمل الخدمات بحي السلامة والروضة بجدة.</p>
+                  <h4 className="text-lg font-extrabold text-white font-el-messiri">{property.project.name}</h4>
+                  <p className="text-[0.9375rem] text-text-muted mt-1.5 leading-relaxed text-start">تنتمي هذه الشقة لمجمعنا السكني المكتمل الخدمات بحي السلامة والروضة بجدة.</p>
                 </div>
               </div>
 
               <Link
                 href={`/projects/${property.project.slug}`}
-                className="w-full mt-6 py-2.5 text-xs font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-gold-primary/30 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
+                className="w-full mt-6 py-2.5 text-[0.9375rem] font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-gold-primary/30 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
               >
                 <span>عرض تفاصيل المشروع الكامل</span>
                 <ChevronLeft className="w-4 h-4" />
@@ -415,11 +415,11 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           {/* Safety & Warranties summary Card */}
           <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 shadow-2xl flex flex-col justify-between">
             <div>
-              <h3 className="text-xs sm:text-sm font-extrabold text-white font-el-messiri flex items-center gap-1.5 mb-6">
+              <h3 className="text-base font-extrabold text-white font-el-messiri flex items-center gap-1.5 mb-5">
                 <ShieldCheck className="w-5 h-5 text-gold-primary shrink-0" />
                 <span>ضمانات الغربية الذهبية</span>
               </h3>
-              <ul className="space-y-3.5 text-xs text-text-secondary list-disc list-inside ps-2">
+              <ul className="space-y-3.5 text-[0.9375rem] text-text-secondary list-disc list-inside ps-2 leading-relaxed">
                 <li>ضمان 15 سنة على الهيكل الإنشائي والخرسانات.</li>
                 <li>ضمان 5 سنوات على أعمال السباكة والكهرباء والدهانات.</li>
                 <li>ضمان 2 سنتين على الأنظمة الذكية والمصاعد والمضخات.</li>

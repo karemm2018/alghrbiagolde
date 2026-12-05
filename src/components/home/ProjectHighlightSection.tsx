@@ -54,7 +54,7 @@ function FeaturedProjectCard({ project }: { project: Project }) {
               <span>{project.location.district}، {project.location.city}</span>
             </div>
 
-            <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-6 line-clamp-4">
+            <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-6 line-clamp-4 text-justify [text-align-last:right]">
               {project.description}
             </p>
 
@@ -142,17 +142,17 @@ function SimplifiedProjectCard({ project }: { project: Project }) {
       <div className="p-4 sm:p-5 flex flex-col flex-1 text-start">
         <Link href={`/projects/${project.slug}`} className="flex items-center gap-1.5 mb-2 group/title">
           <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-          <h4 className="text-xs sm:text-sm font-extrabold text-text-primary line-clamp-1 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
+          <h4 className="text-base font-extrabold text-text-primary line-clamp-1 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
             {project.name}
           </h4>
         </Link>
 
-        <div className="flex items-center gap-1.5 text-xs text-text-muted mb-3 font-el-messiri">
+        <div className="flex items-center gap-1.5 text-[0.9375rem] text-text-muted mb-3 font-el-messiri">
           <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" />
           <span className="line-clamp-1">{project.location.district}، {project.location.city}</span>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
+        <div className="flex items-center gap-2.5 text-[0.9375rem] text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
           <span className="inline-flex items-center gap-1.5 font-semibold">
             <Layers className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span>{project.specs.totalUnits} وحدة</span>

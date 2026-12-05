@@ -134,7 +134,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white font-el-messiri leading-tight">
               {project.name}
             </h1>
-            <div className="flex items-center gap-1.5 mt-2 text-xs sm:text-sm text-text-muted">
+            <div className="flex items-center gap-1.5 mt-2 text-[0.9375rem] text-text-muted">
               <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
               <span>حي {project.location.district}، {project.location.city}، المملكة العربية السعودية</span>
             </div>
@@ -211,7 +211,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   <Map className="w-5 h-5 text-gold-primary" />
                   <span>موقع المشروع</span>
                 </h2>
-                <p className="text-xs text-text-muted mt-1">المملكة العربية السعودية، مدينة {project.location.city}، حي {project.location.district}</p>
+                <p className="text-[0.9375rem] text-text-muted mt-1">المملكة العربية السعودية، مدينة {project.location.city}، حي {project.location.district}</p>
               </div>
             </div>
 
@@ -245,24 +245,24 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
               <Building2 className="w-6 h-6 text-gold-primary mb-2" />
-              <span className="text-[10px] text-text-muted mb-0.5">إجمالي الوحدات</span>
-              <span className="text-sm font-extrabold text-white font-sans">{project.specs.totalUnits} شقة</span>
+              <span className="text-xs text-text-muted mb-1">إجمالي الوحدات</span>
+              <span className="text-[0.9375rem] font-extrabold text-white font-sans">{project.specs.totalUnits} شقة</span>
             </div>
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
               <LayoutGrid className="w-6 h-6 text-gold-primary mb-2" />
-              <span className="text-[10px] text-text-muted mb-0.5">الوحدات المتاحة</span>
-              <span className="text-sm font-extrabold text-gold-light font-sans">{project.specs.availableUnits} شقة</span>
+              <span className="text-xs text-text-muted mb-1">الوحدات المتاحة</span>
+              <span className="text-[0.9375rem] font-extrabold text-gold-light font-sans">{project.specs.availableUnits} شقة</span>
             </div>
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
               <Calendar className="w-6 h-6 text-gold-primary mb-2" />
-              <span className="text-[10px] text-text-muted mb-0.5">تاريخ الاستلام</span>
-              <span className="text-sm font-extrabold text-white">{project.specs.completionDate}</span>
+              <span className="text-xs text-text-muted mb-1">تاريخ الاستلام</span>
+              <span className="text-[0.9375rem] font-extrabold text-white">{project.specs.completionDate}</span>
             </div>
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
               <Tag className="w-6 h-6 text-gold-primary mb-2" />
-              <span className="text-[10px] text-text-muted mb-0.5">الحد الأدنى للسعر</span>
-              <span className="text-[11px] font-extrabold text-gold-light font-sans">
-                {formatPrice(project.priceRange.min)}
+              <span className="text-xs text-text-muted mb-1">الحد الأدنى للسعر</span>
+              <span className="text-[0.9375rem] font-extrabold text-gold-light font-sans">
+                <PriceDisplay amount={project.priceRange.min} />
               </span>
             </div>
           </div>
@@ -274,8 +274,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {/* Description Section */}
           <div className="lg:col-span-2 h-full">
             <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl h-full">
-              <h2 className="text-base sm:text-lg font-extrabold text-white mb-4 font-el-messiri">عن المشروع</h2>
-              <p className="text-sm text-text-secondary leading-relaxed font-sans whitespace-pre-line">
+              <h2 className="text-lg font-extrabold text-white mb-4 font-el-messiri">عن المشروع</h2>
+              <p className="text-base text-text-secondary leading-relaxed font-sans text-justify [text-align-last:right] whitespace-pre-line">
                 {project.description}
               </p>
             </section>
@@ -284,11 +284,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {/* Side Column: Warranties and info */}
           <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between h-full">
             <div>
-              <h3 className="text-xs sm:text-sm font-extrabold text-white font-el-messiri flex items-center gap-1.5 mb-6">
+              <h3 className="text-base font-extrabold text-white font-el-messiri flex items-center gap-1.5 mb-5">
                 <ShieldCheck className="w-5 h-5 text-gold-primary shrink-0" />
                 <span>امتيازات وضمانات المطور</span>
               </h3>
-              <ul className="space-y-3.5 text-xs text-text-secondary list-disc list-inside ps-2">
+              <ul className="space-y-3.5 text-[0.9375rem] text-text-secondary list-disc list-inside ps-2 leading-relaxed">
                 <li>هيكل إنشائي خرساني بضمانات تصل إلى 15 سنة.</li>
                 <li>كود أمني ذكي للمجمع بالكامل على مدار 24 ساعة.</li>
                 <li>توزيع حدائق ومسطحات خضراء داخلية بالمشروع.</li>
@@ -306,7 +306,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <h2 className="text-lg sm:text-2xl font-bold text-white font-el-messiri">
                 وحدات سكنية متاحة في <span className="text-gold-primary">{project.name}</span>
               </h2>
-              <p className="text-xs sm:text-sm text-text-muted mt-1">تصفح الشقق والملحقات المتوفرة للبيع الفوري في هذا المجمع</p>
+              <p className="text-base text-text-muted mt-1">تصفح الشقق والملحقات المتوفرة للبيع الفوري في هذا المجمع</p>
             </div>
             
             <Link
