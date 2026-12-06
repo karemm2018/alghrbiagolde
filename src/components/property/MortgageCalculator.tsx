@@ -99,7 +99,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 type="number"
                 title="سعر العقار بالريال السعودي"
                 placeholder="أدخل سعر العقار"
-                className="w-full bg-bg-royal border border-border-blue/20 focus:border-gold-primary rounded-xl px-4 py-3 text-left font-mono font-bold text-text-primary text-base focus:outline-none focus:ring-1 focus:ring-gold-primary"
+                className="w-full bg-bg-royal border border-border-blue/20 focus:border-gold-primary rounded-xl px-4 py-3 text-left font-el-messiri tabular-nums font-bold text-text-primary text-base focus:outline-none focus:ring-1 focus:ring-gold-primary"
                 value={price}
                 onChange={(e) => setPrice(Math.max(0, Number(e.target.value)))}
               />
@@ -164,7 +164,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 max="15"
                 title="نسبة الفائدة السنوية"
                 placeholder="مثال: 3.5"
-                className="w-full bg-bg-royal border border-border-blue/20 focus:border-gold-primary rounded-xl px-4 py-3 text-left font-mono font-bold text-text-primary text-base focus:outline-none focus:ring-1 focus:ring-gold-primary"
+                className="w-full bg-bg-royal border border-border-blue/20 focus:border-gold-primary rounded-xl px-4 py-3 text-left font-el-messiri tabular-nums font-bold text-text-primary text-base focus:outline-none focus:ring-1 focus:ring-gold-primary"
                 value={interestRate}
                 onChange={(e) => setInterestRate(Math.max(0, Number(e.target.value)))}
               />

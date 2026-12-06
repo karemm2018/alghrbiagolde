@@ -21,11 +21,11 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
   };
 
   return (
-    <section data-pf-full-bleed className="relative w-full min-h-[clamp(30rem,70vh,42rem)] overflow-hidden py-16 md:py-20 bg-bg-deep flex items-center">
+    <section data-pf-full-bleed className="relative w-full overflow-hidden py-14 sm:py-16 md:py-20 bg-bg-deep flex items-center">
       {/* Light Background Divider */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] -skew-y-2 origin-top-right border-y border-border-gold/25 z-0 shadow-inner"></div>
 
-      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-12">
+      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-8 lg:gap-10">
 
         {/* Text Column */}
         <motion.div
@@ -36,7 +36,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             hidden: {},
             visible: { transition: { staggerChildren: 0.12 } }
           }}
-          className="md:col-span-5 w-full text-center md:text-start space-y-6 z-10 flex flex-col items-center md:items-start"
+          className="md:col-span-6 w-full text-center md:text-start space-y-5 z-10 flex flex-col items-center md:items-start"
         >
           <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
             خدمة اطلب عقارك المتميزة
@@ -73,43 +73,45 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             </span>
           </motion.div>
 
-          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 max-w-lg leading-relaxed mt-4 text-start">
+          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 max-w-lg leading-relaxed mt-2 text-center md:text-start">
             لا داعي للبحث الطويل والمجهد. حدد مواصفات منزلك أو استثمارك العقاري وسيقوم مستشارونا الماليون والعقاريون بتوفير أفضل الفرص المتوافقة مع تطلعاتك.
           </motion.p>
 
-          <motion.div variants={fadeUpVariants} className="pt-4">
+          <motion.div variants={fadeUpVariants} className="pt-2">
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="py-3.5 px-12 text-base font-bold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 min-h-[2.75rem]"
+              className="py-2.5 px-12 h-11 text-sm sm:text-base font-bold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 inline-flex items-center justify-center"
             >
               اطلب الآن
             </button>
           </motion.div>
         </motion.div>
 
-        {/* Image Column — Balanced flush against end edge to mirror start text margin */}
-        <motion.div
-          initial={{ scale: shouldReduceMotion ? 1 : 1.08, opacity: 0 }}
-          whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{
-            type: "spring",
-            stiffness: 38,
-            damping: 18,
-            delay: 0.15
-          }}
-          className="md:col-span-7 w-full aspect-[594/362] relative z-10 group bg-transparent"
-        >
-          <Image
-            src="/projects/villa_3d_render.webp"
-            alt="تصميم ثلاثي الأبعاد لفيلا فخمة"
-            fill
-            loading="eager"
-            sizes="(max-width: 768px) 100vw, 55vw"
-            className="object-contain object-center md:object-left transition-transform duration-[6000ms] ease-luxury group-hover:-translate-y-2.5 group-hover:scale-105"
-          />
-        </motion.div>
+        {/* Image Column — Compact, balanced architectural scale */}
+        <div className="md:col-span-6 w-full flex items-center justify-center md:justify-end">
+          <motion.div
+            initial={{ scale: shouldReduceMotion ? 1 : 1.06, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{
+              type: "spring",
+              stiffness: 38,
+              damping: 18,
+              delay: 0.15
+            }}
+            className="w-full max-w-[18.5rem] sm:max-w-[21.5rem] md:max-w-[23rem] lg:max-w-[25.5rem] xl:max-w-[27.5rem] aspect-[594/362] relative z-10 group bg-transparent"
+          >
+            <Image
+              src="/projects/villa_3d_render.webp"
+              alt="تصميم ثلاثي الأبعاد لفيلا فخمة"
+              fill
+              loading="eager"
+              sizes="(max-width: 768px) 340px, 440px"
+              className="object-contain object-center transition-transform duration-[6000ms] ease-luxury group-hover:-translate-y-2 group-hover:scale-104"
+            />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

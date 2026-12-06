@@ -204,21 +204,21 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
                 <span className="text-xs text-text-muted font-el-messiri">الغرف</span>
                 <div className="flex items-center gap-1">
                   <Bed className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-primary shrink-0" />
-                  <span className="font-bold text-text-primary font-mono text-xs sm:text-sm">{property.specs.bedrooms}</span>
+                  <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs sm:text-sm">{property.specs.bedrooms}</span>
                 </div>
               </div>
               <div className="flex flex-col items-center justify-center gap-1 py-0.5 text-center border-x border-white/10 min-w-0">
                 <span className="text-xs text-text-muted font-el-messiri">الحمامات</span>
                 <div className="flex items-center gap-1">
                   <Bath className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-primary shrink-0" />
-                  <span className="font-bold text-text-primary font-mono text-xs sm:text-sm">{property.specs.bathrooms}</span>
+                  <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs sm:text-sm">{property.specs.bathrooms}</span>
                 </div>
               </div>
               <div className="flex flex-col items-center justify-center gap-1 py-0.5 text-center min-w-0">
                 <span className="text-xs text-text-muted font-el-messiri">المساحة</span>
                 <div className="flex items-center gap-1">
                   <Ruler className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-primary shrink-0" />
-                  <span className="font-bold text-text-primary font-mono text-xs sm:text-sm">{formatArea(property.specs.area)}</span>
+                  <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs sm:text-sm">{formatArea(property.specs.area)}</span>
                 </div>
               </div>
             </div>
@@ -233,14 +233,14 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
               </p>
               {property.pricing.monthlyInstallment && (
                 <p className="text-xs text-text-muted mt-0.5 font-el-messiri whitespace-nowrap">
-                  قسط: <strong className="text-white font-mono"><PriceDisplay amount={property.pricing.monthlyInstallment} /></strong>
+                  قسط: <strong className="text-white font-el-messiri tabular-nums"><PriceDisplay amount={property.pricing.monthlyInstallment} /></strong>
                 </p>
               )}
             </div>
 
             <Link
               href={`/property/${property.slug}`}
-              className="py-2.5 px-3.5 sm:py-3 sm:px-6 text-xs md:text-sm font-bold btn-premium-gold flex items-center gap-1.5 sm:gap-2 group/btn cursor-pointer font-el-messiri shrink-0 whitespace-nowrap rounded-xl shadow-md min-h-[2.5rem]"
+              className="py-1.5 px-6 sm:px-9 h-9 sm:h-10 text-xs sm:text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 group/btn cursor-pointer font-el-messiri shrink-0 whitespace-nowrap rounded-full shadow-md"
             >
               <span>عرض كامل التفاصيل</span>
               <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover/btn:-translate-x-1 shrink-0" />
@@ -254,7 +254,7 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
 
 function SimplifiedPropertyCard({ property }: { property: Property }) {
   return (
-    <div className="group relative flex flex-col h-full bg-bg-navy/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 transition-colors duration-300 hover:border-border-gold/30 hover:bg-bg-navy/60 md:hover:-translate-y-1 w-[min(82vw,19.375rem)] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
+    <div className="group relative flex flex-col h-full bg-bg-navy/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 transition-colors duration-300 hover:border-border-gold/30 hover:bg-bg-navy/60 md:hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
       <div className="absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
 
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-deep">
@@ -263,7 +263,8 @@ function SimplifiedPropertyCard({ property }: { property: Property }) {
           src={property.media.thumbnail || getPropertyImage(property.type)}
           alt={property.title}
           fill
-          sizes="(max-width: 768px) 200px, 290px"
+          loading="eager"
+          sizes="(max-width: 768px) 280px, 310px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute top-3 end-3 z-20">
@@ -295,7 +296,7 @@ function SimplifiedPropertyCard({ property }: { property: Property }) {
             <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span className="truncate">{property.specs.bedrooms} غرف</span>
           </span>
-          <span className="flex items-center justify-center gap-1.5 font-mono text-center px-1 min-w-0 border-s border-white/15">
+          <span className="flex items-center justify-center gap-1.5 font-el-messiri tabular-nums text-center px-1 min-w-0 border-s border-white/15">
             <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span className="truncate">{formatArea(property.specs.area)}</span>
           </span>
@@ -311,7 +312,7 @@ function SimplifiedPropertyCard({ property }: { property: Property }) {
 
           <Link
             href={`/property/${property.slug}`}
-            className="py-2 px-4 text-xs font-bold btn-premium-gold flex items-center gap-1 cursor-pointer font-el-messiri min-h-[2.75rem]"
+            className="py-1.5 px-6 min-w-[6.75rem] h-9 text-xs font-bold btn-premium-gold flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri whitespace-nowrap"
           >
             <span>عرض</span>
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -582,17 +583,17 @@ export default function PropertyListingsSection({
                           <td className="py-3 px-5 text-text-secondary border-x border-border-gold/10 text-start whitespace-nowrap">
                             {property.location.city}، {property.location.district}
                           </td>
-                          <td className="py-3 px-5 font-mono text-gold-primary border-x border-border-gold/10 font-semibold text-start whitespace-nowrap">
+                          <td className="py-3 px-5 font-el-messiri tabular-nums text-gold-primary border-x border-border-gold/10 font-semibold text-start whitespace-nowrap">
                             {property.specs.area} م²
                           </td>
                           <td className="py-3 px-5 text-text-secondary border-x border-border-gold/10 text-start whitespace-nowrap">
                             {property.specs.bedrooms} غرف / {property.specs.bathrooms} حمام
                           </td>
-                          <td className="py-3 px-5 font-bold text-gold-primary font-mono border-x border-border-gold/10 text-start whitespace-nowrap">
+                          <td className="py-3 px-5 font-bold text-gold-primary font-el-messiri tabular-nums border-x border-border-gold/10 text-start whitespace-nowrap">
                             <PriceDisplay amount={property.pricing.price} />
                           </td>
                           <td className="py-3 px-5 text-center border-x border-border-gold/10">
-                            <Link href={`/property/${property.slug}`} className="py-2 px-5 text-xs font-bold btn-premium-gold rounded-md font-el-messiri whitespace-nowrap min-w-[7.8125rem] min-h-[2.75rem] flex items-center justify-center">
+                            <Link href={`/property/${property.slug}`} className="py-1.5 px-6 h-9 text-xs font-bold btn-premium-gold rounded-full font-el-messiri whitespace-nowrap min-w-[8.5rem] flex items-center justify-center">
                               عرض كامل التفاصيل
                             </Link>
                           </td>
@@ -606,19 +607,8 @@ export default function PropertyListingsSection({
               <>
                 {featuredProperty && <FeaturedPropertyCard property={featuredProperty} />}
                 {carouselProperties.length > 0 && (
-                  <div data-pf-carousel className="w-full overflow-x-auto overscroll-x-contain snap-x snap-mandatory py-2 scrollbar-none md:hidden" aria-label="المزيد من الوحدات العقارية">
-                    <div className="flex w-max gap-4">
-                      {carouselProperties.map(property => (
-                        <div key={property.id} className="shrink-0 snap-start">
-                          <SimplifiedPropertyCard property={property} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {carouselProperties.length > 0 && (
-                  <div data-pf-carousel className="hidden md:block w-full relative overflow-hidden py-4 select-none" dir="ltr">
-                    <div className="flex flex-row flex-nowrap gap-4 sm:gap-6 w-max animate-marquee-ltr hover:[animation-play-state:paused] cursor-pointer">
+                  <div data-pf-carousel className="w-full relative overflow-hidden py-4 select-none" dir="ltr" aria-label="المزيد من الوحدات العقارية">
+                    <div className="flex flex-row flex-nowrap gap-4 sm:gap-6 w-max animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused] cursor-pointer">
                       {getMarqueeItems(carouselProperties).map((property, idx) => (
                         <div key={`${property.id}-marquee-${idx}`} dir="rtl">
                           <SimplifiedPropertyCard property={property} />

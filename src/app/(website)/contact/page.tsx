@@ -174,7 +174,7 @@ export default function ContactPage() {
                     <h4 className="text-base font-bold text-white font-el-messiri truncate">هاتف المبيعات</h4>
                   </div>
                 </div>
-                <p className="text-base text-text-secondary font-mono mb-3.5" dir="ltr">+966 12 600 0000</p>
+                <p className="text-base text-text-secondary font-el-messiri tabular-nums mb-3.5" dir="ltr">+966 12 600 0000</p>
                 <a
                   href="tel:+966126000000"
                   className="w-full py-2 px-3 text-base font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 font-el-messiri cursor-pointer"
@@ -198,7 +198,7 @@ export default function ContactPage() {
                     <h4 className="text-base font-bold text-white font-el-messiri truncate">واتساب المستشارين</h4>
                   </div>
                 </div>
-                <p className="text-base text-text-secondary font-mono mb-3.5" dir="ltr">+966 55 883 7846</p>
+                <p className="text-base text-text-secondary font-el-messiri tabular-nums mb-3.5" dir="ltr">+966 55 883 7846</p>
                 <a
                   href="https://wa.me/966558837846"
                   target="_blank"
@@ -224,7 +224,7 @@ export default function ContactPage() {
                     <h4 className="text-base font-bold text-white font-el-messiri truncate">البريد الإلكتروني</h4>
                   </div>
                 </div>
-                <p className="text-base text-text-secondary font-mono mb-3.5 truncate" dir="ltr">info@alghrbiagolden.com</p>
+                <p className="text-base text-text-secondary font-el-messiri mb-3.5 truncate" dir="ltr">info@alghrbiagolden.com</p>
                 <a
                   href="mailto:info@alghrbiagolden.com"
                   className="w-full py-2 px-3 text-base font-bold btn-premium-glass rounded-xl flex items-center justify-center gap-1.5 font-el-messiri cursor-pointer"
@@ -374,7 +374,7 @@ export default function ContactPage() {
                               pattern="^(05|009665|\+9665)\d{8}$"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
-                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-10 pe-4 py-2.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-mono"
+                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-10 pe-4 py-2.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-el-messiri tabular-nums"
                               placeholder="05xxxxxxxx"
                             />
                           </div>
@@ -391,7 +391,7 @@ export default function ContactPage() {
                               type="email"
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
-                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-10 pe-4 py-2.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-mono"
+                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-10 pe-4 py-2.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-el-messiri tabular-nums"
                               placeholder="username@domain.com"
                             />
                           </div>
@@ -486,7 +486,7 @@ export default function ContactPage() {
                         تم استلام رسالتكم بنجاح
                       </h4>
                       <p className="text-base text-gold-deep font-semibold">
-                        رقم المتابعة الخاص بطلبكم: <span className="font-mono text-slate-800">#AG-{Math.floor(1000 + Math.random() * 9000)}</span>
+                        رقم المتابعة الخاص بطلبكم: <span className="font-el-messiri tabular-nums text-slate-800">#AG-{Math.floor(1000 + Math.random() * 9000)}</span>
                       </p>
                       <p className="text-base text-slate-600 leading-relaxed pt-2">
                         نشكر اهتمامكم بشركة الغربية الذهبية. تم توجيه رسالتكم للقسم المعني وسيتواصل معكم المستشار الاستثماري المختص عبر الهاتف أو الواتساب خلال ساعات معدودة.
@@ -514,9 +514,9 @@ export default function ContactPage() {
               <div className="space-y-4">
                 <motion.h3 
                   variants={fadeUpVariants}
-                  className="text-sm font-bold text-gold-primary uppercase tracking-wider font-serif text-start"
+                  className="text-sm font-bold text-gold-primary font-el-messiri text-start"
                 >
-                  CORPORATE OFFICES / مكاتبنا وفروعنا
+                  <span className="tracking-wider uppercase">CORPORATE OFFICES</span> / مكاتبنا وفروعنا
                 </motion.h3>
                 
                 <motion.div 
@@ -574,11 +574,11 @@ export default function ContactPage() {
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Phone className="w-4 h-4 text-gold-primary shrink-0" />
-                          <span className="font-mono" dir="ltr">+966 12 600 0000</span>
+                          <span className="font-el-messiri tabular-nums" dir="ltr">+966 12 600 0000</span>
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Mail className="w-4 h-4 text-gold-primary shrink-0" />
-                          <span className="font-mono text-base break-all">jeddah@alghrbiagolden.com</span>
+                          <span className="font-el-messiri text-base break-all">jeddah@alghrbiagolden.com</span>
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Clock className="w-4 h-4 text-gold-primary shrink-0" />
@@ -627,11 +627,11 @@ export default function ContactPage() {
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Phone className="w-4 h-4 text-gold-primary shrink-0" />
-                          <span className="font-mono" dir="ltr">+966 11 400 0000</span>
+                          <span className="font-el-messiri tabular-nums" dir="ltr">+966 11 400 0000</span>
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Mail className="w-4 h-4 text-gold-primary shrink-0" />
-                          <span className="font-mono text-base break-all">riyadh@alghrbiagolden.com</span>
+                          <span className="font-el-messiri text-base break-all">riyadh@alghrbiagolden.com</span>
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Clock className="w-4 h-4 text-gold-primary shrink-0" />
@@ -747,7 +747,7 @@ export default function ContactPage() {
                 <Instagram className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">إنستغرام</h4>
-              <span className="text-sm text-gold-deep font-mono font-semibold break-all block mt-0.5" dir="ltr">@alghrbiagolden</span>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-0.5" dir="ltr">@alghrbiagolden</span>
               <p className="text-base text-slate-600 leading-relaxed mt-2.5 mb-5 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
                 تابع تغطياتنا الميدانية وجولاتنا الحية لمشاريعنا الفاخرة وتصاميمنا العصرية أولاً بأول.
               </p>
@@ -776,7 +776,7 @@ export default function ContactPage() {
                 <Youtube className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">يوتيوب</h4>
-              <span className="text-sm text-gold-deep font-mono font-semibold break-all block mt-0.5" dir="ltr">Golden Western</span>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-0.5" dir="ltr">Golden Western</span>
               <p className="text-base text-slate-600 leading-relaxed mt-2.5 mb-5 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
                 شاهد العروض السينمائية وجولات الفيديو عالية الدقة لوحداتنا السكنية ومشاريعنا الكبرى.
               </p>
@@ -805,7 +805,7 @@ export default function ContactPage() {
                 <Linkedin className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">لينكد إن</h4>
-              <span className="text-sm text-gold-deep font-mono font-semibold break-all block mt-0.5" dir="ltr">company/alghrbiagolden</span>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-0.5" dir="ltr">company/alghrbiagolden</span>
               <p className="text-base text-slate-600 leading-relaxed mt-2.5 mb-5 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
                 تواصل معنا للمشاركات المهنية والفرص الاستثمارية والشراكات الاستراتيجية العقارية.
               </p>
@@ -836,7 +836,7 @@ export default function ContactPage() {
                 </svg>
               </div>
               <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">منصة إكس</h4>
-              <span className="text-sm text-gold-deep font-mono font-semibold break-all block mt-0.5" dir="ltr">@alghrbiagolden</span>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-0.5" dir="ltr">@alghrbiagolden</span>
               <p className="text-base text-slate-600 leading-relaxed mt-2.5 mb-5 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
                 ابق على اطلاع بآخر أخبار التطوير العقاري وتحديثات أعمال التشييد وبناء مشاريعنا الجارية.
               </p>

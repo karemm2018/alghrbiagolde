@@ -80,7 +80,7 @@ export default function Footer() {
               <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.96] border border-gold-primary/30 shadow-sm">
                 <div className="text-start min-w-0">
                   <span className="block text-xs text-slate-500 font-medium">الترخيص العقاري (فال)</span>
-                  <span className="block text-sm font-bold text-slate-900 font-mono tracking-wide mt-0.5">1200021665</span>
+                  <span className="block text-sm font-bold text-slate-900 font-el-messiri tabular-nums mt-0.5">1200021665</span>
                 </div>
                 <div className="relative w-11 h-9 flex items-center justify-center shrink-0">
                   <Image
@@ -96,7 +96,7 @@ export default function Footer() {
               <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.96] border border-gold-primary/30 shadow-sm">
                 <div className="text-start min-w-0">
                   <span className="block text-xs text-slate-500 font-medium">الهيئة العامة للعقار</span>
-                  <span className="block text-sm font-bold text-slate-900 font-mono tracking-wide mt-0.5">1100018593</span>
+                  <span className="block text-sm font-bold text-slate-900 font-el-messiri tabular-nums mt-0.5">1100018593</span>
                 </div>
                 <div className="relative w-16 h-9 flex items-center justify-center shrink-0">
                   <Image
@@ -181,7 +181,7 @@ export default function Footer() {
               >
                 <Phone className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
                 <span className="font-bold text-white font-el-messiri break-words min-w-0">
-                  الرقم الموحد: <bdi dir="ltr" className="font-mono">920016581</bdi>
+                  الرقم الموحد: <bdi dir="ltr" className="font-el-messiri tabular-nums">920016581</bdi>
                 </span>
               </a>
 
@@ -190,7 +190,7 @@ export default function Footer() {
                 className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm min-w-0"
               >
                 <Phone className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-                <span className="font-bold text-white font-mono break-all" dir="ltr">
+                <span className="font-bold text-white font-el-messiri tabular-nums break-all" dir="ltr">
                   0558837846
                 </span>
               </a>
@@ -205,7 +205,7 @@ export default function Footer() {
                 className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm min-w-0"
               >
                 <Mail className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-                <span className="font-mono text-white break-all" dir="ltr">
+                <span className="font-el-messiri text-white break-all" dir="ltr">
                   info@alghrbia.sa
                 </span>
               </a>
@@ -278,7 +278,7 @@ export default function Footer() {
           {/* Centered Corporate Details (Naturally single-line on desktop, wraps cleanly under 200% zoom) */}
           <div className="text-center text-base text-slate-300 leading-relaxed font-el-messiri space-y-1.5 max-w-full">
             <p className="font-semibold text-slate-100">
-              شركة الغربية الذهبية للتطوير العقاري | سجل تجاري: <bdi dir="ltr" className="font-mono">4030489953</bdi> | الرقم الموحد: <bdi dir="ltr" className="font-mono">920016581</bdi>
+              شركة الغربية الذهبية للتطوير العقاري | سجل تجاري: <bdi dir="ltr" className="font-el-messiri tabular-nums">4030489953</bdi> | الرقم الموحد: <bdi dir="ltr" className="font-el-messiri tabular-nums">920016581</bdi>
             </p>
             <p className="text-slate-400">
               جدة، حي السلامة، طريق الأمير سلطان | <bdi dir="ltr">info@alghrbia.sa</bdi> | <bdi dir="ltr">Golden Western Real Estate Development</bdi>
@@ -290,7 +290,7 @@ export default function Footer() {
       {/* Footer Bottom Copyright Bar */}
       <div className="w-full relative z-10 border-t border-white/[0.06] bg-[#040913]/95 backdrop-blur-md pt-7 pb-[clamp(4.5rem,8dvh,6rem)]">
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center text-slate-300 text-base">
-          <p className="font-mono" dir="ltr">
+          <p className="font-el-messiri tabular-nums" dir="ltr">
             &copy; {new Date().getFullYear()} GOLDEN WESTERN. All Rights Reserved.
           </p>
           <p className="text-slate-400 font-el-messiri mt-1.5">

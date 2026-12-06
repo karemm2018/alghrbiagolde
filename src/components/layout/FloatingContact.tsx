@@ -10,24 +10,24 @@ export default function FloatingContact() {
 
   return (
     <>
-      {/* 1. Floating Phone Call Button - Bottom Start (Right in RTL) */}
+      {/* 1. Floating Phone Call Button - Above SearchBar on mobile/tablet, aligned level with SearchBar on desktop */}
       <a
         href={phoneUrl}
         data-pf-ignore
-        className="fixed bottom-4 start-4 sm:bottom-6 sm:start-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep hover:from-gold-primary hover:to-gold-light text-bg-midnight border border-gold-light/20 flex items-center justify-center shadow-[0_4px_16px_rgba(201,169,110,0.3)] hover:shadow-[0_4px_24px_rgba(201,169,110,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 group select-none"
+        className="fixed bottom-[5.75rem] start-4 sm:bottom-[6rem] sm:start-6 lg:bottom-11 lg:start-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep hover:from-gold-primary hover:to-gold-light text-bg-midnight border border-gold-light/30 flex items-center justify-center shadow-[0_6px_20px_rgba(201,169,110,0.35),inset_0_1px_1px_rgba(255,255,255,0.45)] hover:shadow-[0_8px_28px_rgba(201,169,110,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 group select-none"
         title="اتصال هاتفي مباشر"
         aria-label="اتصال هاتفي مباشر"
       >
         <Phone className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" aria-hidden="true" />
       </a>
 
-      {/* 2. Floating WhatsApp Button - Bottom End (Left in RTL) */}
+      {/* 2. Floating WhatsApp Button - Above SearchBar on mobile/tablet, aligned level with SearchBar on desktop */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         data-pf-ignore
-        className="fixed bottom-4 end-4 sm:bottom-6 sm:end-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep hover:from-gold-primary hover:to-gold-light text-bg-midnight border border-gold-light/20 flex items-center justify-center shadow-[0_4px_16px_rgba(201,169,110,0.3)] hover:shadow-[0_4px_24px_rgba(201,169,110,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 select-none"
+        className="fixed bottom-[5.75rem] end-4 sm:bottom-[6rem] sm:end-6 lg:bottom-11 lg:end-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep hover:from-gold-primary hover:to-gold-light text-bg-midnight border border-gold-light/30 flex items-center justify-center shadow-[0_6px_20px_rgba(201,169,110,0.35),inset_0_1px_1px_rgba(255,255,255,0.45)] hover:shadow-[0_8px_28px_rgba(201,169,110,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 select-none"
         title="محادثة واتساب فورية"
         aria-label="محادثة واتساب فورية"
       >

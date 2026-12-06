@@ -126,7 +126,7 @@ export default function InquiryModal() {
                     type="tel"
                     required
                     pattern="^(05|009665|\+9665)\d{8}$"
-                    className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-mono"
+                    className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-el-messiri tabular-nums"
                     placeholder="05xxxxxxxx"
                   />
                 </div>

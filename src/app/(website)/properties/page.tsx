@@ -99,7 +99,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
                 <PriceDisplay amount={property.pricing.price} />
               </span>
               {property.pricing.pricePerMeter > 0 && (
-                <span className="flex items-center justify-end gap-1 text-xs text-text-secondary mt-0.5 font-mono">
+                <span className="flex items-center justify-end gap-1 text-xs text-text-secondary mt-0.5 font-el-messiri tabular-nums">
                   (<PriceDisplay amount={property.pricing.pricePerMeter} /> / م²)
                 </span>
               )}
@@ -123,21 +123,21 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
               <span className="text-xs text-text-muted">المساحة</span>
               <div className="flex items-center gap-1 font-bold text-white">
                 <Ruler className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gold-primary shrink-0" />
-                <span className="text-xs font-mono">{formatArea(property.specs.area)}</span>
+                <span className="text-xs font-el-messiri tabular-nums">{formatArea(property.specs.area)}</span>
               </div>
             </div>
             <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 border-s border-white/5 min-w-0">
               <span className="text-xs text-text-muted">الغرف</span>
               <div className="flex items-center gap-1 font-bold text-white">
                 <Bed className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gold-primary shrink-0" />
-                <span className="text-xs font-mono">{property.specs.bedrooms}</span>
+                <span className="text-xs font-el-messiri tabular-nums">{property.specs.bedrooms}</span>
               </div>
             </div>
             <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 border-s border-white/5 min-w-0">
               <span className="text-xs text-text-muted">الحمامات</span>
               <div className="flex items-center gap-1 font-bold text-white">
                 <Bath className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gold-primary shrink-0" />
-                <span className="text-xs font-mono">{property.specs.bathrooms}</span>
+                <span className="text-xs font-el-messiri tabular-nums">{property.specs.bathrooms}</span>
               </div>
             </div>
             <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 border-s border-white/5 min-w-0">
@@ -795,7 +795,7 @@ export default function PropertiesPage() {
 
               {/* Status Results Count */}
               <div className="text-xs text-text-secondary">
-                تم العثور على <strong className="text-gold-primary font-mono text-sm">{filteredProperties.length}</strong> وحدة مطروحة
+                تم العثور على <strong className="text-gold-primary font-el-messiri tabular-nums text-sm">{filteredProperties.length}</strong> وحدة مطروحة
               </div>
             </div>
 
@@ -1033,17 +1033,17 @@ export default function PropertiesPage() {
                               </td>
 
                               {/* Area */}
-                              <td className="py-3 px-5 font-bold border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap font-mono">
+                              <td className="py-3 px-5 font-bold border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap font-el-messiri tabular-nums">
                                 {new Intl.NumberFormat('en-US').format(property.specs.area)} م²
                               </td>
 
                               {/* Specs */}
-                              <td className="py-3 px-5 text-text-secondary border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap font-mono">
+                              <td className="py-3 px-5 text-text-secondary border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap font-el-messiri tabular-nums">
                                 {property.specs.bedrooms} غرف / {property.specs.bathrooms} حمامات
                               </td>
 
                               {/* Price */}
-                              <td className="py-3 px-5 font-bold text-gold-primary font-mono border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">
+                              <td className="py-3 px-5 font-bold text-gold-primary font-el-messiri tabular-nums border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">
                                 <PriceDisplay amount={property.pricing.price} />
                               </td>
 
@@ -1051,7 +1051,7 @@ export default function PropertiesPage() {
                               <td className="py-3 px-5 text-center border-x border-border-gold/10 first:border-s-0 last:border-e-0">
                                 <Link
                                   href={`/property/${property.slug}`}
-                                  className="py-1.5 px-5 text-xs font-bold btn-premium-gold rounded-md inline-block font-el-messiri whitespace-nowrap text-center"
+                                  className="py-1.5 px-6 h-9 text-xs font-bold btn-premium-gold rounded-full inline-flex items-center justify-center font-el-messiri whitespace-nowrap text-center"
                                 >
                                   التفاصيل
                                 </Link>

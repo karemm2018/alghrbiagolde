@@ -1,7 +1,7 @@
 // src/components/layout/Navbar.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -12,7 +12,15 @@ import { useInquiryStore } from '../../store/useInquiryStore';
 export default function Navbar() {
   const pathname = usePathname();
   const [showMobileMenu, setShowMobileMenu] = useState<boolean>(false);
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const openInquiry = useInquiryStore((state) => state.open);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navLinks = [
     { href: '/', label: 'الرئيسية', icon: Home },
@@ -23,32 +31,36 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="site-header-pill fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] lg:w-[var(--pf-framed-width)] z-45 bg-gradient-to-b from-[#0D213F]/90 to-[#08172D]/95 backdrop-blur-2xl border border-gold-primary/25 rounded-[2.2rem] sm:rounded-full transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-gold-primary/45 hover:shadow-[0_20px_60px_rgba(201,169,110,0.1),inset_0_1px_1px_rgba(255,255,255,0.2)]">
-      <div className="site-header-inner px-3 sm:px-6 lg:px-4 xl:px-8 h-14 sm:h-20 flex items-center justify-between gap-2 overflow-hidden">
+    <header
+      className={`site-header-pill fixed top-2.5 sm:top-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] lg:w-[var(--pf-framed-width)] z-45 rounded-[2rem] sm:rounded-full transition-all duration-500 ${
+        isScrolled ? 'liquid-glass-header-scrolled' : 'liquid-glass-header'
+      }`}
+    >
+      <div className="site-header-inner px-2.5 sm:px-4 lg:px-3.5 xl:px-5 h-[3.125rem] sm:h-[3.625rem] lg:h-[3.75rem] flex items-center justify-between gap-2 overflow-hidden">
         {/* Logo (Right side in RTL) */}
-        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 xl:gap-3 cursor-pointer group/logo shrink-0">
-          <div className="relative w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 flex items-center justify-center transition-transform duration-300 group-hover/logo:scale-105 shrink-0">
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 cursor-pointer group/logo shrink-0">
+          <div className="relative w-7 h-7 sm:w-8 sm:h-8 xl:w-9 xl:h-9 flex items-center justify-center transition-transform duration-300 group-hover/logo:scale-105 shrink-0 drop-shadow-[0_2px_6px_rgba(6,13,26,0.55)]">
             <Image
               src="/logo-new.webp"
               alt="الغربية الذهبية"
-              width={48}
-              height={48}
+              width={40}
+              height={40}
               className="object-contain w-full h-full"
               priority
             />
           </div>
           <div className="text-start flex flex-col justify-center">
-            <span className="block text-sm font-bold text-white leading-tight font-el-messiri transition-colors duration-300 group-hover/logo:text-white whitespace-nowrap">
+            <span className="block text-sm font-bold text-white leading-tight font-el-messiri transition-colors duration-300 group-hover/logo:text-gold-pale whitespace-nowrap [text-shadow:0_1px_4px_rgba(6,13,26,0.75)]">
               الغربية الذهبية
             </span>
-            <span className="block text-xs text-white/80 tracking-[0.06em] xl:tracking-[0.14em] font-serif uppercase font-medium mt-0.5 whitespace-nowrap leading-none">
+            <span className="block text-xs text-white/85 tracking-[0.06em] xl:tracking-[0.12em] font-serif uppercase font-medium mt-0.5 whitespace-nowrap leading-none [text-shadow:0_1px_3px_rgba(6,13,26,0.7)]">
               GOLDEN WESTERN
             </span>
           </div>
         </Link>
 
-        {/* Navigation links (Center - Strictly locked visible on desktop >= 1024px) */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-xs xl:text-sm font-semibold relative bg-[#060D1A]/40 border border-white/5 rounded-full p-1 xl:p-1.5 shadow-[inset_0_1px_1px_rgba(0,0,0,0.3)]">
+        {/* Navigation links (Center - Compact recessed smoked glass tray with sculpted depth tabs) */}
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs xl:text-sm font-semibold relative liquid-glass-nav-tray rounded-full p-1">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             const Icon = link.icon;
@@ -56,20 +68,20 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative px-2 xl:px-4 py-1.5 xl:py-2 transition-all duration-300 flex items-center gap-1 xl:gap-2 rounded-full group ${
- isActive
- ? 'text-gold-primary font-bold'
- : 'text-slate-300 hover:text-white'
- }`}
+                className={`relative px-2.5 xl:px-3.5 py-1.5 transition-all duration-300 flex items-center gap-1.5 rounded-full group ${
+                  isActive
+                    ? 'text-gold-pale font-bold [text-shadow:0_1px_4px_rgba(6,13,26,0.85)]'
+                    : 'text-white/90 hover:text-white hover:bg-white/[0.11] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_4px_12px_rgba(0,0,0,0.28)] [text-shadow:0_1px_3px_rgba(6,13,26,0.7)]'
+                }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeNavPill"
-                    className="absolute inset-0 bg-gold-primary/10 border border-gold-primary/30 rounded-full"
+                    className="absolute inset-0 liquid-glass-nav-pill rounded-full"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
-                <Icon className={`w-3.5 h-3.5 xl:w-4 xl:h-4 transition-transform duration-300 group-hover:scale-110 z-10 ${isActive ? 'text-gold-primary' : 'text-slate-400 group-hover:text-gold-primary/85'}`} />
+                <Icon className={`w-3.5 h-3.5 xl:w-4 xl:h-4 transition-transform duration-300 group-hover:scale-110 z-10 ${isActive ? 'text-gold-light drop-shadow-[0_1px_2px_rgba(6,13,26,0.75)]' : 'text-white/75 group-hover:text-gold-light'}`} />
                 <span className="relative z-10 whitespace-nowrap">{link.label}</span>
               </Link>
             );
@@ -77,10 +89,10 @@ export default function Navbar() {
         </nav>
 
         {/* CTA Button & Mobile Trigger (Left side in RTL) */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
-            className="site-header-cta py-1.5 px-3 lg:py-2 lg:px-3.5 xl:py-2.5 xl:px-5 text-xs xl:text-sm font-bold btn-premium-gold shrink-0 font-el-messiri whitespace-nowrap"
+            className="site-header-cta h-8 sm:h-9 px-4 lg:px-4 xl:px-6 text-xs xl:text-sm font-bold btn-premium-gold shrink-0 font-el-messiri whitespace-nowrap shadow-[0_6px_16px_rgba(201,169,110,0.32),inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-1.5px_2px_rgba(122,94,42,0.35)]"
             onClick={openInquiry}
           >
             <span>احجز جولتك <span className="site-header-cta-extra">الخاصة</span></span>
@@ -90,14 +102,14 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setShowMobileMenu(!showMobileMenu)}
-            className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center border border-white/10 text-slate-300 hover:text-gold-primary transition-colors cursor-pointer shrink-0"
+            className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-white/[0.12] border border-white/25 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(0,0,0,0.3)] hover:bg-white/[0.20] hover:border-gold-primary/60 hover:text-gold-light transition-all duration-300 cursor-pointer shrink-0"
             title="القائمة"
             aria-label="القائمة"
           >
             {showMobileMenu ? (
-              <X className="w-4 h-4 sm:w-5 sm:h-5 text-gold-primary" />
+              <X className="w-4 h-4 text-gold-light" />
             ) : (
-              <svg className="w-4 h-4 sm:w-5 sm:h-5 text-gold-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <svg className="w-4 h-4 text-gold-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
@@ -115,7 +127,7 @@ export default function Navbar() {
             transition={{ duration: 0.25, ease: 'easeInOut' }}
             className="lg:hidden absolute top-full left-0 right-0 w-full mt-3 z-40 max-h-[75dvh] overflow-y-auto rounded-[2rem]"
           >
-            <div className="p-5 bg-gradient-to-b from-[#0D213F]/95 to-[#08172D]/98 backdrop-blur-2xl border border-gold-primary/20 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.1)] flex flex-col gap-2.5">
+            <div className="p-5 bg-[#08172D]/82 backdrop-blur-2xl border border-white/25 rounded-[2rem] shadow-[0_24px_60px_rgba(0,0,0,0.75),inset_0_1.5px_1px_rgba(255,255,255,0.28)] flex flex-col gap-2.5">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 const Icon = link.icon;

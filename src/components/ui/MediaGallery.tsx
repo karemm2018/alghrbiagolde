@@ -227,7 +227,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
  }`}
               >
                 <Video className="w-6 h-6 text-gold-primary" />
-                <span className="absolute bottom-1 end-1 bg-black/75 text-xs text-white px-1.5 py-0.5 rounded font-mono font-bold">
+                <span className="absolute bottom-1 end-1 bg-black/75 text-xs text-white px-1.5 py-0.5 rounded font-el-messiri tabular-nums font-bold">
                   فيديو {idx + 1}
                 </span>
               </button>

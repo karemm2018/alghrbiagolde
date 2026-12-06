@@ -58,7 +58,7 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
   ];
 
   return (
-    <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-t border-border-gold/15 pt-32 sm:pt-36 lg:pt-40 pb-16" data-pf-full-bleed>
+    <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-t border-border-gold/15 pt-20 sm:pt-24 lg:pt-28 pb-16" data-pf-full-bleed>
       <section className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
         <motion.div
           initial="hidden"
@@ -113,7 +113,7 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
                 {/* Golden luxury overlay */}
                 <div className={`absolute inset-0 bg-gold-primary/5 transition-opacity duration-500 z-15 pointer-events-none ${isSelected ? 'opacity-100' : 'opacity-0'}`}></div>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-bg-deep/95 via-bg-deep/30 to-transparent z-10 pointer-events-none"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-bg-midnight/95 via-bg-deep/45 to-transparent z-10 pointer-events-none"></div>
                 <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105 pointer-events-none">
                   <Image
                     src={city.image}
@@ -128,8 +128,8 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
                 <div className="absolute bottom-4 start-4 sm:bottom-6 sm:start-6 z-20 text-start">
                   <h3 className="text-lg md:text-xl font-bold text-white mb-1 font-el-messiri">{city.name}</h3>
                   <p className="text-base text-gold-light font-semibold">{city.subtitle}</p>
-                  <p className="text-sm text-white/80 font-bold mt-1 font-mono">
-                    {city.count} عقار متاح
+                  <p className="text-sm text-white/95 font-medium mt-1.5 font-el-messiri tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+                    <span className="text-gold-pale font-bold">{city.count}</span> عقار متاح
                   </p>
                 </div>
               </motion.div>

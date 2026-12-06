@@ -67,21 +67,21 @@ export default function SearchBarSection({
   const [isFiltersOpenComplete, setIsFiltersOpenComplete] = useState<boolean>(false);
 
   return (
-    <section id="search-filter-section" className="relative z-40 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto -mt-[9.5rem] sm:-mt-28 lg:-mt-32">
-      <form onSubmit={handleSearch} className="relative w-full">
-        {/* Fully rounded (pill) glassmorphic search bar container */}
-        <div className="p-1.5 sm:p-2.5 bg-white/10 backdrop-blur-xl border border-border-gold/30 rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.65)] hover:border-border-gold/50 relative z-50 transition-all duration-300">
-          <div className="w-full bg-bg-royal/40 border border-border-gold/25 rounded-full p-1.5 sm:p-2 flex items-center justify-between gap-2 shadow-inner">
+    <section id="search-filter-section" className="relative z-40 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto -mt-[5rem] sm:-mt-[5.25rem] lg:-mt-[6.125rem]">
+      <form onSubmit={handleSearch} className="relative w-full max-w-[54rem] mx-auto">
+        {/* Sleek single-layer Liquid Glass search capsule — exact width match with filter drawer */}
+        <div className="w-full relative z-50">
+          <div className="liquid-glass-search w-full rounded-full p-2 flex items-center justify-between gap-2">
             {/* Search Input */}
-            <div className="flex-1 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 min-w-0">
-              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gold-primary shrink-0" />
+            <div className="flex-1 flex items-center gap-2.5 ps-3.5 sm:ps-4 pe-1 min-w-0">
+              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gold-light shrink-0 drop-shadow-[0_1px_3px_rgba(6,13,26,0.65)]" aria-hidden="true" />
               <input
                 id="hero-search-input"
                 type="text"
-                placeholder="ابحث بالحي، اسم المشروع، أو المعالم..."
+                placeholder="ابحث بالحي أو اسم المشروع..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent border-none outline-none text-sm sm:text-base text-white placeholder-white/40 font-el-messiri text-start min-w-0 truncate"
+                className="w-full bg-transparent border-none outline-none text-sm sm:text-base font-medium text-white placeholder:text-white/85 font-el-messiri text-start min-w-0 [text-shadow:0_1px_4px_rgba(6,13,26,0.75)]"
               />
             </div>
 
@@ -90,7 +90,7 @@ export default function SearchBarSection({
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="text-white/40 hover:text-white shrink-0 p-1.5 cursor-pointer transition-colors duration-200 min-w-[2.75rem] min-h-[2.75rem] flex items-center justify-center rounded-full"
+                className="text-white/75 hover:text-white shrink-0 w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer transition-colors duration-200"
                 title="مسح البحث"
                 aria-label="مسح حقل البحث"
               >
@@ -98,35 +98,38 @@ export default function SearchBarSection({
               </button>
             )}
 
-            {/* Search Submit Button - Perfectly proportioned single line */}
-            <button
-              type="submit"
-              className="h-[2.625rem] px-4 sm:px-6 text-xs sm:text-sm font-bold btn-premium-gold shrink-0 flex items-center gap-1.5 cursor-pointer font-el-messiri rounded-full whitespace-nowrap"
-            >
-              <Search className="w-4 h-4" />
-              <span>بحث</span>
-            </button>
+            {/* Action buttons group */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {/* Search Submit Button — sleek wide pill */}
+              <button
+                type="submit"
+                className="h-10 sm:h-11 px-4 sm:px-7 text-xs sm:text-sm font-bold btn-premium-gold shrink-0 flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri rounded-full whitespace-nowrap shadow-[0_6px_18px_rgba(201,169,110,0.3),inset_0_1.5px_1px_rgba(255,255,255,0.5)]"
+              >
+                <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+                <span>بحث</span>
+              </button>
 
-            {/* Advanced Filter Toggle Trigger Button */}
-            <button
-              type="button"
-              onClick={() => setShowMobileFilters(!showMobileFilters)}
-              className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border transition-all duration-300 cursor-pointer shrink-0 ${
- showMobileFilters
- ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-lg shadow-gold-primary/20 scale-95'
- : 'bg-white/[0.06] text-text-secondary border-border-gold/25 hover:border-gold-primary/40 hover:text-white'
- }`}
-              title="تصفية متقدمة"
-              aria-label="تصفية متقدمة"
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
-              </svg>
-            </button>
+              {/* Advanced Filter Toggle Trigger Button */}
+              <button
+                type="button"
+                onClick={() => setShowMobileFilters(!showMobileFilters)}
+                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border transition-all duration-300 cursor-pointer shrink-0 ${
+                  showMobileFilters
+                    ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-[0_6px_16px_rgba(201,169,110,0.35),inset_0_1px_1px_rgba(255,255,255,0.45)] scale-95'
+                    : 'bg-white/[0.12] text-white border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.32),0_4px_12px_rgba(0,0,0,0.28)] hover:bg-white/[0.20] hover:border-gold-primary/60'
+                }`}
+                title="تصفية متقدمة"
+                aria-label="تصفية متقدمة"
+              >
+                <svg className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.25}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Collapsible Advanced Filters Card */}
+        {/* Collapsible Advanced Filters Card — exact same width as Search Bar */}
         <AnimatePresence>
           {showMobileFilters && (
             <motion.div
@@ -138,10 +141,10 @@ export default function SearchBarSection({
               onAnimationComplete={() => {
                 if (showMobileFilters) setIsFiltersOpenComplete(true);
               }}
-              className={`w-full mt-4 relative z-40 ${isFiltersOpenComplete ? 'overflow-visible' : 'overflow-hidden'}`}
+              className={`w-full mt-3.5 relative z-40 ${isFiltersOpenComplete ? 'overflow-visible' : 'overflow-hidden'}`}
             >
-              <div className="p-5 sm:p-7 bg-bg-midnight/95 backdrop-blur-2xl border border-border-gold/35 rounded-3xl shadow-[0_30px_70px_rgba(0,0,0,0.8)] flex flex-col gap-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+              <div className="p-4 sm:p-5 lg:p-6 bg-[#081529]/82 backdrop-blur-2xl border border-white/25 rounded-3xl shadow-[0_28px_64px_rgba(0,0,0,0.72),inset_0_1.5px_1px_rgba(255,255,255,0.24)] flex flex-col gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3.5 items-end">
                   {/* City */}
                   <div className="space-y-1.5">
                     <label htmlFor="filter-city" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">

@@ -218,7 +218,7 @@ export default function ContactFormSection() {
                         aria-required="true"
                         aria-invalid={!!errors.phone}
                         aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
-                        className={`${fieldClassName} text-left font-mono`}
+                        className={`${fieldClassName} text-left font-el-messiri tabular-nums`}
                       />
                       {errors.phone && <p id="contact-phone-error" className="text-xs text-red-400 mt-1">{errors.phone}</p>}
                     </div>

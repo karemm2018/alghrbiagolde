@@ -240,7 +240,7 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
             {project.tagline || project.description}
           </p>
 
-          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 p-2.5 sm:p-3 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 text-xs text-text-secondary text-center">
+          <div className="grid grid-cols-2 gap-2 p-2.5 sm:p-3 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 text-xs text-text-secondary text-center">
             <div className="flex flex-col gap-0.5 min-w-0">
               <span className="text-xs text-text-muted">تاريخ التسليم</span>
               <span className="font-bold text-white text-xs sm:text-sm">{project.specs.completionDate}</span>
@@ -269,13 +269,13 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
                 rel={project.brochureUrl ? "noopener noreferrer" : undefined}
                 download={!project.brochureUrl}
                 title="تحميل البروفايل PDF"
-                className="p-2 rounded-xl bg-white/5 hover:bg-gold-primary/10 border border-white/10 hover:border-gold-primary/40 text-text-secondary hover:text-gold-primary transition-all cursor-pointer"
+                className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/10 hover:border-gold-primary/40 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
               >
                 <Download className="w-4 h-4" />
               </a>
               <Link
                 href={`/projects/${project.slug}`}
-                className="py-2 px-3.5 sm:px-4 text-xs font-bold btn-premium-gold rounded-xl cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md text-center"
+                className="py-1.5 px-5 min-w-[5.75rem] h-9 text-xs font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md inline-flex items-center justify-center whitespace-nowrap"
               >
                 تفاصيل
               </Link>
@@ -701,7 +701,7 @@ export default function ProjectsPage() {
 
               {/* Status Results Count */}
               <div className="text-xs text-text-secondary">
-                تم العثور على <strong className="text-gold-primary font-mono text-sm">{filteredProjects.length}</strong> مشروع مطروح
+                تم العثور على <strong className="text-gold-primary font-el-messiri tabular-nums text-sm">{filteredProjects.length}</strong> مشروع مطروح
               </div>
             </div>
 
@@ -931,7 +931,7 @@ export default function ProjectsPage() {
 
                             {/* Specs */}
                             <td className="py-3 px-5 text-xs sm:text-sm border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">{project.specs.completionDate}</td>
-                            <td className="py-3 px-5 font-mono text-xs sm:text-sm text-gold-light border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">
+                            <td className="py-3 px-5 font-el-messiri tabular-nums text-xs sm:text-sm text-gold-light border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">
                               {project.specs.availableUnits} / {project.specs.totalUnits}
                             </td>
 

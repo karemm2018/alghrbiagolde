@@ -58,26 +58,26 @@ function FeaturedProjectCard({ project }: { project: Project }) {
               {project.description}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/5 mb-6 text-xs text-text-secondary">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-white/[0.03] border border-white/10 mb-6 text-xs text-text-secondary">
               <div className="min-w-0">
                 <span className="block text-text-muted mb-1 text-xs">تاريخ التسليم</span>
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                  <span className="font-bold text-text-primary text-xs sm:text-sm truncate">{project.specs.completionDate}</span>
+                  <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs sm:text-sm truncate">{project.specs.completionDate}</span>
                 </div>
               </div>
               <div className="min-w-0">
                 <span className="block text-text-muted mb-1 text-xs">إجمالي الوحدات</span>
                 <div className="flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                  <span className="font-bold text-text-primary font-mono text-xs sm:text-sm truncate">{project.specs.totalUnits} وحدة</span>
+                  <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs sm:text-sm truncate">{project.specs.totalUnits} وحدة</span>
                 </div>
               </div>
               <div className="min-w-0">
                 <span className="block text-text-muted mb-1 text-xs">نطاق الأسعار</span>
                 <div className="flex items-center gap-1.5">
                   <Tag className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                  <span className="font-bold text-gold-primary font-mono text-xs sm:text-sm inline-flex items-center gap-1 flex-wrap">
+                  <span className="font-bold text-gold-primary font-el-messiri tabular-nums text-xs sm:text-sm inline-flex items-center gap-1 flex-wrap">
                     <span>تبدأ من</span>
                     <PriceDisplay amount={project.priceRange.min} />
                   </span>
@@ -87,7 +87,7 @@ function FeaturedProjectCard({ project }: { project: Project }) {
                 <span className="block text-text-muted mb-1 text-xs">الوحدات المتاحة</span>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-status-available shrink-0" aria-hidden="true" />
-                  <span className="font-bold text-status-available font-mono text-xs sm:text-sm truncate">{project.specs.availableUnits} وحدة</span>
+                  <span className="font-bold text-status-available font-el-messiri tabular-nums text-xs sm:text-sm truncate">{project.specs.availableUnits} وحدة</span>
                 </div>
               </div>
             </div>
@@ -99,14 +99,14 @@ function FeaturedProjectCard({ project }: { project: Project }) {
               target={project.brochureUrl ? "_blank" : undefined}
               rel={project.brochureUrl ? "noopener noreferrer" : undefined}
               download={!project.brochureUrl}
-              className="w-full py-2.5 px-3 text-xs font-bold btn-premium-gold flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
+              className="w-full py-2 px-4 h-10 text-xs font-bold btn-premium-gold flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri rounded-full"
             >
               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>تحميل البروفايل (PDF)</span>
             </a>
             <Link
               href={`/projects/${project.slug}`}
-              className="w-full py-2.5 px-3 text-xs font-bold btn-premium-glass flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
+              className="w-full py-2 px-4 h-10 text-xs font-bold btn-premium-glass flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri rounded-full"
             >
               <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>استعرض المشروع</span>
@@ -129,7 +129,8 @@ function SimplifiedProjectCard({ project }: { project: Project }) {
           src={project.media.hero || "/projects/amal-stars-showcase.webp"}
           alt={project.name}
           fill
-          sizes="(max-width: 768px) 200px, 290px"
+          loading="eager"
+          sizes="(max-width: 768px) 280px, 310px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute top-3 end-3 z-20">
@@ -157,7 +158,7 @@ function SimplifiedProjectCard({ project }: { project: Project }) {
             <Layers className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span className="truncate">{project.specs.totalUnits} وحدة</span>
           </span>
-          <span className="flex items-center justify-center gap-1.5 font-mono text-center px-1 min-w-0 border-s border-white/15">
+          <span className="flex items-center justify-center gap-1.5 font-el-messiri tabular-nums text-center px-1 min-w-0 border-s border-white/15">
             <Calendar className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span className="truncate">{project.specs.completionDate}</span>
           </span>
@@ -179,13 +180,13 @@ function SimplifiedProjectCard({ project }: { project: Project }) {
               download={!project.brochureUrl}
               title="تحميل البروفايل PDF"
               aria-label="تحميل البروفايل PDF"
-              className="p-2.5 rounded-lg bg-white/5 hover:bg-gold-primary/10 border border-white/10 text-text-secondary hover:text-gold-primary transition-all cursor-pointer min-w-[2.75rem] min-h-[2.75rem] flex items-center justify-center"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/10 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
             >
               <Download className="w-4 h-4" />
             </a>
             <Link
               href={`/projects/${project.slug}`}
-              className="py-2 px-4 text-xs font-bold btn-premium-gold flex items-center gap-1 cursor-pointer font-el-messiri text-center min-h-[2.75rem]"
+              className="py-1.5 px-5 min-w-[6.25rem] h-9 text-xs font-bold btn-premium-gold flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri text-center whitespace-nowrap"
             >
               <span>استعرض</span>
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -325,7 +326,7 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
                         {project.specs.availableUnits} متاح
                       </span>
                     </td>
-                    <td className="py-3 px-5 font-bold text-gold-primary font-mono border-x border-border-gold/10 text-start whitespace-nowrap">
+                    <td className="py-3 px-5 font-bold text-gold-primary font-el-messiri tabular-nums border-x border-border-gold/10 text-start whitespace-nowrap">
                       <span className="inline-flex items-center gap-1.5">
                         <span>من</span>
                         <PriceDisplay amount={project.priceRange.min} />
@@ -342,13 +343,13 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
                           download={!project.brochureUrl}
                           title="تحميل البروفايل PDF"
                           aria-label="تحميل البروفايل PDF"
-                          className="p-2.5 rounded-lg bg-white/5 hover:bg-gold-primary/10 border border-white/10 text-text-secondary hover:text-gold-primary transition-all cursor-pointer min-w-[2.75rem] min-h-[2.75rem] flex items-center justify-center"
+                          className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/10 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
                         >
                           <Download className="w-4 h-4" />
                         </a>
                         <Link
                           href={`/projects/${project.slug}`}
-                          className="py-2 px-5 text-xs font-bold btn-premium-gold rounded-md font-el-messiri whitespace-nowrap min-w-[7.8125rem] min-h-[2.75rem] flex items-center justify-center"
+                          className="py-1.5 px-6 h-9 text-xs font-bold btn-premium-gold rounded-full font-el-messiri whitespace-nowrap min-w-[8.5rem] flex items-center justify-center"
                         >
                           عرض كامل التفاصيل
                         </Link>
@@ -364,7 +365,7 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
             {featuredProject && <FeaturedProjectCard project={featuredProject} />}
             {carouselProjects.length > 0 && (
               <div data-pf-carousel className="w-full relative overflow-hidden py-4 select-none" dir="ltr">
-                <div className="flex flex-row flex-nowrap gap-4 sm:gap-6 w-max animate-marquee-ltr hover:[animation-play-state:paused] cursor-pointer">
+                <div className="flex flex-row flex-nowrap gap-4 sm:gap-6 w-max animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused] cursor-pointer">
                   {getProjectMarqueeItems(carouselProjects).map((project, idx) => (
                     <div key={`${project.id}-marquee-${idx}`} dir="rtl">
                       <SimplifiedProjectCard project={project} />

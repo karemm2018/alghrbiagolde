@@ -150,21 +150,21 @@ export default function PropertyCard({ property }: PropertyCardProps) {
               <span className="text-xs text-text-muted uppercase">الغرف</span>
               <div className="flex items-center gap-1">
                 <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-mono text-xs">{property.specs.bedrooms}</span>
+                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs">{property.specs.bedrooms}</span>
               </div>
             </div>
             <div className="flex flex-col items-center justify-center gap-0.5 text-center border-x border-white/10 min-w-0">
               <span className="text-xs text-text-muted uppercase">الحمامات</span>
               <div className="flex items-center gap-1">
                 <Bath className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-mono text-xs">{property.specs.bathrooms}</span>
+                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs">{property.specs.bathrooms}</span>
               </div>
             </div>
             <div className="flex flex-col items-center justify-center gap-0.5 text-center min-w-0">
               <span className="text-xs text-text-muted uppercase">المساحة</span>
               <div className="flex items-center gap-1">
                 <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-mono text-xs">{formatArea(property.specs.area)}</span>
+                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs">{formatArea(property.specs.area)}</span>
               </div>
             </div>
           </motion.div>
@@ -180,10 +180,10 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           </div>
           <Link
             href={`/property/${property.slug}`}
-            className="shrink-0 flex items-center justify-center gap-1.5 py-1.5 px-3 sm:px-3.5 text-xs font-bold btn-premium-gold rounded-xl cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md"
+            className="shrink-0 flex items-center justify-center gap-1.5 py-1.5 px-5 sm:px-6 h-9 text-xs font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md whitespace-nowrap"
           >
             <span>عرض التفاصيل</span>
-            <ArrowLeft className="w-3 h-3 transition-transform duration-300" />
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300" />
           </Link>
         </motion.div>
       </div>
