@@ -80,9 +80,29 @@
 }
 
 /* ----------------------------------------------------
-   Tailwind CSS v4 Theme Adaptations
+   2. Tailwind CSS v4 Theme (@theme inline avoids circular CSS variables with next/font)
    ---------------------------------------------------- */
-@theme {
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@theme inline {
   /* Colors */
   --color-bg-midnight: var(--bg-midnight);
   --color-bg-deep: var(--bg-deep);
@@ -125,11 +145,10 @@
   --color-status-sold: var(--status-sold);
   --color-status-soon: var(--status-soon);
 
-  /* Fonts */
-  --font-cairo: var(--font-cairo), system-ui, -apple-system, sans-serif;
-  --font-tajawal: var(--font-tajawal), system-ui, -apple-system, sans-serif;
+  /* Unified Typography: El Messiri site-wide + Aref Ruqaa decorative calligraphy only */
+  --font-el-messiri: var(--font-el-messiri), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-el-messiri), system-ui, -apple-system, sans-serif;
   --font-aref-ruqaa: var(--font-aref-ruqaa), serif;
-  --font-el-messiri: var(--font-el-messiri), system-ui, sans-serif;
 
   /* Transitions */
   --transition-timing-function-luxury: cubic-bezier(0.22, 1, 0.36, 1);
@@ -137,40 +156,40 @@
   /* Animations */
   --animate-marquee: marquee 80s linear infinite;
   --animate-marquee-ltr: marquee-ltr 120s linear infinite;
-
-  @keyframes marquee {
-    0% {
-      transform: translateX(0%);
-    }
-
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  @keyframes marquee-ltr {
-    0% {
-      transform: translateX(-50%);
-    }
-
-    100% {
-      transform: translateX(0%);
-    }
-  }
 }
 
 /* ----------------------------------------------------
-   2. Base Styles & Body Configuration
+   3. Base Layer (Layered so Tailwind @layer utilities always win)
    ---------------------------------------------------- */
-body {
-  background-color: var(--bg-deep);
-  color: var(--text-primary);
-  font-family: var(--font-el-messiri), system-ui, sans-serif;
-  overflow-x: hidden;
+@layer base {
+  html {
+    font-size: 100%;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+
+  body {
+    margin: 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    overflow-x: clip;
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-el-messiri), system-ui, sans-serif;
+    font-size: var(--pf-type-body, 1rem);
+  }
+
+  svg {
+    flex-shrink: 0;
+    max-inline-size: 100%;
+  }
 }
 
-/* Custom Scrollbar Styles for the entire site & scrollable panels - Desktop Only */
-@media (min-width: 1024px) {
+/* Custom Scrollbar Styles — Desktop Only */
+@media (min-width: 64rem) {
   html {
     scrollbar-width: thin;
     scrollbar-color: var(--bg-royal) var(--bg-midnight);
@@ -185,7 +204,6 @@ body {
     background: var(--bg-midnight);
   }
 
-  /* Custom scrollbar track offset to start below the header row */
   .custom-table-wrapper::-webkit-scrollbar-track:vertical {
     margin-top: 3.3125rem;
   }
@@ -203,176 +221,162 @@ body {
 }
 
 /* ----------------------------------------------------
-   3. Pure CSS Animations & Keyframes
+   4. Component Layer (Luxury Buttons, Headings, Scrollbar Helpers)
    ---------------------------------------------------- */
-
-/* Button Shimmer Overlay Effect */
-@keyframes shimmer {
-  from {
-    transform: translateX(-100%);
+@layer components {
+  /* Premium Gold Button */
+  .btn-premium-gold {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-light) 50%, var(--gold-deep) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--bg-midnight);
+    font-weight: 700;
+    border-radius: 9999px;
+    box-shadow: 0 4px 15px rgba(201, 169, 110, 0.2);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
   }
 
-  to {
-    transform: translateX(200%);
-  }
-}
-
-.btn-shimmer-trigger {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shimmer-trigger::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--grad-shimmer);
-  transform: translateX(-100%);
-}
-
-.btn-shimmer-trigger:hover::after {
-  animation: shimmer 1s ease-out;
-}
-
-
-/* Pulsing Line Scroll Indicator */
-@keyframes pulse-height {
-
-  0%,
-  100% {
-    height: 10px;
-    opacity: 0.3;
+  .btn-premium-gold:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(201, 169, 110, 0.35);
+    border-color: rgba(255, 255, 255, 0.4);
   }
 
-  50% {
-    height: 2.5rem;
+  .btn-premium-gold:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-premium-gold::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 30%,
+        rgba(255, 255, 255, 0.3) 70%,
+        rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: 0.75s ease;
+    opacity: 0;
+  }
+
+  .btn-premium-gold:hover::after {
     opacity: 1;
+    left: 125%;
+    transition: all 0.75s ease-out;
   }
-}
 
-.indicator-pulse-line {
-  width: 2px;
-  background-color: var(--gold-primary);
-  animation: pulse-height 2s ease-in-out infinite;
-}
+  /* Premium Glass/Secondary Button */
+  .btn-premium-glass {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    color: var(--text-primary);
+    font-weight: 700;
+    border-radius: 9999px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
 
-/* Premium Gold Button */
-.btn-premium-gold {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-light) 50%, var(--gold-deep) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--bg-midnight) !important;
-  font-weight: 700;
-  border-radius: 9999px;
-  /* completely circular borders */
-  box-shadow: 0 4px 15px rgba(201, 169, 110, 0.2);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
+  .btn-premium-glass:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px) scale(1.02);
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
 
-.btn-premium-gold:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 25px rgba(201, 169, 110, 0.35);
-  border-color: rgba(255, 255, 255, 0.4);
-}
+  .btn-premium-glass:active {
+    transform: translateY(0) scale(0.98);
+  }
 
-.btn-premium-gold:active {
-  transform: translateY(0) scale(0.98);
-}
+  .btn-premium-glass::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.15) 30%,
+        rgba(255, 255, 255, 0.15) 70%,
+        rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: 0.75s ease;
+    opacity: 0;
+  }
 
-.btn-premium-gold::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -50%;
-  width: 200%;
-  height: 100%;
-  background: linear-gradient(to right,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.3) 30%,
-      rgba(255, 255, 255, 0.3) 70%,
-      rgba(255, 255, 255, 0) 100%);
-  transform: skewX(-25deg);
-  transition: 0.75s ease;
-  opacity: 0;
-}
+  .btn-premium-glass:hover::after {
+    opacity: 1;
+    left: 125%;
+    transition: all 0.75s ease-out;
+  }
 
-.btn-premium-gold:hover::after {
-  opacity: 1;
-  left: 125%;
-  transition: all 0.75s ease-out;
-}
+  /* Footer skyline watermark — fixed attachment gated to desktop pointer devices */
+  .footer-parallax-bg {
+    background-image: url('/footer shape.webp');
+    background-position: center calc(100% + 4vh);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-attachment: scroll;
+    opacity: 0.15;
+  }
 
-/* Premium Glass/Secondary Button (Dark Button with distinct border) */
-.btn-premium-glass {
-  position: relative;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.03);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
-  /* clear distinct border */
-  color: var(--text-primary) !important;
-  font-weight: 700;
-  border-radius: 9999px;
-  /* completely circular borders */
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
+  @media (min-width: 64rem) and (hover: hover) {
+    .footer-parallax-bg {
+      background-attachment: fixed;
+      background-position: center calc(100% + 20vh);
+    }
+  }
 
-.btn-premium-glass:hover {
-  background: rgba(255, 255, 255, 0.08);
-  transform: translateY(-2px) scale(1.02);
-  border-color: var(--gold-light);
-  /* distinct gold border on hover */
-  color: var(--gold-light) !important;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-}
+  /* Luxury Gold Hover Heading — zero letter-spacing so Arabic cursive joins stay intact */
+  .liquid-gold-heading {
+    position: relative;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      text-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-.btn-premium-glass:active {
-  transform: translateY(0) scale(0.98);
-}
+  .liquid-gold-heading:hover {
+    transform: scale(1.015) translateY(-2px);
+    color: #C9A96E;
+    text-shadow: 0 0 15px rgba(201, 169, 110, 0.35);
+  }
 
-.btn-premium-glass::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -50%;
-  width: 200%;
-  height: 100%;
-  background: linear-gradient(to right,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.15) 30%,
-      rgba(255, 255, 255, 0.15) 70%,
-      rgba(255, 255, 255, 0) 100%);
-  transform: skewX(-25deg);
-  transition: 0.75s ease;
-  opacity: 0;
-}
+  /* Hide scrollbars cleanly for horizontal carousels without inline styles */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
 
-.btn-premium-glass:hover::after {
-  opacity: 1;
-  left: 125%;
-  transition: all 0.75s ease-out;
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* ----------------------------------------------------
-   4. Accessibility & prefers-reduced-motion
+   5. Accessibility & prefers-reduced-motion
    ---------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -383,269 +387,111 @@ body {
   }
 }
 
-/* Footer skyline parallax - fixed doesn't work on mobile browsers */
-.footer-parallax-bg {
-  background-image: url('/footer shape.webp');
-  background-position: center calc(100% + 4vh);
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-attachment: scroll;
-  opacity: 0.15;
-}
-
-@media (min-width: 768px) {
-  .footer-parallax-bg {
-    background-attachment: fixed;
-    background-position: center calc(100% + 20vh);
-  }
-}
-
-/* Premium Hover Effect for Headings & Interactive Texts - Luxury Gold Glow & Breath-In Effect */
-.liquid-gold-heading {
-  position: relative;
-  cursor: pointer;
-  display: inline-block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    letter-spacing 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    text-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.liquid-gold-heading:hover {
-  transform: scale(1.015) translateY(-2px) !important;
-  color: #C9A96E !important;
-  /* Elegant Champagne Gold on hover */
-  letter-spacing: 0.025em !important;
-  /* Elegant subtle breathing letter-spacing */
-  text-shadow: 0 0 15px rgba(201, 169, 110, 0.35) !important;
-  /* Warm luxury gold backlight glow */
-}
-
 /* ----------------------------------------------------
-   4. Premium Fluid UI (v1.7.0) — Two-Tier Desktop-First Scaling, Mobile Reflow & Anti-Distortion Guards
+   6. Premium Fluid UI (v2.3.0) Contract — Fixed 16px Root, 12% Side Framing (76vw), Layout-Only --pf-scale
    ---------------------------------------------------- */
-
-*, *::before, *::after {
-  box-sizing: border-box;
+/* premium-fluid-ui:contract:begin */
+/* premium-fluid-ui contract 2.3.0 (generated from contract.json) */
+html { font-size: 100%; }
+:root {
+  --pf-type-h1: clamp(2.5rem, 2rem + 1.6vw, 3.5rem);
+  --pf-type-h2: clamp(1.625rem, 1.375rem + 0.65vw, 2rem);
+  --pf-type-h3: clamp(1.1875rem, 1.0625rem + 0.25vw, 1.3125rem);
+  --pf-type-body: 1rem;
+  --pf-type-caption: 0.875rem;
+  --pf-type-micro: 0.75rem;
+  --pf-leading-h1: 1.22;
+  --pf-leading-h2: 1.3;
+  --pf-leading-h3: 1.4;
+  --pf-leading-body: 1.75;
+  /* Layout-only proportional scale (neutral below 1024px; NEVER used in font-size) */
+  --pf-scale-w: 1;
+  --pf-scale-h: 1;
+  --pf-scale: 1;
 }
-
-html {
-  font-size: 100%;
-  overflow-x: hidden;
-  /* Prevent 17px Windows scrollbar jump when opening modals/drawers */
-  scrollbar-gutter: stable;
-}
-
-body {
-  margin: 0;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  overflow-x: hidden;
-}
-
-/* 1. TIER 1: Proportional 2D Desktop Scaling for Smaller PC Screens (1024x600 .. 1600x900)
- * Scales 1rem smoothly down to 60% (9.6px) on 1024x600 and 64% (10.24px) on 1024x768
- * so the desktop design never looks huge or bloated on small laptops/monitors.
- */
-/* Anchored to 1536x864 (16.5" 4K at 250% scale / 15.6" FHD at 125% scale) as the 100% (16px) baseline:
- * - 1920x1080 (200% 4K / 24" FHD) -> 19.4px (~121% scale: scales UP so it never looks tiny)
- * - 1536x864  (250% 4K Reference) -> 16.0px (100.0% exact baseline!)
- * - 1440x900                      -> 15.1px (94.4% scale)
- * - 1366x768                      -> 14.2px (88.9% scale)
- * - 1280x720                      -> 13.3px (83.3% scale)
- * - 1024x768                      -> 11.2px (70.0% scale)
- * - 1024x600                      -> 10.6px (66.5% scale)
- */
-@media (min-width: 64rem) {
-  html {
-    font-size: clamp(
-      65%,
-      min(calc(0.15rem + 0.885vw), calc(0.15rem + 1.574dvh)),
-      125%
-    );
-  }
-}
-
-/* 1b. Mandatory Desktop Side-Whitespace Preservation (>= 1024px):
- * Preserves 10% empty space on BOTH left and right sides on every PC screen
- * (1024x600, 1280x720, 1366x768, 1440x900, 1536x864, 1920x1080).
- * Outer <section> backgrounds can span 100%, while inner content containers stay framed at 80%.
- */
 @media (min-width: 64rem) {
   :root {
-    --pf-side-gutter: clamp(4rem, 10%, 14rem);
-    --pf-framed-width: min(80%, 84rem);
-  }
-  .pf-framed-container,
-  .page-shell {
-    inline-size: var(--pf-framed-width) !important;
-    max-inline-size: calc(100% - 2 * var(--pf-side-gutter)) !important;
-    margin-inline: auto !important;
+    --pf-side-gutter: 12vw;
+    --pf-framed-width: 76vw;
+    --pf-scale: clamp(0.65, min(var(--pf-scale-w), var(--pf-scale-h)), 1.25);
+    --pf-scale-h: 0.65;
   }
 }
+/* premium-fluid-ui:contract:end */
 
-/* 2. Low-Res Readability Floor on 1024x600 / 1366x768:
- * Scoped to explicit utility classes (not bare p/small) so Tailwind text-base (1rem / 16px)
- * and other component typography utilities are never overridden by unlayered rules.
- */
-@media (min-width: 64rem) and (max-width: 86rem) {
-  .pf-type-body {
-    font-size: max(var(--pf-type-body, 1rem), 14px);
-  }
-  .pf-type-caption, .pf-type-micro {
-    font-size: max(var(--pf-type-caption, 0.875rem), 12px);
-  }
-}
+/* Width ladder (--pf-scale-w) for layout-only scaling on computer screens (>= 1024px) */
+@media (min-width: 64rem)     { :root { --pf-scale-w: 0.7164; } } /* 1024px */
+@media (min-width: 68rem)     { :root { --pf-scale-w: 0.7518; } } /* 1088px */
+@media (min-width: 72rem)     { :root { --pf-scale-w: 0.7872; } } /* 1152px */
+@media (min-width: 76rem)     { :root { --pf-scale-w: 0.8226; } } /* 1216px */
+@media (min-width: 80rem)     { :root { --pf-scale-w: 0.8580; } } /* 1280px */
+@media (min-width: 85.375rem) { :root { --pf-scale-w: 0.9055; } } /* 1366px */
+@media (min-width: 90rem)     { :root { --pf-scale-w: 0.9465; } } /* 1440px */
+@media (min-width: 96rem)     { :root { --pf-scale-w: 0.9996; } } /* 1536px — 100% reference */
+@media (min-width: 100rem)    { :root { --pf-scale-w: 1.0350; } } /* 1600px */
+@media (min-width: 105rem)    { :root { --pf-scale-w: 1.0793; } } /* 1680px */
+@media (min-width: 110rem)    { :root { --pf-scale-w: 1.1235; } } /* 1760px */
+@media (min-width: 115rem)    { :root { --pf-scale-w: 1.1678; } } /* 1840px */
+@media (min-width: 120rem)    { :root { --pf-scale-w: 1.2120; } } /* 1920px */
+@media (min-width: 124rem)    { :root { --pf-scale-w: 1.2474; } } /* 1984px */
+@media (min-width: 128rem)    { :root { --pf-scale-w: 1.2828; } } /* 2048px+ (capped at 1.25) */
 
-/* 2b. Font-Weight & Dark-Background Halation Guard:
- * Prevent faux-bold disconnection in Arabic, soften 800/900 weights on small/low-res screens,
- * and prevent thin 100-300 weights from disappearing on 1024x600 / 1366x768 displays.
- */
-html, body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-synthesis-weight: none;
-}
-@media (max-width: 39.99rem), (min-width: 64rem) and (max-width: 86rem), (max-resolution: 1.25dppx) {
-  h1, h2, h3, .font-black, .font-extrabold {
-    font-weight: 600;
-  }
-  small, .text-xs, .pf-type-caption, .pf-type-micro, .font-light, .font-thin {
-    font-weight: 500;
-  }
-}
+/* Height ladder (--pf-scale-h) for layout-only scaling on short wide windows */
+@media (min-width: 64rem) and (min-height: 37.5rem)  { :root { --pf-scale-h: 0.7403; } } /* 600px */
+@media (min-width: 64rem) and (min-height: 41.5rem)  { :root { --pf-scale-h: 0.8032; } } /* 664px */
+@media (min-width: 64rem) and (min-height: 45rem)    { :root { --pf-scale-h: 0.8583; } } /* 720px */
+@media (min-width: 64rem) and (min-height: 48rem)    { :root { --pf-scale-h: 0.9054; } } /* 768px */
+@media (min-width: 64rem) and (min-height: 50rem)    { :root { --pf-scale-h: 0.9370; } } /* 800px */
+@media (min-width: 64rem) and (min-height: 54rem)    { :root { --pf-scale-h: 1.0000; } } /* 864px */
+@media (min-width: 64rem) and (min-height: 56.25rem) { :root { --pf-scale-h: 1.0354; } } /* 900px */
+@media (min-width: 64rem) and (min-height: 60rem)    { :root { --pf-scale-h: 1.0944; } } /* 960px */
+@media (min-width: 64rem) and (min-height: 62.5rem)  { :root { --pf-scale-h: 1.1338; } } /* 1000px */
+@media (min-width: 64rem) and (min-height: 67.5rem)  { :root { --pf-scale-h: 1.2125; } } /* 1080px */
+@media (min-width: 64rem) and (min-height: 72rem)    { :root { --pf-scale-h: 1.25; } }   /* 1152px+ */
 
-/* 3. Ultra-Wide & 2K/4K Protection (>= 1920px):
- * Prevent header/hero elements from drifting to extreme screen edges on 2560px/3440px monitors.
- */
-.pf-container-ultrawide-safe {
-  inline-size: min(100% - 2 * var(--page-gutter, 2rem), var(--content-max, 90rem));
-  margin-inline: auto;
-}
-
-/* 4. Equal-Height Card Row & Dynamic Data Stability (Auctions / Prices / Timers):
- * Keep sibling cards the exact same height even when titles wrap to 2 lines,
- * and lock numeral widths so live countdown timers and big prices never jitter or wrap.
- */
-.pf-card-equal {
-  display: flex;
-  flex-direction: column;
-  block-size: 100%;
-  min-inline-size: 0;
-  max-inline-size: 100%;
-}
-.pf-card-equal__footer,
-.pf-card-equal__cta {
-  margin-block-start: auto;
-}
-.pf-tabular-nums,
-[data-pf-price],
-[data-pf-timer] {
-  font-variant-numeric: tabular-nums;
-}
-
-/* 5. Media & SVG Proportional Guard:
- * Prevent inline SVGs with hardcoded px attributes or un-aspect-ratioed images from staying huge.
- */
-img, video {
-  max-inline-size: 100%;
-  block-size: auto;
-  display: block;
-}
-svg {
-  flex-shrink: 0;
-  max-inline-size: 100%;
-}
-
-/* 6. TIER 2: Structural Reflow below 1024px (Tablet Portrait & Mobile) */
-@media (max-width: 63.99rem) {
-  html {
-    font-size: 100%;
-  }
-  .pf-desktop-only-actions {
-    display: none !important;
-  }
-  .pf-desktop-floating-card {
-    position: static !important;
-    inline-size: 100% !important;
-    max-inline-size: 100% !important;
-    inset: auto !important;
-    transform: none !important;
-    margin-block-start: 1rem;
-  }
-}
-
-/* Mobile Portrait (< 640px): single-column cards & vertical steppers */
-@media (max-width: 39.99rem) {
-  .pf-responsive-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  .pf-responsive-stepper {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 1rem !important;
-  }
-}
-
-/* Mobile Landscape (< 960px wide AND <= 500px tall): slim fixed header (< 14% height) + compact 2-column split */
+/* Mobile Landscape (< 960px wide AND <= 500px tall): keep fixed header chrome compact (< 15% height) */
 @media (orientation: landscape) and (max-width: 59.99rem) and (max-height: 31.25rem) {
   .site-header-pill {
-    top: 0.35rem !important;
+    top: 0.35rem;
   }
+
   .site-header-inner {
-    height: 2.75rem !important;
-  }
-  .pf-hero-landscape-split {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
-    align-items: center !important;
-    gap: 1rem !important;
-  }
-  .pf-hero-landscape-split img,
-  .pf-hero-landscape-split video {
-    max-block-size: 48dvh !important;
-    object-fit: contain !important;
+    height: 2.75rem;
   }
 }
 
-/* 7. Container-Aware Header Menu Breakpoint (Adapts to tablets < 900px AND 200% root-font zoom) */
+/* Header CTA progressive disclosure on narrow mobile (< 1024px); desktop nav is strictly locked >= 1024px via lg: */
 .site-header-pill {
   container-type: inline-size;
   container-name: site-header;
 }
-.site-nav-desktop {
-  display: none !important;
-}
-.site-nav-mobile-btn {
-  display: flex !important;
-}
-.site-nav-mobile-drawer {
-  display: block;
-}
+
 .site-header-cta {
   display: none;
 }
+
 .site-header-cta-extra {
   display: none;
 }
-@container site-header (min-width: 22rem) {
+
+@container site-header (min-width: 21rem) {
   .site-header-cta {
     display: inline-flex;
   }
 }
-@container site-header (min-width: 36rem) {
+
+@container site-header (min-width: 32rem) {
   .site-header-cta-extra {
     display: inline;
   }
 }
-@container site-header (min-width: 56rem) {
-  .site-nav-desktop {
-    display: flex !important;
+
+@media (min-width: 64rem) {
+  .site-header-cta {
+    display: inline-flex;
   }
-  .site-nav-mobile-btn {
-    display: none !important;
-  }
-  .site-nav-mobile-drawer {
-    display: none !important;
+
+  .site-header-cta-extra {
+    display: inline;
   }
 }

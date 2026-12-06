@@ -95,13 +95,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   )}`;
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-36 sm:pt-40 lg:pt-40 pb-20 relative overflow-x-hidden text-right animate-fade-in" dir="rtl" data-pf-full-bleed>
+    <main className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-36 sm:pt-40 lg:pt-40 pb-20 relative overflow-x-clip text-start" dir="rtl" data-pf-full-bleed>
       {/* Background Ambience */}
-      <div className="absolute top-[-5%] start-[-10%] w-[50vw] h-[50vw] bg-gradient-to-br from-gold-primary/20 via-[#102A4E]/30 to-transparent rounded-full blur-[140px] pointer-events-none -z-10 opacity-90 animate-pulse-slow" />
+      <div className="absolute top-[-5%] start-[-10%] w-[50vw] h-[50vw] bg-gradient-to-br from-gold-primary/20 via-[#102A4E]/30 to-transparent rounded-full blur-[140px] pointer-events-none -z-10 opacity-90" />
       <div className="absolute top-[20%] end-[-10%] w-[45vw] h-[45vw] bg-gradient-to-tl from-gold-primary/12 via-[#102A4E]/25 to-transparent rounded-full blur-[130px] pointer-events-none -z-10 opacity-80" />
       <div className="absolute bottom-[10%] start-[10%] w-[40vw] h-[40vw] bg-gradient-to-tr from-[#0F2342]/40 via-gold-primary/5 to-transparent rounded-full blur-[150px] pointer-events-none -z-10 opacity-70" />
 
-      <div className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 space-y-10">
+      <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto space-y-10">
         
         {/* 1. Breadcrumbs */}
         <nav aria-label="Breadcrumb">
@@ -124,17 +124,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <section className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-6">
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-3">
-              <span className="px-3.5 py-1 text-xs font-extrabold border rounded-full bg-gold-primary/10 text-gold-light border-gold-primary/20 font-sans">
+              <span className="px-3.5 py-1 text-xs font-bold border rounded-full bg-gold-primary/10 text-gold-light border-gold-primary/20 font-el-messiri">
                 مشروع سكني فاخر
               </span>
-              <span className={`px-3.5 py-1 text-xs font-extrabold border rounded-full font-sans ${statusColorClass}`}>
+              <span className={`px-3.5 py-1 text-xs font-bold border rounded-full font-el-messiri ${statusColorClass}`}>
                 {projectStatusLabel}
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white font-el-messiri leading-tight">
               {project.name}
             </h1>
-            <div className="flex items-center gap-1.5 mt-2 text-[0.9375rem] text-text-muted">
+            <div className="flex items-center gap-1.5 mt-2 text-base text-text-muted">
               <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
               <span>حي {project.location.district}، {project.location.city}، المملكة العربية السعودية</span>
             </div>
@@ -146,7 +146,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               target={project.brochureUrl ? "_blank" : undefined}
               rel={project.brochureUrl ? "noopener noreferrer" : undefined}
               download={!project.brochureUrl}
-              className="py-3 px-6 text-xs font-extrabold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri"
+              className="py-3 px-6 text-xs font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri"
             >
               <Download className="w-4 h-4" />
               <span>تحميل البروفايل (PDF)</span>
@@ -171,33 +171,33 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <section className="bg-[#0E203D]/60 backdrop-blur-xl border border-gold-primary/45 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden flex-1 flex flex-col justify-center">
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep"></div>
               
-              <span className="text-[10px] text-text-muted block mb-1">نطاق أسعار وحدات المشروع السكنية</span>
+              <span className="text-xs text-text-muted block mb-1">نطاق أسعار وحدات المشروع السكنية</span>
               <h2 className="text-xl sm:text-2xl font-bold text-gold-primary font-el-messiri leading-tight">
-                <span className="font-sans text-xs block text-text-secondary font-normal mb-1">تبدأ من:</span>
-                <span className="font-sans text-3xl font-bold"><PriceDisplay amount={project.priceRange.min} /></span>
+                <span className="font-el-messiri text-xs block text-text-secondary font-normal mb-1">تبدأ من:</span>
+                <span className="font-el-messiri text-3xl font-bold"><PriceDisplay amount={project.priceRange.min} /></span>
                 {project.priceRange.max > project.priceRange.min && (
                   <>
                     <span className="mx-2 text-text-muted text-sm font-normal">إلى</span>
-                    <span className="font-sans text-3xl font-bold block mt-1"><PriceDisplay amount={project.priceRange.max} /></span>
+                    <span className="font-el-messiri text-3xl font-bold block mt-1"><PriceDisplay amount={project.priceRange.max} /></span>
                   </>
                 )}
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-white/10 pt-5 mt-4 text-xs text-text-secondary">
                 <div>
-                  <span className="text-[9px] text-text-muted block mb-0.5">نوع الاستثمار</span>
-                  <span className="font-extrabold text-white">تملك سكني فاخر</span>
+                  <span className="text-xs text-text-muted block mb-0.5">نوع الاستثمار</span>
+                  <span className="font-bold text-white">تملك سكني فاخر</span>
                 </div>
                 <div>
-                  <span className="text-[9px] text-text-muted block mb-0.5">الدفعة الأولى</span>
-                  <span className="font-extrabold text-status-available">متاحة وميسرة</span>
+                  <span className="text-xs text-text-muted block mb-0.5">الدفعة الأولى</span>
+                  <span className="font-bold text-status-available">متاحة وميسرة</span>
                 </div>
               </div>
             </section>
 
             {/* Quick Contact Box */}
             <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex-1 flex flex-col justify-center">
-              <h3 className="text-sm sm:text-base font-extrabold text-white mb-4 font-el-messiri">استفسر عن المشروع</h3>
+              <h3 className="text-sm sm:text-base font-bold text-white mb-4 font-el-messiri">استفسر عن المشروع</h3>
               <ProjectSidebarInquiry whatsappLink={whatsappLink} />
             </section>
 
@@ -207,11 +207,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between h-full min-h-[21.875rem]">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div>
-                <h2 className="text-base sm:text-lg font-extrabold text-white font-el-messiri flex items-center gap-2">
+                <h2 className="text-base sm:text-lg font-bold text-white font-el-messiri flex items-center gap-2">
                   <Map className="w-5 h-5 text-gold-primary" />
                   <span>موقع المشروع</span>
                 </h2>
-                <p className="text-[0.9375rem] text-text-muted mt-1">المملكة العربية السعودية، مدينة {project.location.city}، حي {project.location.district}</p>
+                <p className="text-base text-text-muted mt-1">المملكة العربية السعودية، مدينة {project.location.city}، حي {project.location.district}</p>
               </div>
             </div>
 
@@ -226,7 +226,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               ></iframe>
               
               {/* Overlay Badge */}
-              <div className="absolute bottom-3 end-3 bg-bg-midnight/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15 text-[10px] text-gold-light flex items-center gap-1.5 pointer-events-none group-hover/map:border-gold-primary/45 transition-colors duration-300">
+              <div className="absolute bottom-3 end-3 bg-bg-midnight/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15 text-xs text-gold-light flex items-center gap-1.5 pointer-events-none group-hover/map:border-gold-primary/45 transition-colors duration-300">
                 <ShieldCheck className="w-3.5 h-3.5 text-gold-primary" />
                 <span className="font-bold">ضمانات تشطيب كاملة متوافقة كلياً</span>
               </div>
@@ -237,7 +237,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* 5. Project Highlights / Specifications Panel (Full Width) */}
         <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl">
-          <h2 className="text-base sm:text-lg font-extrabold text-white mb-6 font-el-messiri flex items-center gap-2">
+          <h2 className="text-base sm:text-lg font-bold text-white mb-6 font-el-messiri flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-gold-primary" />
             <span>مميزات ومواصفات المجمع السكني</span>
           </h2>
@@ -246,22 +246,22 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
               <Building2 className="w-6 h-6 text-gold-primary mb-2" />
               <span className="text-xs text-text-muted mb-1">إجمالي الوحدات</span>
-              <span className="text-[0.9375rem] font-extrabold text-white font-sans">{project.specs.totalUnits} شقة</span>
+              <span className="text-base font-bold text-white font-el-messiri">{project.specs.totalUnits} شقة</span>
             </div>
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
               <LayoutGrid className="w-6 h-6 text-gold-primary mb-2" />
               <span className="text-xs text-text-muted mb-1">الوحدات المتاحة</span>
-              <span className="text-[0.9375rem] font-extrabold text-gold-light font-sans">{project.specs.availableUnits} شقة</span>
+              <span className="text-base font-bold text-gold-light font-el-messiri">{project.specs.availableUnits} شقة</span>
             </div>
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
               <Calendar className="w-6 h-6 text-gold-primary mb-2" />
               <span className="text-xs text-text-muted mb-1">تاريخ الاستلام</span>
-              <span className="text-[0.9375rem] font-extrabold text-white">{project.specs.completionDate}</span>
+              <span className="text-base font-bold text-white">{project.specs.completionDate}</span>
             </div>
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
               <Tag className="w-6 h-6 text-gold-primary mb-2" />
               <span className="text-xs text-text-muted mb-1">الحد الأدنى للسعر</span>
-              <span className="text-[0.9375rem] font-extrabold text-gold-light font-sans">
+              <span className="text-base font-bold text-gold-light font-el-messiri">
                 <PriceDisplay amount={project.priceRange.min} />
               </span>
             </div>
@@ -274,8 +274,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {/* Description Section */}
           <div className="lg:col-span-2 h-full">
             <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl h-full">
-              <h2 className="text-lg font-extrabold text-white mb-4 font-el-messiri">عن المشروع</h2>
-              <p className="text-base text-text-secondary leading-relaxed font-sans text-start whitespace-pre-line">
+              <h2 className="text-lg font-bold text-white mb-4 font-el-messiri">عن المشروع</h2>
+              <p className="text-base text-text-secondary leading-relaxed font-el-messiri text-start whitespace-pre-line">
                 {project.description}
               </p>
             </section>
@@ -284,11 +284,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {/* Side Column: Warranties and info */}
           <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between h-full">
             <div>
-              <h3 className="text-base font-extrabold text-white font-el-messiri flex items-center gap-1.5 mb-5">
+              <h3 className="text-base font-bold text-white font-el-messiri flex items-center gap-1.5 mb-5">
                 <ShieldCheck className="w-5 h-5 text-gold-primary shrink-0" />
                 <span>امتيازات وضمانات المطور</span>
               </h3>
-              <ul className="space-y-3.5 text-[0.9375rem] text-text-secondary list-disc list-inside ps-2 leading-relaxed">
+              <ul className="space-y-3.5 text-base text-text-secondary list-disc list-inside ps-2 leading-relaxed">
                 <li>هيكل إنشائي خرساني بضمانات تصل إلى 15 سنة.</li>
                 <li>كود أمني ذكي للمجمع بالكامل على مدار 24 ساعة.</li>
                 <li>توزيع حدائق ومسطحات خضراء داخلية بالمشروع.</li>
@@ -300,7 +300,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         {/* 7. Associated Properties List */}
-        <section className="border-t border-white/10 pt-16 animate-fade-in-up">
+        <section className="border-t border-white/10 pt-16">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
             <div>
               <h2 className="text-lg sm:text-2xl font-bold text-white font-el-messiri">
@@ -322,7 +322,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           ) : (
             <div className="p-12 rounded-3xl bg-[#0F2342]/20 border border-white/5 text-center flex flex-col items-center justify-center max-w-2xl mx-auto">
               <Info className="w-10 h-10 text-gold-primary mb-3" />
-              <h3 className="text-base font-extrabold text-white mb-1">لا توجد وحدات سكنية معروضة حالياً</h3>
+              <h3 className="text-base font-bold text-white mb-1">لا توجد وحدات سكنية معروضة حالياً</h3>
               <p className="text-xs text-text-muted">تم بيع كافة وحدات هذا المشروع بالكامل أو يرجى التواصل معنا للاستعلام عن توافر وحدات أوف-بلان غير معلنة.</p>
             </div>
           )}

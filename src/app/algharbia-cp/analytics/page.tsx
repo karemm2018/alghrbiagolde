@@ -152,10 +152,10 @@ export default function AnalyticsPage() {
                     ) : (
                       <TrendingDown className="w-3.5 h-3.5 text-red-400" />
                     )}
-                    <span className={`text-[10px] sm:text-xs font-medium ${stat.trend === 'up' ? 'text-green-500' : 'text-red-400'}`}>
+                    <span className={`text-xs font-medium ${stat.trend === 'up' ? 'text-green-500' : 'text-red-400'}`}>
                       {stat.change}
                     </span>
-                    <span className="text-[10px] text-[var(--neu-text-muted)]">عن الشهر السابق</span>
+                    <span className="text-xs text-[var(--neu-text-muted)]">عن الشهر السابق</span>
                   </div>
                 </div>
                 <div className="neu-raised-sm rounded-xl p-2 sm:p-3 shrink-0">

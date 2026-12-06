@@ -37,7 +37,7 @@ const initialFormData: ContactFormData = {
   budget: '',
 };
 
-const fieldClassName = 'w-full min-w-0 min-h-[3rem] bg-[#102344]/80 border border-white/20 focus:border-gold-primary/80 focus:bg-[#152a4c] rounded-xl px-3 py-2.5 text-[0.9375rem] text-white placeholder:text-text-muted/75 focus:outline-none focus:ring-2 focus:ring-gold-primary/35 transition-colors';
+const fieldClassName = 'w-full min-w-0 min-h-[3rem] bg-[#102344]/80 border border-white/20 focus:border-gold-primary/80 focus:bg-[#152a4c] rounded-xl px-3 py-2.5 text-base text-white placeholder:text-text-muted/75 focus:outline-none focus:ring-2 focus:ring-gold-primary/35 transition-colors';
 const selectFieldClassName = `${fieldClassName} [&>option]:bg-[#102344] [&>option]:text-white`;
 
 function FieldLabel({ htmlFor, icon: Icon, children, required = false, tone = 'text-gold-primary' }: {
@@ -48,7 +48,7 @@ function FieldLabel({ htmlFor, icon: Icon, children, required = false, tone = 't
   tone?: string;
 }) {
   return (
-    <label htmlFor={htmlFor} className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#d5dfed] mb-1.5">
+    <label htmlFor={htmlFor} className="flex items-center gap-1.5 text-base font-semibold text-[#d5dfed] mb-1.5">
       <Icon aria-hidden="true" className={`w-4 h-4 shrink-0 ${tone}`} />
       <span>{children}{required && <span className="text-gold-primary"> *</span>}</span>
     </label>
@@ -124,11 +124,11 @@ export default function ContactFormSection() {
     <section id="contact-section" className="relative w-full overflow-hidden py-20 sm:py-24 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 z-10" data-pf-full-bleed>
       <div className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[37.5rem] h-[37.5rem] bg-gradient-to-r from-gold-primary/10 via-brand-primary/10 to-gold-primary/10 rounded-full blur-3xl z-0 pointer-events-none opacity-80"></div>
 
-      <div className="relative w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 z-10 text-center">
+      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 text-center">
         <div className="space-y-4 max-w-3xl mx-auto">
           <div className="flex items-center justify-center gap-3">
             <div className="h-[2px] w-12 bg-gold-primary"></div>
-            <span className="text-xs sm:text-sm font-extrabold text-gold-primary font-el-messiri uppercase tracking-wider">اتصل بنا</span>
+            <span className="text-xs sm:text-sm font-bold text-gold-primary font-el-messiri">اتصل بنا</span>
             <div className="h-[2px] w-12 bg-gold-primary"></div>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold text-white leading-tight font-el-messiri">أبق على اتصال</h2>
@@ -140,7 +140,7 @@ export default function ContactFormSection() {
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.8 }}
           className="w-full max-w-4xl mx-auto mt-10 sm:mt-12 z-10"
         >
@@ -151,13 +151,13 @@ export default function ContactFormSection() {
               <div className="py-12 px-4 text-center space-y-4">
                 <CheckCircle className="w-16 h-16 text-status-available mx-auto" />
                 <h3 className="text-xl sm:text-2xl font-bold text-white font-el-messiri">تم إرسال طلبك بنجاح!</h3>
-                <p className="text-[0.9375rem] text-text-secondary max-w-md mx-auto">
+                <p className="text-base text-text-secondary max-w-md mx-auto">
                   شكراً لتواصلك معنا. سيقوم مستشارنا العقاري بالاتصال بك في أقرب وقت.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitSuccess(false)}
-                  className="mt-4 py-3 px-8 text-[0.9375rem] font-extrabold btn-premium-gold rounded-full min-h-[2.75rem]"
+                  className="mt-4 py-3 px-8 text-base font-bold btn-premium-gold rounded-full min-h-[2.75rem]"
                 >
                   إرسال طلب آخر
                 </button>
@@ -280,7 +280,7 @@ export default function ContactFormSection() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 px-6 text-[0.9375rem] font-bold text-bg-midnight bg-gold-primary hover:bg-gold-warm rounded-xl transition-all duration-300 shadow-md hover:scale-[1.01] active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 min-h-[2.75rem]"
+                    className="w-full py-3 px-6 text-base font-bold text-bg-midnight bg-gold-primary hover:bg-gold-warm rounded-xl transition-all duration-300 shadow-md hover:scale-[1.01] active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 min-h-[2.75rem]"
                   >
                     {isSubmitting ? (
                       <>

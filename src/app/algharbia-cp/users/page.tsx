@@ -276,8 +276,8 @@ export default function UsersManagementPage() {
         <button
           onClick={() => setActiveTab('list')}
           className={`neu-btn flex items-center gap-2 ${
-            activeTab === 'list' ? 'neu-btn-primary' : 'neu-btn-secondary'
-          }`}
+ activeTab === 'list' ? 'neu-btn-primary' : 'neu-btn-secondary'
+ }`}
         >
           <Users className="w-4 h-4" />
           قائمة الحسابات
@@ -285,8 +285,8 @@ export default function UsersManagementPage() {
         <button
           onClick={() => setActiveTab('change-password')}
           className={`neu-btn flex items-center gap-2 ${
-            activeTab === 'change-password' ? 'neu-btn-primary' : 'neu-btn-secondary'
-          }`}
+ activeTab === 'change-password' ? 'neu-btn-primary' : 'neu-btn-secondary'
+ }`}
         >
           <Lock className="w-4 h-4" />
           تغيير كلمة المرور الخاصة بك
@@ -370,11 +370,11 @@ export default function UsersManagementPage() {
                           {Object.entries(acc.permissions).map(([key, value]) => (
                             <span
                               key={key}
-                              className={`text-[10px] px-2 py-0.5 rounded-md font-medium border ${
-                                value
-                                  ? 'bg-[var(--neu-gold-glow)] border-[var(--neu-gold)]/30 text-[var(--neu-gold)]'
-                                  : 'bg-white/5 border-white/5 text-[var(--neu-text-muted)] line-through opacity-50'
-                              }`}
+                              className={`text-xs px-2 py-0.5 rounded-md font-medium border ${
+ value
+ ? 'bg-[var(--neu-gold-glow)] border-[var(--neu-gold)]/30 text-[var(--neu-gold)]'
+ : 'bg-white/5 border-white/5 text-[var(--neu-text-muted)] line-through opacity-50'
+ }`}
                             >
                               {PERMISSION_LABELS[key as keyof typeof PERMISSION_LABELS]}
                             </span>
@@ -437,10 +437,10 @@ export default function UsersManagementPage() {
             {feedbackMsg && (
               <div
                 className={`p-3 rounded-xl mb-4 text-xs font-medium ${
-                  feedbackMsg.type === 'success'
-                    ? 'bg-green-500/10 border border-green-500/20 text-green-400'
-                    : 'bg-red-500/10 border border-red-500/20 text-red-400'
-                }`}
+ feedbackMsg.type === 'success'
+ ? 'bg-green-500/10 border border-green-500/20 text-green-400'
+ : 'bg-red-500/10 border border-red-500/20 text-red-400'
+ }`}
               >
                 {feedbackMsg.text}
               </div>

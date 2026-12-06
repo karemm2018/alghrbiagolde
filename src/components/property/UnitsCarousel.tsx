@@ -93,13 +93,13 @@ export default function UnitsCarousel({ properties }: UnitsCarouselProps) {
       {/* Carousel Container */}
       <div
         ref={scrollRef}
+        data-pf-carousel
         className="w-full flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 px-1 scrollbar-none"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {properties.map((prop) => (
           <div
             key={prop.id}
-            className="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] transition-transform duration-300"
+            className="snap-start shrink-0 w-[84%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] transition-transform duration-300"
           >
             <PropertyCard property={prop} />
           </div>

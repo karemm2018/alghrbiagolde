@@ -1,7 +1,7 @@
 // src/components/layout/InquiryModal.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
 import { useInquiryStore } from '../../store/useInquiryStore';
@@ -13,6 +13,15 @@ export default function InquiryModal() {
   const [inquirySuccess, setInquirySuccess] = useState<boolean>(false);
   const [isSending, setIsSending] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, close]);
 
   const handleInquirySubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -57,7 +66,10 @@ export default function InquiryModal() {
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060D1A]/80 backdrop-blur-md transition-all duration-500 animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="inquiry-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060D1A]/80 backdrop-blur-md transition-all duration-500"
           onClick={close}
         >
           <motion.div
@@ -88,7 +100,7 @@ export default function InquiryModal() {
               <span className="text-xs font-bold text-gold-deep tracking-widest block mb-1.5 font-serif uppercase">
                 PRIVATE RESERVATION
               </span>
-              <h4 className="text-xl sm:text-2xl font-bold text-[#060D1A] leading-tight font-el-messiri">
+              <h4 id="inquiry-modal-title" className="text-xl sm:text-2xl font-bold text-[#060D1A] leading-tight font-el-messiri">
                 حجز جولتك الخاصة / <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm bg-clip-text text-transparent">طلب معاينة عقارية فاخرة</span>
               </h4>
             </div>
@@ -97,52 +109,52 @@ export default function InquiryModal() {
             <form onSubmit={handleInquirySubmit} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
                 <div>
-                  <label htmlFor="inquiry-name" className="block text-[0.9375rem] font-semibold text-slate-700 mb-2">الاسم بالكامل</label>
+                  <label htmlFor="inquiry-name" className="block text-base font-semibold text-slate-700 mb-2">الاسم بالكامل</label>
                   <input
                     id="inquiry-name"
                     type="text"
                     required
-                    className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-[0.9375rem] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300"
+                    className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300"
                     placeholder="الاسم الثلاثي"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="inquiry-phone" className="block text-[0.9375rem] font-semibold text-slate-700 mb-2">رقم الجوال</label>
+                  <label htmlFor="inquiry-phone" className="block text-base font-semibold text-slate-700 mb-2">رقم الجوال</label>
                   <input
                     id="inquiry-phone"
                     type="tel"
                     required
                     pattern="^(05|009665|\+9665)\d{8}$"
-                    className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-[0.9375rem] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-mono"
+                    className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-mono"
                     placeholder="05xxxxxxxx"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="inquiry-city" className="block text-[0.9375rem] font-semibold text-slate-700 mb-2">المدينة المفضلة</label>
+                  <label htmlFor="inquiry-city" className="block text-base font-semibold text-slate-700 mb-2">المدينة المفضلة</label>
                   <input
                     id="inquiry-city"
                     type="text"
                     required
-                    className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-[0.9375rem] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300"
+                    className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300"
                     placeholder="جدة أو الرياض"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="inquiry-notes" className="block text-[0.9375rem] font-semibold text-slate-700 mb-2">ملاحظات أو متطلبات خاصة (اختياري)</label>
+                <label htmlFor="inquiry-notes" className="block text-base font-semibold text-slate-700 mb-2">ملاحظات أو متطلبات خاصة (اختياري)</label>
                 <textarea
                   id="inquiry-notes"
                   rows={3}
-                  className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-[0.9375rem] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 resize-none"
+                  className="w-full bg-slate-50/70 border border-slate-200 focus:border-gold-primary/70 focus:bg-white rounded-xl px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 resize-none"
                   placeholder="مثال: رغبة في روف بـ 5 غرف في شمال جدة..."
                 />
               </div>
 
               {error && (
-                <p className="flex items-center gap-2 text-[0.9375rem] text-red-600 font-bold mb-3">
+                <p className="flex items-center gap-2 text-base text-red-600 font-bold mb-3">
                   <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{error}</span>
                 </p>
@@ -152,7 +164,7 @@ export default function InquiryModal() {
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="w-full py-3.5 px-6 rounded-xl text-[0.9375rem] font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 font-el-messiri disabled:opacity-50 min-h-[2.75rem]"
+                  className="w-full py-3.5 px-6 rounded-xl text-base font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 font-el-messiri disabled:opacity-50 min-h-[2.75rem]"
                 >
                   {isSending ? (
                     <>
@@ -182,7 +194,7 @@ export default function InquiryModal() {
                     <CheckCircle className="w-8 h-8 text-gold-primary" />
                   </div>
                   <h4 className="text-xl font-bold text-[#060D1A] font-el-messiri">تم إرسال طلب المعاينة الفاخرة بنجاح</h4>
-                  <p className="text-[0.9375rem] text-slate-500 max-w-sm">سيتم الاتصال بك لتنسيق موعد الجولة الحية والخاصة مع مستشار مبيعات الغربية الذهبية.</p>
+                  <p className="text-base text-slate-500 max-w-sm">سيتم الاتصال بك لتنسيق موعد الجولة الحية والخاصة مع مستشار مبيعات الغربية الذهبية.</p>
                 </motion.div>
               )}
             </AnimatePresence>

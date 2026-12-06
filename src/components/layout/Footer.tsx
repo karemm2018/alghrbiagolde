@@ -46,9 +46,9 @@ export default function Footer() {
       {/* Subtle Skyline Watermark */}
       <div className="absolute inset-0 select-none pointer-events-none z-0 footer-parallax-bg" />
 
-      <div className="relative w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 z-10">
-        {/* Main 4-Column Architectural Grid (Auto-reflows to 2 cols at tablet & 200% root-font zoom) */}
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-10 lg:gap-6 mb-14 text-start">
+      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
+        {/* Main 4-Column Architectural Grid (Strict 4 columns on desktop >= 1024px) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6 mb-14 text-start">
           {/* Column 1: Brand Identity & Official Licenses */}
           <div className="flex flex-col space-y-5 min-w-0">
             <Link href="/" className="inline-flex items-center gap-3 w-fit group">
@@ -62,7 +62,7 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <h4 className="text-xl font-extrabold text-white group-hover:text-gold-light transition-colors leading-tight font-el-messiri">
+                <h4 className="text-xl font-bold text-white group-hover:text-gold-light transition-colors leading-tight font-el-messiri">
                   الغربية الذهبية
                 </h4>
                 <p className="text-xs text-gold-primary/85 tracking-[0.22em] font-serif uppercase font-medium mt-0.5">
@@ -289,7 +289,7 @@ export default function Footer() {
 
       {/* Footer Bottom Copyright Bar */}
       <div className="w-full relative z-10 border-t border-white/[0.06] bg-[#040913]/95 backdrop-blur-md pt-7 pb-[clamp(4.5rem,8dvh,6rem)]">
-        <div className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 text-center text-slate-300 text-base">
+        <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center text-slate-300 text-base">
           <p className="font-mono" dir="ltr">
             &copy; {new Date().getFullYear()} GOLDEN WESTERN. All Rights Reserved.
           </p>

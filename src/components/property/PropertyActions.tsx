@@ -26,8 +26,8 @@ export function PropertyFavoriteShare({ title }: FavoriteShareProps) {
         type="button"
         aria-label={isFavorite ? "إزالة من المفضلة" : "إضافة للمفضلة"}
         className={`p-3 rounded-full border border-white/10 hover:border-gold-primary/40 transition-all duration-300 cursor-pointer ${
-          isFavorite ? 'bg-red-500/10 text-red-500 border-red-500/20' : 'bg-white/5 text-text-secondary hover:text-white'
-        }`}
+ isFavorite ? 'bg-red-500/10 text-red-500 border-red-500/20' : 'bg-white/5 text-text-secondary hover:text-white'
+ }`}
       >
         <Heart className={`w-5 h-5 ${isFavorite ? 'fill-current' : ''}`} />
       </button>
@@ -72,7 +72,7 @@ export function PropertySidebarInquiry({ whatsappLink }: SidebarInquiryProps) {
         <span>مراسلة عبر واتساب</span>
       </a>
 
-      <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/[0.02] border border-white/5 text-[10px] text-text-muted">
+      <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/[0.02] border border-white/5 text-xs text-text-muted">
         <Info className="w-4 h-4 text-gold-primary shrink-0" />
         <span>يرجى كتابة اسم العقار عند التواصل واتساب لتسهيل خدمتكم.</span>
       </div>

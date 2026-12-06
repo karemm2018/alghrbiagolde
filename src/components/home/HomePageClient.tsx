@@ -64,7 +64,7 @@ export default function HomePageClient({ properties: dbProperties, projects: dbP
   }, [dbProperties, selectedCity, selectedType, selectedRooms, maxPrice, searchQuery]);
 
   return (
-    <div className="relative min-h-screen bg-bg-midnight text-text-primary overflow-x-hidden font-el-messiri" dir="rtl">
+    <div className="relative min-h-screen bg-bg-midnight text-text-primary overflow-x-clip font-el-messiri" dir="rtl">
       {/* 1. Hero Section */}
       <HeroSection />
 

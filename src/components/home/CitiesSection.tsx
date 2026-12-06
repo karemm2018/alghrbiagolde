@@ -59,7 +59,7 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
 
   return (
     <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-t border-border-gold/15 pt-32 sm:pt-36 lg:pt-40 pb-16" data-pf-full-bleed>
-      <section className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0">
+      <section className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -70,10 +70,10 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
           }}
           className="flex flex-col items-center text-center mb-10 sm:mb-14"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs sm:text-sm font-extrabold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full uppercase mb-3.5 tracking-wider">
+          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs sm:text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3.5">
             وجهاتنا الرئيسية
           </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-extrabold text-text-primary mb-3 liquid-gold-heading">
+          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-bold text-text-primary mb-3 liquid-gold-heading">
             اختر وجهتك المفضلة في المملكة
           </motion.h2>
           <motion.p variants={fadeUpVariants} className="text-base text-text-secondary max-w-xl mx-auto">
@@ -90,15 +90,15 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
                 key={city.id}
                 initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.6, delay: city.delay }}
                 className={`group relative h-44 sm:h-56 md:h-72 rounded-2xl overflow-hidden border cursor-pointer transition-all duration-500 ${
-                  isSelected
-                    ? 'ring-2 ring-gold-primary/70 border-gold-primary scale-[1.02] shadow-[0_0_20px_rgba(201,169,110,0.3)] z-20'
-                    : selectedCity !== 'all'
-                    ? 'opacity-40 scale-95 border-border-gold/10'
-                    : 'border-border-gold/20 hover:border-gold-primary/50'
-                }`}
+ isSelected
+ ? 'ring-2 ring-gold-primary/70 border-gold-primary scale-[1.02] shadow-[0_0_20px_rgba(201,169,110,0.3)] z-20'
+ : selectedCity !== 'all'
+ ? 'opacity-40 scale-95 border-border-gold/10'
+ : 'border-border-gold/20 hover:border-gold-primary/50'
+ }`}
                 onClick={() => setSelectedCity(isSelected ? 'all' : city.id)}
               >
                 {/* Selection Indicator Badge */}
@@ -126,8 +126,8 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
                 </div>
 
                 <div className="absolute bottom-4 start-4 sm:bottom-6 sm:start-6 z-20 text-start">
-                  <h3 className="text-lg md:text-xl font-extrabold text-white mb-1 font-el-messiri">{city.name}</h3>
-                  <p className="text-[0.9375rem] text-gold-light font-semibold tracking-wide">{city.subtitle}</p>
+                  <h3 className="text-lg md:text-xl font-bold text-white mb-1 font-el-messiri">{city.name}</h3>
+                  <p className="text-base text-gold-light font-semibold">{city.subtitle}</p>
                   <p className="text-sm text-white/80 font-bold mt-1 font-mono">
                     {city.count} عقار متاح
                   </p>

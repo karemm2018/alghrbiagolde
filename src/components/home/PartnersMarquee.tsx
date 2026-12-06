@@ -41,12 +41,12 @@ export default function PartnersMarquee() {
             hidden: {},
             visible: { transition: { staggerChildren: 0.1 } }
           }}
-          className="flex flex-col items-center text-center mb-16 w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0"
+          className="flex flex-col items-center text-center mb-16 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-extrabold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full uppercase mb-3.5 tracking-wider">
+          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3.5">
             شركاء النجاح
           </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-extrabold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri">
+          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-bold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri">
             نعتز بثقتهم لبناء مستقبل واعد
           </motion.h2>
 
@@ -57,7 +57,7 @@ export default function PartnersMarquee() {
           </motion.div>
         </motion.div>
 
-        <div data-pf-carousel className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto relative overflow-hidden py-4 select-none" dir="ltr">
+        <div data-pf-carousel className="w-[calc(100%-2rem)] lg:w-[var(--pf-framed-width)] mx-auto relative overflow-hidden py-4 select-none" dir="ltr">
           <div className="absolute top-0 bottom-0 start-0 w-20 sm:w-28 md:w-36 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/90 to-transparent pointer-events-none z-20"></div>
           <div className="absolute top-0 bottom-0 end-0 w-20 sm:w-28 md:w-36 bg-gradient-to-l from-[#FAF8F5] via-[#FAF8F5]/90 to-transparent pointer-events-none z-20"></div>
 

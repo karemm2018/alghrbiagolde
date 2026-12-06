@@ -142,7 +142,7 @@ export default function DashboardPage() {
           {newSubmissionsAlerts.map((sub) => (
             <div
               key={sub.id}
-              className="neu-card border-s-4 border-s-red-500 bg-red-950/10 p-4 flex items-center justify-between gap-4 animate-in fade-in slide-in-from-top-3 duration-300"
+              className="neu-card border-s-4 border-s-red-500 bg-red-950/10 p-4 flex items-center justify-between gap-4 fade-in slide-in-from-top-3 duration-300"
             >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-red-950/20 flex items-center justify-center shrink-0">
@@ -156,7 +156,7 @@ export default function DashboardPage() {
               <div className="flex items-center gap-2">
                 <Link
                   href={`/algharbia-cp/submissions?id=${sub.id}`}
-                  className="neu-btn neu-btn-primary py-1.5 px-3 text-[10px] font-bold shrink-0"
+                  className="neu-btn neu-btn-primary py-1.5 px-3 text-xs font-bold shrink-0"
                 >
                   عرض وتفاصيل
                 </Link>
@@ -189,7 +189,7 @@ export default function DashboardPage() {
                   <p className="text-2xl sm:text-3xl font-bold text-[var(--neu-text-heading)]">
                     {stat.value.toLocaleString('en-US')}
                   </p>
-                  <p className="text-[10px] sm:text-xs text-[var(--neu-text-muted)] mt-2 truncate" title={stat.change}>{stat.change}</p>
+                  <p className="text-xs text-[var(--neu-text-muted)] mt-2 truncate" title={stat.change}>{stat.change}</p>
                 </div>
                 <div className="neu-raised-sm rounded-xl p-2 sm:p-3 shrink-0">
                   <Icon className="w-5 h-5 sm:w-6 h-6 text-[var(--neu-gold)]" />
@@ -316,7 +316,7 @@ export default function DashboardPage() {
           <div className="neu-raised-sm rounded-xl p-3 group-hover:shadow-[0_0_12px_var(--neu-gold-glow)] relative">
             <MessageSquareText className="w-6 h-6 text-[var(--neu-gold)]" />
             {statsData.newSubmissions > 0 && (
-              <span className="absolute -top-1 -left-1 w-5 h-5 bg-[var(--neu-danger)] text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">
+              <span className="absolute -top-1 -left-1 w-5 h-5 bg-[var(--neu-danger)] text-white text-xs font-bold rounded-full flex items-center justify-center animate-pulse">
                 {statsData.newSubmissions}
               </span>
             )}
@@ -363,13 +363,13 @@ export default function DashboardPage() {
                   <div className="flex justify-between items-start gap-2 mb-3">
                     <div className="min-w-0 flex-1">
                       <h4 className="font-bold text-sm text-[var(--neu-text-heading)] truncate">{sub.name}</h4>
-                      <p className="text-[10px] text-[var(--neu-text-muted)] font-mono mt-0.5" dir="ltr text-right">{sub.phone}</p>
+                      <p className="text-xs text-[var(--neu-text-muted)] font-mono mt-0.5" dir="ltr text-right">{sub.phone}</p>
                     </div>
                     <div className="flex flex-col items-end gap-1 shrink-0">
-                      <span className={`neu-badge text-[9px] py-0.5 px-2 ${STATUS_MAP[sub.status].class}`}>
+                      <span className={`neu-badge text-xs py-0.5 px-2 ${STATUS_MAP[sub.status].class}`}>
                         {STATUS_MAP[sub.status].label}
                       </span>
-                      <span className="neu-badge neu-badge-gold text-[9px] py-0.5 px-2">
+                      <span className="neu-badge neu-badge-gold text-xs py-0.5 px-2">
                         {TYPE_MAP[sub.type]}
                       </span>
                     </div>
@@ -384,7 +384,7 @@ export default function DashboardPage() {
                   </div>
 
                   {/* Card Footer */}
-                  <div className="flex items-center justify-between pt-3 border-t border-white/5 text-[10px] text-[var(--neu-text-muted)]">
+                  <div className="flex items-center justify-between pt-3 border-t border-white/5 text-xs text-[var(--neu-text-muted)]">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" />
                       {new Date(sub.created_at).toLocaleDateString('ar-SA', {
@@ -397,7 +397,7 @@ export default function DashboardPage() {
                     <div className="flex gap-2">
                       <Link
                         href={`/algharbia-cp/submissions?id=${sub.id}`}
-                        className="neu-btn neu-btn-ghost py-1 px-3 text-[10px] flex items-center gap-1"
+                        className="neu-btn neu-btn-ghost py-1 px-3 text-xs flex items-center gap-1"
                       >
                         <span>عرض وتعديل</span>
                       </Link>

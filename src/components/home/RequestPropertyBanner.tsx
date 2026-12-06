@@ -25,7 +25,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
       {/* Light Background Divider */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] -skew-y-2 origin-top-right border-y border-border-gold/25 z-0 shadow-inner"></div>
 
-      <div className="relative w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-12">
+      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-12">
 
         {/* Text Column */}
         <motion.div
@@ -38,10 +38,10 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
           }}
           className="md:col-span-5 w-full text-center md:text-start space-y-6 z-10 flex flex-col items-center md:items-start"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-extrabold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
+          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
             خدمة اطلب عقارك المتميزة
           </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-bg-midnight mb-2 liquid-gold-heading">
+          <motion.h2 variants={fadeUpVariants} className="text-2xl sm:text-3xl md:text-4xl font-bold text-bg-midnight mb-2 liquid-gold-heading">
             اطلب عقارك
           </motion.h2>
 
@@ -81,7 +81,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="py-3.5 px-12 text-base font-extrabold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 min-h-[2.75rem]"
+              className="py-3.5 px-12 text-base font-bold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 min-h-[2.75rem]"
             >
               اطلب الآن
             </button>
@@ -92,7 +92,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
         <motion.div
           initial={{ scale: shouldReduceMotion ? 1 : 1.08, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: "some" }}
           transition={{
             type: "spring",
             stiffness: 38,
@@ -107,7 +107,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             fill
             loading="eager"
             sizes="(max-width: 768px) 100vw, 55vw"
-            className="object-contain object-center md:object-left transition-transform duration-[6000ms] ease-luxury group-hover:translate-y-[-10px] group-hover:scale-105"
+            className="object-contain object-center md:object-left transition-transform duration-[6000ms] ease-luxury group-hover:-translate-y-2.5 group-hover:scale-105"
           />
         </motion.div>
       </div>

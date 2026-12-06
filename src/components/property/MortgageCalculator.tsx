@@ -66,7 +66,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
   const loanAmount = price - downPaymentAmount;
 
   return (
-    <div className="w-full bg-bg-navy/80 backdrop-blur-md border border-border-gold rounded-2xl p-6 md:p-8 text-right">
+    <div className="w-full bg-bg-navy/80 backdrop-blur-md border border-border-gold rounded-2xl p-6 md:p-8 text-start">
       {/* Header */}
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-border-white/10">
         <div className="flex items-center gap-2">
@@ -180,10 +180,10 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
             <h4 className="text-xs font-bold text-text-muted uppercase mb-1">
               القسط الشهري المتوقع
             </h4>
-             <p className="text-3xl md:text-4xl font-extrabold text-gold-primary font-el-messiri my-2">
+             <p className="text-3xl md:text-4xl font-bold text-gold-primary font-el-messiri my-2">
               <PriceDisplay amount={monthlyInstallment} />
             </p>
-            <p className="text-[10px] text-text-subtle">
+            <p className="text-xs text-text-subtle">
               *هذه الحسبة تقديرية وتخضع لموافقة الجهات التمويلية الشريكة
             </p>
           </div>
@@ -191,19 +191,19 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
           {/* Calculations Breakdown */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-4 border-t border-border-white/10 text-start">
             <div>
-              <p className="text-[10px] text-text-muted mb-1">قيمة القرض الإجمالية</p>
+              <p className="text-xs text-text-muted mb-1">قيمة القرض الإجمالية</p>
               <p className="text-sm font-bold text-text-primary">{formatCurrency(loanAmount)}</p>
             </div>
             <div>
-              <p className="text-[10px] text-text-muted mb-1">الدفعة الأولى المطلوبة</p>
+              <p className="text-xs text-text-muted mb-1">الدفعة الأولى المطلوبة</p>
               <p className="text-sm font-bold text-text-primary">{formatCurrency(downPaymentAmount)}</p>
             </div>
             <div className="mt-2">
-              <p className="text-[10px] text-text-muted mb-1">إجمالي الفوائد المتراكمة</p>
+              <p className="text-xs text-text-muted mb-1">إجمالي الفوائد المتراكمة</p>
               <p className="text-sm font-semibold text-status-reserved">{formatCurrency(totalInterest)}</p>
             </div>
             <div className="mt-2">
-              <p className="text-[10px] text-text-muted mb-1">إجمالي ما سيتم سداده</p>
+              <p className="text-xs text-text-muted mb-1">إجمالي ما سيتم سداده</p>
               <p className="text-sm font-bold text-text-gold">{formatCurrency(totalPayment)}</p>
             </div>
           </div>

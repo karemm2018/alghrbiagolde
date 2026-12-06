@@ -199,7 +199,7 @@ export default function ProjectsPage() {
           aria-label="تأكيد الحذف"
         >
           <div
-            className="neu-card w-full max-w-md p-6 text-center animate-in fade-in zoom-in-95 duration-200"
+            className="neu-card w-full max-w-md p-6 text-center fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-16 h-16 rounded-full bg-[var(--neu-danger)]/10 border-2 border-[var(--neu-danger)]/20 flex items-center justify-center mx-auto mb-4">

@@ -699,7 +699,7 @@ export default function MediaPage() {
       <AdminBreadcrumb items={[{ label: 'الوسائط' }]} />
 
       {loading ? (
-        <div className="space-y-6 animate-in fade-in duration-350">
+        <div className="space-y-6 fade-in duration-350">
           {/* Header Skeleton */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <div className="space-y-2.5">
@@ -812,21 +812,21 @@ export default function MediaPage() {
           <p className="text-xl sm:text-2xl font-bold text-[var(--neu-text-heading)]">
             {imageCount}
           </p>
-          <p className="text-[10px] sm:text-xs text-[var(--neu-text-muted)]">صورة</p>
+          <p className="text-xs text-[var(--neu-text-muted)]">صورة</p>
         </div>
         <div className="neu-card p-3 sm:p-4 text-center">
           <Video className="w-5 h-5 mx-auto mb-1 text-[var(--neu-gold)]" />
           <p className="text-xl sm:text-2xl font-bold text-[var(--neu-text-heading)]">
             {videoCount}
           </p>
-          <p className="text-[10px] sm:text-xs text-[var(--neu-text-muted)]">فيديو</p>
+          <p className="text-xs text-[var(--neu-text-muted)]">فيديو</p>
         </div>
         <div className="neu-card p-3 sm:p-4 text-center">
           <ImageIcon className="w-5 h-5 mx-auto mb-1 text-[var(--neu-gold)]" />
           <p className="text-xl sm:text-2xl font-bold text-[var(--neu-text-heading)]">
             {mediaList.length}
           </p>
-          <p className="text-[10px] sm:text-xs text-[var(--neu-text-muted)]">إجمالي الملفات</p>
+          <p className="text-xs text-[var(--neu-text-muted)]">إجمالي الملفات</p>
         </div>
       </div>
 
@@ -864,7 +864,7 @@ export default function MediaPage() {
               {item.kind === 'video' && item.duration && (
                 <div className="absolute bottom-2 left-2 z-[1]">
                   <span
-                    className="bg-black/70 backdrop-blur-sm text-white text-[10px] px-1.5 py-0.5 rounded font-medium"
+                    className="bg-black/70 backdrop-blur-sm text-white text-xs px-1.5 py-0.5 rounded font-medium"
                     dir="ltr"
                   >
                     {item.duration}
@@ -905,9 +905,9 @@ export default function MediaPage() {
               {/* Type badge */}
               <div className="absolute top-2 right-2 z-[1]">
                 <span
-                  className={`neu-badge text-[10px] px-1.5 py-0.5 ${
-                    item.kind === 'video' ? 'neu-badge-info' : 'neu-badge-gold'
-                  }`}
+                  className={`neu-badge text-xs px-1.5 py-0.5 ${
+ item.kind === 'video' ? 'neu-badge-info' : 'neu-badge-gold'
+ }`}
                 >
                   {item.kind === 'video' ? (
                     <span className="flex items-center gap-0.5">
@@ -936,12 +936,12 @@ export default function MediaPage() {
                 {item.name}
               </p>
               <p
-                className="text-[10px] text-[var(--neu-text-muted)] mt-0.5 truncate"
+                className="text-xs text-[var(--neu-text-muted)] mt-0.5 truncate"
                 title={item.parentName}
               >
                 {item.parentName}
               </p>
-              <p className="text-[10px] text-[var(--neu-text-muted)] mt-0.5" dir="ltr">
+              <p className="text-xs text-[var(--neu-text-muted)] mt-0.5" dir="ltr">
                 {item.size}
               </p>
               
@@ -1069,10 +1069,10 @@ export default function MediaPage() {
             {/* Drag & Drop Zone */}
             <div
               className={`border-2 border-dashed rounded-xl p-8 text-center mb-6 transition-colors cursor-pointer ${
-                isDragging
-                  ? 'border-[var(--neu-gold)] bg-[var(--neu-gold-glow)]'
-                  : 'border-white/10 hover:border-white/20'
-              }`}
+ isDragging
+ ? 'border-[var(--neu-gold)] bg-[var(--neu-gold-glow)]'
+ : 'border-white/10 hover:border-white/20'
+ }`}
               onDragOver={(e) => {
                 e.preventDefault();
                 setIsDragging(true);
@@ -1113,7 +1113,7 @@ export default function MediaPage() {
                         <p className="text-xs font-medium text-[var(--neu-text-heading)] truncate" dir="ltr">
                           {uf.file.name}
                         </p>
-                        <p className="text-[10px] text-[var(--neu-text-muted)] mt-0.5" dir="ltr">
+                        <p className="text-xs text-[var(--neu-text-muted)] mt-0.5" dir="ltr">
                           {(uf.file.size / 1024 / 1024).toFixed(1)} MB
                           {uf.file.type.startsWith('video/') && ' · فيديو'}
                         </p>
@@ -1124,7 +1124,7 @@ export default function MediaPage() {
                         {uf.status === 'done' ? (
                           <CheckCircle2 className="w-5 h-5 text-green-500" />
                         ) : uf.status === 'uploading' ? (
-                          <span className="text-[10px] text-[var(--neu-gold)] font-bold">{uf.progress}%</span>
+                          <span className="text-xs text-[var(--neu-gold)] font-bold">{uf.progress}%</span>
                         ) : uf.status === 'error' ? (
                           <span title={uf.errorMessage}>
                             <AlertCircle className="w-5 h-5 text-[var(--neu-danger)]" />
@@ -1143,7 +1143,7 @@ export default function MediaPage() {
 
                     {/* Progress bar or error message */}
                     {uf.status === 'error' && uf.errorMessage && (
-                      <p className="text-[10px] text-[var(--neu-danger)] font-medium">
+                      <p className="text-xs text-[var(--neu-danger)] font-medium">
                         ⚠️ {uf.errorMessage}
                       </p>
                     )}

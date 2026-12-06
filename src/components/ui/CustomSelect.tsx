@@ -67,7 +67,7 @@ export default function CustomSelect({
   }, [isOpen, value, id]);
 
   return (
-    <div className="relative w-full text-right" ref={containerRef} id={`container-${id}`}>
+    <div className="relative w-full text-start" ref={containerRef} id={`container-${id}`}>
       {/* Trigger Button */}
       <button
         ref={buttonRef}
@@ -81,8 +81,8 @@ export default function CustomSelect({
         <span className="truncate">{activeOption.label}</span>
         <ChevronDown 
           className={`w-4 h-4 text-text-muted shrink-0 transition-transform duration-300 ${
-            isOpen ? 'rotate-180 text-gold-primary' : ''
-          }`} 
+ isOpen ? 'rotate-180 text-gold-primary' : ''
+ }`} 
         />
       </button>
 
@@ -115,10 +115,10 @@ export default function CustomSelect({
                       setIsOpen(false);
                     }}
                     className={`flex items-center justify-between px-4 py-3 text-xs sm:text-sm cursor-pointer transition-colors duration-200 ${
-                      isSelected 
-                        ? 'bg-gold-primary/20 text-gold-light font-bold' 
-                        : 'text-text-secondary hover:bg-white/5 hover:text-white'
-                    }`}
+ isSelected 
+ ? 'bg-gold-primary/20 text-gold-light font-bold' 
+ : 'text-text-secondary hover:bg-white/5 hover:text-white'
+ }`}
                   >
                     <span className="truncate">{opt.label}</span>
                     {isSelected && (

@@ -741,7 +741,7 @@ const getStoragePathFromUrl = (url: string) => {
                         className="flex items-center gap-2 text-xs font-semibold text-[var(--neu-text-secondary)] hover:text-[var(--neu-text-primary)] transition-colors text-right"
                       >
                         <span className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 ${isNegotiable ? 'border-[var(--neu-gold)] bg-[var(--neu-gold)] text-white' : 'border-[var(--neu-text-muted)]/40'
-                          }`}>
+ }`}>
                           {isNegotiable && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                         </span>
                         <span>قابل للتفاوض</span>
@@ -756,7 +756,7 @@ const getStoragePathFromUrl = (url: string) => {
                       className="flex items-center gap-2 text-xs font-bold text-[var(--neu-text-secondary)] hover:text-[var(--neu-text-primary)] transition-colors text-right mb-3 cursor-pointer"
                     >
                       <span className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 ${hasInstallment ? 'border-[var(--neu-gold)] bg-[var(--neu-gold)] text-white' : 'border-[var(--neu-text-muted)]/40'
-                        }`}>
+ }`}>
                         {hasInstallment && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                       </span>
                       <span>العقار يدعم أقساط التمويل العقاري</span>
@@ -921,12 +921,12 @@ const getStoragePathFromUrl = (url: string) => {
                         type="button"
                         onClick={() => handleFeatureToggle(feat.id)}
                         className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-semibold transition-all duration-200 text-right ${isChecked
-                          ? 'bg-[var(--neu-gold)]/10 border-[var(--neu-gold)] text-[var(--neu-gold)] shadow-inner'
-                          : 'bg-[var(--neu-raised)] border-transparent text-[var(--neu-text-secondary)] hover:bg-[var(--neu-depressed)]'
-                          }`}
+ ? 'bg-[var(--neu-gold)]/10 border-[var(--neu-gold)] text-[var(--neu-gold)] shadow-inner'
+ : 'bg-[var(--neu-raised)] border-transparent text-[var(--neu-text-secondary)] hover:bg-[var(--neu-depressed)]'
+ }`}
                       >
                         <span className={`w-3.5 h-3.5 rounded flex items-center justify-center border shrink-0 ${isChecked ? 'border-[var(--neu-gold)] bg-[var(--neu-gold)] text-white' : 'border-[var(--neu-text-muted)]/40'
-                          }`}>
+ }`}>
                           {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                         </span>
                         <IconComponent className={`w-4 h-4 shrink-0 ${isChecked ? 'text-[var(--neu-gold)]' : 'text-[var(--neu-text-muted)]/60'}`} />
@@ -952,14 +952,14 @@ const getStoragePathFromUrl = (url: string) => {
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="neu-label mb-0">المدينة *</label>
                     {projectId ? (
-                      <span className="text-[10px] bg-[var(--neu-gold)]/10 text-[var(--neu-gold)] px-2 py-0.5 rounded-full font-bold">
+                      <span className="text-xs bg-[var(--neu-gold)]/10 text-[var(--neu-gold)] px-2 py-0.5 rounded-full font-bold">
                         تلقائي من المشروع
                       </span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => setIsManualCity(!isManualCity)}
-                        className="text-[10px] text-[var(--neu-gold)] font-bold hover:underline"
+                        className="text-xs text-[var(--neu-gold)] font-bold hover:underline"
                       >
                         {isManualCity ? "اختر من القائمة" : "كتابة يدوية"}
                       </button>
@@ -997,7 +997,7 @@ const getStoragePathFromUrl = (url: string) => {
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="neu-label mb-0">الحي *</label>
                     {projectId && (
-                      <span className="text-[10px] bg-[var(--neu-gold)]/10 text-[var(--neu-gold)] px-2 py-0.5 rounded-full font-bold">
+                      <span className="text-xs bg-[var(--neu-gold)]/10 text-[var(--neu-gold)] px-2 py-0.5 rounded-full font-bold">
                         تلقائي من المشروع
                       </span>
                     )}
@@ -1063,7 +1063,7 @@ const getStoragePathFromUrl = (url: string) => {
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="neu-label mb-0">العنوان بالتفصيل</label>
                     {projectId && (
-                      <span className="text-[10px] bg-[var(--neu-gold)]/10 text-[var(--neu-gold)] px-2 py-0.5 rounded-full font-bold">
+                      <span className="text-xs bg-[var(--neu-gold)]/10 text-[var(--neu-gold)] px-2 py-0.5 rounded-full font-bold">
                         تلقائي من المشروع
                       </span>
                     )}
@@ -1122,7 +1122,7 @@ const getStoragePathFromUrl = (url: string) => {
                           className="object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-[var(--neu-text-muted)] text-[10px]">
+                        <div className="w-full h-full flex flex-col items-center justify-center text-[var(--neu-text-muted)] text-xs">
                           <Building2 className="w-8 h-8 mb-1 opacity-45" />
                           بلا صورة
                         </div>
@@ -1173,7 +1173,7 @@ const getStoragePathFromUrl = (url: string) => {
                           className="object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-[var(--neu-text-muted)] text-[10px]">
+                        <div className="w-full h-full flex flex-col items-center justify-center text-[var(--neu-text-muted)] text-xs">
                           <Maximize className="w-8 h-8 mb-1 opacity-45" />
                           بلا مخطط
                         </div>
@@ -1335,7 +1335,7 @@ const getStoragePathFromUrl = (url: string) => {
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
-                          <span className="absolute bottom-1 right-1 bg-black/60 text-white text-[9px] px-1.5 py-0.5 rounded font-mono font-bold">
+                          <span className="absolute bottom-1 right-1 bg-black/60 text-white text-xs px-1.5 py-0.5 rounded font-mono font-bold">
                             فيديو {idx + 1}
                           </span>
                         </div>
@@ -1410,9 +1410,9 @@ const getStoragePathFromUrl = (url: string) => {
                   type="button"
                   onClick={() => setFeatured(!featured)}
                   className={`flex-1 sm:flex-initial flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl border text-right transition-all duration-200 cursor-pointer ${featured
-                    ? 'bg-[var(--neu-gold)]/10 border-[var(--neu-gold)] text-[var(--neu-gold)] shadow-inner'
-                    : 'bg-[var(--neu-raised)] border-transparent text-[var(--neu-text-secondary)] hover:bg-[var(--neu-depressed)]'
-                    }`}
+ ? 'bg-[var(--neu-gold)]/10 border-[var(--neu-gold)] text-[var(--neu-gold)] shadow-inner'
+ : 'bg-[var(--neu-raised)] border-transparent text-[var(--neu-text-secondary)] hover:bg-[var(--neu-depressed)]'
+ }`}
                 >
                   <div className="flex items-center gap-2">
                     <Star className={`w-4 h-4 ${featured ? 'fill-[var(--neu-gold)]' : ''}`} />
@@ -1428,9 +1428,9 @@ const getStoragePathFromUrl = (url: string) => {
                   type="button"
                   onClick={() => setPublished(!published)}
                   className={`flex-1 sm:flex-initial flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl border text-right transition-all duration-200 cursor-pointer ${published
-                    ? 'bg-[var(--neu-success-bg)] border-[var(--neu-success-border)] text-[var(--neu-success)] shadow-inner'
-                    : 'bg-[var(--neu-raised)] border-transparent text-[var(--neu-text-secondary)] hover:bg-[var(--neu-depressed)]'
-                    }`}
+ ? 'bg-[var(--neu-success-bg)] border-[var(--neu-success-border)] text-[var(--neu-success)] shadow-inner'
+ : 'bg-[var(--neu-raised)] border-transparent text-[var(--neu-text-secondary)] hover:bg-[var(--neu-depressed)]'
+ }`}
                 >
                   <div className="flex items-center gap-2">
                     <Eye className="w-4 h-4" />
@@ -1448,7 +1448,7 @@ const getStoragePathFromUrl = (url: string) => {
 
       {/* Quick Create Project Modal */}
       {showNewProjectModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="w-full max-w-md bg-[var(--neu-raised)] border border-white/10 rounded-3xl p-6 shadow-2xl space-y-4 text-right">
             <div className="flex items-center justify-between border-b border-[var(--neu-depressed)] pb-3">
               <button
@@ -1460,7 +1460,7 @@ const getStoragePathFromUrl = (url: string) => {
               </button>
               <div className="flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-[var(--neu-gold)]" />
-                <h3 className="font-bold text-[var(--neu-text-heading)] font-cairo">إضافة مشروع جديد سريع</h3>
+                <h3 className="font-bold text-[var(--neu-text-heading)] font-el-messiri">إضافة مشروع جديد سريع</h3>
               </div>
             </div>
 

@@ -40,7 +40,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-[100svh] lg:min-h-[100dvh] w-full flex items-center justify-center bg-bg-deep overflow-hidden">
+    <section data-pf-full-bleed className="relative min-h-[100svh] lg:min-h-[100dvh] w-full flex items-center justify-center bg-bg-deep overflow-hidden">
       {/* Dark luxury fallback background & radial overlay */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-deep/15 via-bg-midnight/70 to-bg-midnight/90 z-0"></div>
 
@@ -49,8 +49,8 @@ export default function HeroSection() {
         <div
           key={imgSrc}
           className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out z-0 ${
-            index === currentHeroIndex ? 'opacity-75' : 'opacity-0'
-          }`}
+ index === currentHeroIndex ? 'opacity-75' : 'opacity-0'
+ }`}
         >
           <Image
             src={imgSrc}
@@ -59,8 +59,8 @@ export default function HeroSection() {
             priority={index === 0}
             sizes="100vw"
             className={`object-cover transition-transform duration-[6500ms] ease-luxury ${
-              index === currentHeroIndex && animateZoom && !shouldReduceMotion ? 'scale-[1.08]' : 'scale-100'
-            }`}
+ index === currentHeroIndex && animateZoom && !shouldReduceMotion ? 'scale-[1.08]' : 'scale-100'
+ }`}
           />
         </div>
       ))}
@@ -75,7 +75,7 @@ export default function HeroSection() {
         variants={{
           visible: { transition: { staggerChildren: 0.25 } }
         }}
-        className="relative max-w-5xl w-[92%] mx-auto text-center z-20 flex flex-col items-center justify-center px-4 pb-16 sm:pb-24 pt-12"
+        className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center z-20 flex flex-col items-center justify-center pb-16 sm:pb-24 pt-12"
       >
         <motion.h1
           variants={fadeUpVariants}
@@ -83,10 +83,10 @@ export default function HeroSection() {
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
           className="font-el-messiri leading-[1.4] drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)] cursor-default select-none group"
         >
-          <span className="block text-[#F5E6C8] font-bold mb-3 sm:mb-6 [text-shadow:0_2px_20px_rgba(245,230,200,0.25)] transition-all duration-500 group-hover:text-white text-[clamp(1.75rem,5.5vw,4.5rem)]">
+          <span className="block text-[#F5E6C8] font-bold mb-3 sm:mb-6 [text-shadow:0_2px_20px_rgba(245,230,200,0.25)] transition-all duration-500 group-hover:text-white text-[clamp(2rem,1.25rem+3.2vw,4.25rem)]">
             نعتمد أحدث التقنيات
           </span>
-          <span className="block text-white font-semibold [text-shadow:0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-500 group-hover:text-gold-light text-[clamp(0.95rem,2.2vw,2.25rem)]">
+          <span className="block text-white font-semibold [text-shadow:0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-500 group-hover:text-gold-light text-[clamp(1.125rem,0.9rem+1.1vw,2.125rem)]">
             لنربطكم بأفضل الفرص السكنية والاستثمارية
           </span>
         </motion.h1>

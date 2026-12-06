@@ -14,7 +14,7 @@ const CITY_OPTIONS = [
 
 const TYPE_OPTIONS = [
   { value: 'all', label: 'كل الفئات' },
-  { value: 'flat', label: 'شقة سكينة' },
+  { value: 'flat', label: 'شقة سكنية' },
   { value: 'villa', label: 'فيلا مستقلة' },
   { value: 'roof', label: 'ملحق روف / بنتهاوس' },
   { value: 'investment', label: 'فرص استثمارية' }
@@ -67,7 +67,7 @@ export default function SearchBarSection({
   const [isFiltersOpenComplete, setIsFiltersOpenComplete] = useState<boolean>(false);
 
   return (
-    <section id="search-filter-section" className="relative z-40 w-[94%] sm:w-[92%] max-w-5xl mx-auto px-2 sm:px-4 -mt-[9.5rem] sm:-mt-28 lg:-mt-32">
+    <section id="search-filter-section" className="relative z-40 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto -mt-[9.5rem] sm:-mt-28 lg:-mt-32">
       <form onSubmit={handleSearch} className="relative w-full">
         {/* Fully rounded (pill) glassmorphic search bar container */}
         <div className="p-1.5 sm:p-2.5 bg-white/10 backdrop-blur-xl border border-border-gold/30 rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.65)] hover:border-border-gold/50 relative z-50 transition-all duration-300">
@@ -81,7 +81,7 @@ export default function SearchBarSection({
                 placeholder="ابحث بالحي، اسم المشروع، أو المعالم..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent border-none outline-none text-xs sm:text-sm text-white placeholder-white/40 font-sans text-start min-w-0 truncate"
+                className="w-full bg-transparent border-none outline-none text-sm sm:text-base text-white placeholder-white/40 font-el-messiri text-start min-w-0 truncate"
               />
             </div>
 
@@ -90,7 +90,7 @@ export default function SearchBarSection({
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="text-white/40 hover:text-white shrink-0 p-1.5 cursor-pointer transition-colors duration-200 min-w-[2.25rem] min-h-[2.25rem] sm:min-w-[2.5rem] sm:min-h-[2.5rem] flex items-center justify-center rounded-full"
+                className="text-white/40 hover:text-white shrink-0 p-1.5 cursor-pointer transition-colors duration-200 min-w-[2.75rem] min-h-[2.75rem] flex items-center justify-center rounded-full"
                 title="مسح البحث"
                 aria-label="مسح حقل البحث"
               >
@@ -101,7 +101,7 @@ export default function SearchBarSection({
             {/* Search Submit Button - Perfectly proportioned single line */}
             <button
               type="submit"
-              className="h-[2.625rem] px-4 sm:px-6 text-xs sm:text-sm font-extrabold btn-premium-gold shrink-0 flex items-center gap-1.5 cursor-pointer font-el-messiri rounded-full whitespace-nowrap"
+              className="h-[2.625rem] px-4 sm:px-6 text-xs sm:text-sm font-bold btn-premium-gold shrink-0 flex items-center gap-1.5 cursor-pointer font-el-messiri rounded-full whitespace-nowrap"
             >
               <Search className="w-4 h-4" />
               <span>بحث</span>
@@ -112,10 +112,10 @@ export default function SearchBarSection({
               type="button"
               onClick={() => setShowMobileFilters(!showMobileFilters)}
               className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border transition-all duration-300 cursor-pointer shrink-0 ${
-                showMobileFilters
-                  ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-lg shadow-gold-primary/20 scale-95'
-                  : 'bg-white/[0.06] text-text-secondary border-border-gold/25 hover:border-gold-primary/40 hover:text-white'
-              }`}
+ showMobileFilters
+ ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-lg shadow-gold-primary/20 scale-95'
+ : 'bg-white/[0.06] text-text-secondary border-border-gold/25 hover:border-gold-primary/40 hover:text-white'
+ }`}
               title="تصفية متقدمة"
               aria-label="تصفية متقدمة"
             >
@@ -144,7 +144,7 @@ export default function SearchBarSection({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
                   {/* City */}
                   <div className="space-y-1.5">
-                    <label htmlFor="filter-city" className="block text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                    <label htmlFor="filter-city" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                       <MapPin className="w-3.5 h-3.5 text-gold-primary" /> المدينة
                     </label>
                     <CustomSelect
@@ -158,7 +158,7 @@ export default function SearchBarSection({
 
                   {/* Type */}
                   <div className="space-y-1.5">
-                    <label htmlFor="filter-type" className="block text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                    <label htmlFor="filter-type" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                       <Building className="w-3.5 h-3.5 text-gold-primary" /> نوع العقار
                     </label>
                     <CustomSelect
@@ -172,7 +172,7 @@ export default function SearchBarSection({
 
                   {/* Rooms */}
                   <div className="space-y-1.5">
-                    <label htmlFor="filter-rooms" className="block text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                    <label htmlFor="filter-rooms" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                       <Layers className="w-3.5 h-3.5 text-gold-primary" /> عدد الغرف
                     </label>
                     <CustomSelect
@@ -186,7 +186,7 @@ export default function SearchBarSection({
 
                   {/* Max Price */}
                   <div className="space-y-1.5">
-                    <label htmlFor="filter-price" className="block text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                    <label htmlFor="filter-price" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                       <DollarSign className="w-3.5 h-3.5 text-gold-primary" /> السعر الأقصى
                     </label>
                     <CustomSelect
@@ -200,10 +200,10 @@ export default function SearchBarSection({
 
                   {/* Search & Apply CTA Button - Matches CustomSelect height (46px) & rounded style */}
                   <div className="space-y-1.5">
-                    <span className="block text-xs font-bold text-transparent mb-2 hidden lg:block select-none pointer-events-none">&nbsp;</span>
+                    <span className="text-xs font-bold text-transparent mb-2 hidden lg:block select-none pointer-events-none">&nbsp;</span>
                     <button
                       type="submit"
-                      className="w-full h-[2.875rem] text-xs sm:text-sm font-extrabold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri rounded-xl sm:rounded-2xl whitespace-nowrap shadow-md"
+                      className="w-full h-[2.875rem] text-xs sm:text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri rounded-xl sm:rounded-2xl whitespace-nowrap shadow-md"
                     >
                       <Search className="w-4 h-4 shrink-0" />
                       <span>تطبيق الفلاتر</span>

@@ -106,7 +106,7 @@ export default function TestimonialsSection() {
       <div className="absolute top-0 end-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-gold-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
       <div className="absolute bottom-0 start-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
-      <div className="relative w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 z-10">
+      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -117,10 +117,10 @@ export default function TestimonialsSection() {
           }}
           className="flex flex-col items-center text-center mb-12 sm:mb-16"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-extrabold text-gold-primary bg-bg-royal/60 border border-border-gold/20 rounded-full uppercase mb-3.5">
+          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-bold text-gold-primary bg-bg-royal/60 border border-border-gold/20 rounded-full uppercase mb-3.5">
             آراء عملائنا
           </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-extrabold text-text-primary liquid-gold-heading leading-tight font-el-messiri">
+          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-bold text-text-primary liquid-gold-heading leading-tight font-el-messiri">
             تجارب حقيقية لشركاء النجاح
           </motion.h2>
         </motion.div>
@@ -169,10 +169,10 @@ export default function TestimonialsSection() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-extrabold text-white">
+                    <h3 className="text-sm sm:text-base font-bold text-white">
                       {TESTIMONIALS[currentTestimonialIndex].author}
                     </h3>
-                    <p className="text-[0.9375rem] text-text-muted font-medium mt-1">
+                    <p className="text-base text-text-muted font-medium mt-1">
                       {TESTIMONIALS[currentTestimonialIndex].project}
                     </p>
                   </div>
@@ -217,10 +217,10 @@ export default function TestimonialsSection() {
                   <span
                     aria-hidden="true"
                     className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === currentTestimonialIndex
-                        ? 'w-5 bg-gold-primary shadow-[0_0_8px_rgba(201,169,110,0.45)]'
-                        : 'w-2 bg-gold-primary/55 group-hover:bg-gold-primary/80'
-                    }`}
+ idx === currentTestimonialIndex
+ ? 'w-5 bg-gold-primary shadow-[0_0_8px_rgba(201,169,110,0.45)]'
+ : 'w-2 bg-gold-primary/55 group-hover:bg-gold-primary/80'
+ }`}
                   />
                 </button>
               ))}

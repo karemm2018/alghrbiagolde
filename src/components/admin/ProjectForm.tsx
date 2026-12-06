@@ -642,10 +642,10 @@ const getStoragePathFromUrl = (url: string) => {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={`py-3 px-5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap ${
-                activeTab === tab.id
-                  ? 'border-[var(--neu-gold)] text-[var(--neu-gold)]'
-                  : 'border-transparent text-[var(--neu-text-muted)] hover:text-[var(--neu-text-secondary)]'
-              }`}
+ activeTab === tab.id
+ ? 'border-[var(--neu-gold)] text-[var(--neu-gold)]'
+ : 'border-transparent text-[var(--neu-text-muted)] hover:text-[var(--neu-text-secondary)]'
+ }`}
             >
               <Icon className="w-4 h-4" />
               {tab.label}
@@ -986,7 +986,7 @@ const getStoragePathFromUrl = (url: string) => {
                   className="border-2 border-dashed border-white/10 hover:border-[var(--neu-gold)]/40 hover:bg-[var(--neu-gold)]/5 transition-all h-32 rounded-xl flex flex-col items-center justify-center cursor-pointer"
                 >
                   <Upload className="w-6 h-6 text-[var(--neu-gold)] mb-2" />
-                  <span className="text-[10px] text-[var(--neu-text-secondary)]">
+                  <span className="text-xs text-[var(--neu-text-secondary)]">
                     {uploadingGallery ? 'جاري رفع الصور...' : 'رفع صور المعرض'}
                   </span>
                 </div>
@@ -1025,7 +1025,7 @@ const getStoragePathFromUrl = (url: string) => {
                   <button
                     type="button"
                     onClick={addVideoUrl}
-                    className="neu-btn neu-btn-gold px-4 whitespace-nowrap"
+                    className="neu-btn neu-btn-primary px-4 whitespace-nowrap"
                   >
                     إضافة رابط
                   </button>
@@ -1152,7 +1152,7 @@ const getStoragePathFromUrl = (url: string) => {
 
         {/* Import Tab (Excel / Google Sheets) */}
         {activeTab === 'import' && (
-          <div className="neu-card space-y-6 animate-in fade-in duration-200">
+          <div className="neu-card space-y-6 fade-in duration-200">
             <div>
               <h3 className="text-base font-bold text-[var(--neu-text-heading)] border-b border-white/5 pb-3">
                 استيراد بيانات المشروع والشقق بالكامل
@@ -1179,7 +1179,7 @@ const getStoragePathFromUrl = (url: string) => {
                   <button
                     type="button"
                     onClick={() => excelInputRef.current?.click()}
-                    className="neu-btn neu-btn-gold w-full py-2.5 text-xs font-bold"
+                    className="neu-btn neu-btn-primary w-full py-2.5 text-xs font-bold"
                   >
                     اختر ملف إكسل (.xlsx)
                   </button>
@@ -1236,7 +1236,7 @@ const getStoragePathFromUrl = (url: string) => {
 
             {/* Parsed Units Preview Table */}
             {parsedProperties.length > 0 && (
-              <div className="border border-white/5 rounded-2xl overflow-hidden mt-6 animate-in slide-in-from-bottom-3 duration-300">
+              <div className="border border-white/5 rounded-2xl overflow-hidden mt-6 slide-in-from-bottom-3 duration-300">
                 <div className="bg-white/[0.02] p-4 border-b border-white/5 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-5 h-5 text-green-500" />

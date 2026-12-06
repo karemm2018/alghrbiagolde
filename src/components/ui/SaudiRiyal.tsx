@@ -45,7 +45,7 @@ export function PriceDisplay({ amount, className = '', iconClassName }: PriceDis
   }).format(amount || 0);
 
   return (
-    <span className={`inline-flex items-center gap-1 whitespace-nowrap ${className}`}>
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap tabular-nums ${className}`}>
       <span dir="ltr">{formatted}</span>
       <SaudiRiyalIcon className={iconClassName} />
     </span>

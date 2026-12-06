@@ -52,7 +52,7 @@ export default function WhyUsSection() {
       <div className="absolute top-0 start-1/4 w-[25rem] h-[25rem] bg-gradient-to-br from-gold-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-0 end-1/4 w-[25rem] h-[25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none" />
 
-      <div className="relative w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 z-10">
+      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -65,13 +65,13 @@ export default function WhyUsSection() {
         >
           <motion.span
             variants={fadeUpVariants}
-            className="inline-block py-1.5 px-4 text-sm font-extrabold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3.5"
+            className="inline-block py-1.5 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3.5"
           >
             سر تميزنا
           </motion.span>
           <motion.h2
             variants={fadeUpVariants}
-            className="text-xl sm:text-3xl font-extrabold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri"
+            className="text-xl sm:text-3xl font-bold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri"
           >
             لماذا يختار العملاء شركة الغربية الذهبية؟
           </motion.h2>
@@ -106,11 +106,11 @@ export default function WhyUsSection() {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-extrabold text-[#060D1A] group-hover:text-gold-deep mb-2.5 transition-colors duration-250 font-el-messiri">
+                <h3 className="text-lg font-bold text-[#060D1A] group-hover:text-gold-deep mb-2.5 transition-colors duration-250 font-el-messiri">
                   {card.title}
                 </h3>
 
-                <p className="text-[0.9375rem] text-slate-600 leading-relaxed font-el-messiri">
+                <p className="text-base text-slate-600 leading-relaxed font-el-messiri">
                   {card.desc}
                 </p>
               </motion.article>

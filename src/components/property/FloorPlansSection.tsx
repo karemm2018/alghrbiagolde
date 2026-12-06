@@ -12,7 +12,7 @@ export default function FloorPlansSection({ plans, title, name }: Props) {
 
   return (
     <section className="rounded-3xl border border-gold-primary/35 bg-[#0E203D]/50 p-4 shadow-2xl sm:p-8">
-      <h2 className="mb-5 flex items-center gap-2 font-el-messiri text-base font-extrabold text-white sm:text-lg">
+      <h2 className="mb-5 flex items-center gap-2 font-el-messiri text-base font-bold text-white sm:text-lg">
         <Layers className="h-5 w-5 shrink-0 text-gold-primary" aria-hidden="true" />
         {title}
       </h2>

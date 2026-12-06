@@ -59,10 +59,10 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
           type="button"
           onClick={() => setActiveTab('photos')}
           className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-            activeTab === 'photos'
-              ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
-              : 'text-text-muted hover:text-white'
-          }`}
+ activeTab === 'photos'
+ ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
+ : 'text-text-muted hover:text-white'
+ }`}
         >
           <Camera className="w-4 h-4 shrink-0" />
           <span>معرض الصور ({images.length})</span>
@@ -73,10 +73,10 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
             type="button"
             onClick={() => setActiveTab('video')}
             className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-              activeTab === 'video'
-                ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
-                : 'text-text-muted hover:text-white'
-            }`}
+ activeTab === 'video'
+ ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
+ : 'text-text-muted hover:text-white'
+ }`}
           >
             <Video className="w-4 h-4 shrink-0" />
             <span>فيديو العرض</span>
@@ -88,10 +88,10 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
             type="button"
             onClick={() => setActiveTab('tour')}
             className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-              activeTab === 'tour'
-                ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
-                : 'text-text-muted hover:text-white'
-            }`}
+ activeTab === 'tour'
+ ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
+ : 'text-text-muted hover:text-white'
+ }`}
           >
             <Rotate3d className="w-4 h-4 shrink-0" />
             <span>جولة افتراضية 3D</span>
@@ -111,8 +111,8 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
               <div
                 key={index}
                 className={`absolute inset-0 transition-opacity duration-1000 ${
-                  index === currentPhotoIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
-                }`}
+ index === currentPhotoIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+ }`}
               >
                 <Image
                   src={img}
@@ -121,8 +121,8 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
                   sizes="(max-width: 1024px) 100vw, 66vw"
                   priority={index === 0}
                   className={`object-cover transition-transform duration-[6500ms] ease-luxury ${
-                    index === currentPhotoIndex && animateZoom ? 'scale-[1.08]' : 'scale-100'
-                  }`}
+ index === currentPhotoIndex && animateZoom ? 'scale-[1.08]' : 'scale-100'
+ }`}
                 />
               </div>
             ))}
@@ -159,6 +159,8 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
             <button
               type="button"
               onClick={handlePrevImage}
+              aria-label="الصورة السابقة"
+              title="الصورة السابقة"
               className="absolute top-1/2 -translate-y-1/2 start-4 p-2.5 rounded-full bg-black/60 hover:bg-gold-primary text-white hover:text-bg-midnight border border-white/10 hover:border-gold-primary transition-all duration-300 cursor-pointer z-20"
             >
               <ChevronRight className="w-5 h-5" />
@@ -166,6 +168,8 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
             <button
               type="button"
               onClick={handleNextImage}
+              aria-label="الصورة التالية"
+              title="الصورة التالية"
               className="absolute top-1/2 -translate-y-1/2 end-4 p-2.5 rounded-full bg-black/60 hover:bg-gold-primary text-white hover:text-bg-midnight border border-white/10 hover:border-gold-primary transition-all duration-300 cursor-pointer z-20"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -175,7 +179,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
 
         {/* Image Counter Label (Bottom-center to stay clear of left/right arrows on short landscape screens) */}
         {activeTab === 'photos' && (
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/75 px-3 py-1 rounded-lg border border-white/10 text-xs text-slate-100 font-bold z-20 font-sans pointer-events-none">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/75 px-3 py-1 rounded-lg border border-white/10 text-xs text-slate-100 font-bold z-20 font-el-messiri tabular-nums pointer-events-none">
             {currentPhotoIndex + 1} / {images.length}
           </div>
         )}
@@ -183,7 +187,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
 
       {/* Thumbnails list */}
       {activeTab === 'photos' && images.length > 1 && (
-        <div className="p-4 bg-black/10 flex items-center gap-3 overflow-x-auto custom-scrollbar shrink-0">
+        <div className="p-4 bg-black/10 flex items-center gap-3 overflow-x-auto scrollbar-none shrink-0">
           {images.map((img, idx) => {
             const isSelected = idx === currentPhotoIndex;
             return (
@@ -192,8 +196,8 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
                 type="button"
                 onClick={() => setCurrentPhotoIndex(idx)}
                 className={`relative w-20 sm:w-24 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-all duration-300 cursor-pointer ${
-                  isSelected ? 'border-gold-primary scale-102 shadow-md shadow-gold-primary/10' : 'border-transparent opacity-65 hover:opacity-100'
-                }`}
+ isSelected ? 'border-gold-primary scale-102 shadow-md shadow-gold-primary/10' : 'border-transparent opacity-65 hover:opacity-100'
+ }`}
               >
                 <Image
                   src={img}
@@ -210,7 +214,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
 
       {/* Video Thumbnails */}
       {activeTab === 'video' && videos.length > 1 && (
-        <div className="p-4 bg-black/10 flex items-center gap-3 overflow-x-auto custom-scrollbar shrink-0">
+        <div className="p-4 bg-black/10 flex items-center gap-3 overflow-x-auto scrollbar-none shrink-0">
           {videos.map((vid, idx) => {
             const isSelected = idx === currentVideoIndex;
             return (
@@ -218,12 +222,12 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
                 key={idx}
                 type="button"
                 onClick={() => setCurrentVideoIndex(idx)}
-                className={`relative w-20 sm:w-24 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-all duration-300 cursor-pointer flex items-center justify-center bg-[var(--neu-depressed)] ${
-                  isSelected ? 'border-gold-primary scale-102 shadow-md shadow-gold-primary/10' : 'border-transparent opacity-65 hover:opacity-100'
-                }`}
+                className={`relative w-20 sm:w-24 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-all duration-300 cursor-pointer flex items-center justify-center bg-bg-navy/70 ${
+ isSelected ? 'border-gold-primary scale-102 shadow-md shadow-gold-primary/10' : 'border-transparent opacity-65 hover:opacity-100'
+ }`}
               >
-                <Video className="w-6 h-6 text-[var(--neu-gold)]" />
-                <span className="absolute bottom-1 right-1 bg-black/75 text-[9px] text-white px-1.5 py-0.5 rounded font-mono font-bold">
+                <Video className="w-6 h-6 text-gold-primary" />
+                <span className="absolute bottom-1 end-1 bg-black/75 text-xs text-white px-1.5 py-0.5 rounded font-mono font-bold">
                   فيديو {idx + 1}
                 </span>
               </button>

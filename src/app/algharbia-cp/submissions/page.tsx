@@ -282,8 +282,8 @@ export default function SubmissionsPage() {
                     <div
                       key={sub.id}
                       className={`neu-card flex flex-col gap-4 p-4 relative overflow-hidden transition-all duration-300 ${
-                        selectedId === sub.id ? 'border-[var(--neu-gold)]/40 shadow-lg' : ''
-                      }`}
+ selectedId === sub.id ? 'border-[var(--neu-gold)]/40 shadow-lg' : ''
+ }`}
                     >
                       {/* Top Header section: Info, Status & Type badges */}
                       <div className="flex justify-between items-start gap-3">
@@ -294,10 +294,10 @@ export default function SubmissionsPage() {
                           <p className="text-xs text-[var(--neu-text-muted)] mt-0.5">{sub.subject}</p>
                         </div>
                         <div className="flex flex-col items-end gap-1.5 shrink-0">
-                          <span className={`neu-badge text-[10px] py-0.5 px-2 ${STATUS_MAP[sub.status].class}`}>
+                          <span className={`neu-badge text-xs py-0.5 px-2 ${STATUS_MAP[sub.status].class}`}>
                             {STATUS_MAP[sub.status].label}
                           </span>
-                          <span className="neu-badge neu-badge-gold text-[10px] py-0.5 px-2">
+                          <span className="neu-badge neu-badge-gold text-xs py-0.5 px-2">
                             {TYPE_MAP[sub.type]}
                           </span>
                         </div>
@@ -305,7 +305,7 @@ export default function SubmissionsPage() {
 
                       {/* Date and Quick Actions bar when collapsed */}
                       <div className="flex items-center justify-between pt-2 border-t border-white/5 text-xs">
-                        <span className="text-[10px] text-[var(--neu-text-muted)]">
+                        <span className="text-xs text-[var(--neu-text-muted)]">
                           {new Date(sub.created_at).toLocaleDateString('ar-SA', {
                             month: 'short',
                             day: 'numeric',
@@ -317,7 +317,7 @@ export default function SubmissionsPage() {
                           <button
                             type="button"
                             onClick={() => toggleMobileExpand(sub.id)}
-                            className="neu-btn neu-btn-ghost py-1 px-3 text-[10px] flex items-center gap-1"
+                            className="neu-btn neu-btn-ghost py-1 px-3 text-xs flex items-center gap-1"
                           >
                             <span>{isExpanded ? 'إغلاق التفاصيل' : 'عرض التفاصيل'}</span>
                           </button>
@@ -342,9 +342,9 @@ export default function SubmissionsPage() {
 
                       {/* Expanded details block */}
                       {isExpanded && (
-                        <div className="mt-2 space-y-4 pt-4 border-t border-white/10 text-xs animate-in fade-in slide-in-from-top-3 duration-200">
+                        <div className="mt-2 space-y-4 pt-4 border-t border-white/10 text-xs fade-in slide-in-from-top-3 duration-200">
                           <div>
-                            <p className="text-[10px] text-[var(--neu-text-muted)] mb-1">رقم الجوال</p>
+                            <p className="text-xs text-[var(--neu-text-muted)] mb-1">رقم الجوال</p>
                             <a href={`tel:${sub.phone}`} className="font-semibold text-[var(--neu-gold)] hover:underline" dir="ltr">
                               {sub.phone}
                             </a>
@@ -352,7 +352,7 @@ export default function SubmissionsPage() {
 
                           {sub.email && (
                             <div>
-                              <p className="text-[10px] text-[var(--neu-text-muted)] mb-1">البريد الإلكتروني</p>
+                              <p className="text-xs text-[var(--neu-text-muted)] mb-1">البريد الإلكتروني</p>
                               <a href={`mailto:${sub.email}`} className="text-xs text-[var(--neu-text-secondary)] hover:text-[var(--neu-gold)]" dir="ltr">
                                 {sub.email}
                               </a>
@@ -360,14 +360,14 @@ export default function SubmissionsPage() {
                           )}
 
                           <div>
-                            <p className="text-[10px] text-[var(--neu-text-muted)] mb-1">نوع الإقامة</p>
+                            <p className="text-xs text-[var(--neu-text-muted)] mb-1">نوع الإقامة</p>
                             <p className="text-xs text-[var(--neu-text-secondary)]">
                               {sub.resident_type === 'citizen' ? 'مواطن' : 'مقيم'}
                             </p>
                           </div>
 
                           <div>
-                            <p className="text-[10px] text-[var(--neu-text-muted)] mb-1">محتوى الرسالة</p>
+                            <p className="text-xs text-[var(--neu-text-muted)] mb-1">محتوى الرسالة</p>
                             <p className="text-xs text-[var(--neu-text-primary)] leading-relaxed neu-inset-sm rounded-xl p-3 bg-black/25">
                               {sub.message}
                             </p>
@@ -375,16 +375,16 @@ export default function SubmissionsPage() {
 
                           {/* Status Change Toggles */}
                           <div>
-                            <p className="text-[10px] text-[var(--neu-text-muted)] mb-2">تغيير الحالة</p>
+                            <p className="text-xs text-[var(--neu-text-muted)] mb-2">تغيير الحالة</p>
                             <div className="flex gap-2">
                               {(['new', 'reviewed', 'closed'] as const).map((s) => (
                                 <button
                                   key={s}
                                   type="button"
                                   onClick={() => handleStatusChange(sub.id, s)}
-                                  className={`neu-btn neu-btn-sm py-1.5 flex-1 text-[10px] ${
-                                    sub.status === s ? 'neu-btn-primary' : 'neu-btn-secondary'
-                                  }`}
+                                  className={`neu-btn neu-btn-sm py-1.5 flex-1 text-xs ${
+ sub.status === s ? 'neu-btn-primary' : 'neu-btn-secondary'
+ }`}
                                 >
                                   {STATUS_MAP[s].label}
                                 </button>
@@ -394,7 +394,7 @@ export default function SubmissionsPage() {
 
                           {/* Admin Notes */}
                           <div>
-                            <p className="text-[10px] text-[var(--neu-text-muted)] mb-2">ملاحظات إدارية</p>
+                            <p className="text-xs text-[var(--neu-text-muted)] mb-2">ملاحظات إدارية</p>
                             <textarea
                               placeholder="أضف ملاحظاتك هنا..."
                               className="neu-input neu-textarea text-xs"
@@ -500,10 +500,10 @@ export default function SubmissionsPage() {
                         type="button"
                         onClick={() => handleStatusChange(selectedSubmission.id, s)}
                         className={`neu-btn neu-btn-sm flex-1 ${
-                          selectedSubmission.status === s
-                            ? 'neu-btn-primary'
-                            : 'neu-btn-secondary'
-                        }`}
+ selectedSubmission.status === s
+ ? 'neu-btn-primary'
+ : 'neu-btn-secondary'
+ }`}
                       >
                         {STATUS_MAP[s].label}
                       </button>
@@ -557,7 +557,7 @@ export default function SubmissionsPage() {
       {submissionToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060D1A]/80 backdrop-blur-md transition-all duration-300">
           <div 
-            className="neu-card w-full max-w-md p-6 text-center transform transition-all duration-300 animate-in fade-in zoom-in-95"
+            className="neu-card w-full max-w-md p-6 text-center transform transition-all duration-300 fade-in zoom-in-95"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-red-950/20 border border-red-500/30 flex items-center justify-center">

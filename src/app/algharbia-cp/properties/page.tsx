@@ -288,10 +288,10 @@ export default function PropertiesPage() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                          <span className={`neu-badge text-[10px] py-0.5 px-2 ${STATUS_LABELS[prop.status]?.class || ''}`}>
+                          <span className={`neu-badge text-xs py-0.5 px-2 ${STATUS_LABELS[prop.status]?.class || ''}`}>
                             {STATUS_LABELS[prop.status]?.label || prop.status}
                           </span>
-                          <span className="neu-badge neu-badge-gold text-[10px] py-0.5 px-2">
+                          <span className="neu-badge neu-badge-gold text-xs py-0.5 px-2">
                             {TYPE_LABELS[prop.type] || prop.type}
                           </span>
                           {prop.featured && (
@@ -311,23 +311,23 @@ export default function PropertiesPage() {
                     {/* Details Info List */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 py-3 border-y border-white/5 text-xs">
                       <div>
-                        <span className="text-[10px] text-[var(--neu-text-muted)] block">المدينة والحي</span>
+                        <span className="text-xs text-[var(--neu-text-muted)] block">المدينة والحي</span>
                         <span className="font-semibold text-[var(--neu-text-secondary)]">
                           {cityVal}، {districtVal}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-[var(--neu-text-muted)] block">السعر</span>
-                        <span className="font-extrabold text-[var(--neu-gold)]">
+                        <span className="text-xs text-[var(--neu-text-muted)] block">السعر</span>
+                        <span className="font-bold text-[var(--neu-gold)]">
                           <PriceDisplay amount={priceVal || 0} />
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-[var(--neu-text-muted)] block">المساحة</span>
-                        <span className="font-semibold text-[var(--neu-text-secondary)] font-sans">{areaVal} م²</span>
+                        <span className="text-xs text-[var(--neu-text-muted)] block">المساحة</span>
+                        <span className="font-semibold text-[var(--neu-text-secondary)] font-el-messiri">{areaVal} م²</span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-[var(--neu-text-muted)] block">توزيع الغرف</span>
+                        <span className="text-xs text-[var(--neu-text-muted)] block">توزيع الغرف</span>
                         <span className="font-semibold text-[var(--neu-text-secondary)]">
                           {bedroomsVal} غرف {bathroomsVal !== undefined && bathroomsVal !== null && `· ${bathroomsVal} حمام`}
                         </span>
@@ -388,7 +388,7 @@ export default function PropertiesPage() {
           aria-label="تأكيد الحذف"
         >
           <div
-            className="neu-card w-full max-w-md p-6 text-center animate-in fade-in zoom-in-95 duration-200"
+            className="neu-card w-full max-w-md p-6 text-center fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-16 h-16 rounded-full bg-[var(--neu-danger)]/10 border-2 border-[var(--neu-danger)]/20 flex items-center justify-center mx-auto mb-4">
