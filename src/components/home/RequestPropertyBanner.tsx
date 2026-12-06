@@ -25,13 +25,13 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
       {/* Light Background Divider */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] -skew-y-2 origin-top-right border-y border-border-gold/25 z-0 shadow-inner"></div>
 
-      <div className="relative w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8 z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-12">
+      <div className="relative w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-12">
 
         {/* Text Column */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: "some" }}
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.12 } }
@@ -49,7 +49,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
           <motion.div
             initial={{ scale: shouldReduceMotion ? 1 : 1.15, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: true, amount: "some" }}
             transition={{
               type: "spring",
               stiffness: 45,
@@ -58,7 +58,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             }}
             className="relative inline-block"
           >
-            <div className="absolute top-[52%] -translate-y-1/2 start-[-20px] end-[-25px] h-6 sm:h-7 md:h-8.5 bg-gradient-to-r from-[#9A7A40] via-[#C9A96E] to-[#9A7A40] border-y border-[#E8C98A]/40 z-0 rounded-[1px] shadow-sm"></div>
+            <div className="absolute top-[52%] -translate-y-1/2 start-[-1rem] end-[-1.25rem] h-6 sm:h-7 md:h-8.5 bg-gradient-to-r from-[#9A7A40] via-[#C9A96E] to-[#9A7A40] border-y border-[#E8C98A]/40 z-0 rounded-[1px] shadow-sm"></div>
 
             <span className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white relative z-10 font-aref-ruqaa [-webkit-text-stroke:5px_#FAF8F5] sm:[-webkit-text-stroke:7px_#FAF8F5] md:[-webkit-text-stroke:8px_#FAF8F5] [text-shadow:0_8px_20px_rgba(6,13,26,0.14)] select-none">
               بخطوة
@@ -73,7 +73,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             </span>
           </motion.div>
 
-          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 max-w-lg leading-relaxed mt-4 text-justify [text-align-last:right]">
+          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 max-w-lg leading-relaxed mt-4 text-start">
             لا داعي للبحث الطويل والمجهد. حدد مواصفات منزلك أو استثمارك العقاري وسيقوم مستشارونا الماليون والعقاريون بتوفير أفضل الفرص المتوافقة مع تطلعاتك.
           </motion.p>
 

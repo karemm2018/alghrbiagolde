@@ -467,14 +467,14 @@ body {
 }
 
 /* 1b. Mandatory Desktop Side-Whitespace Preservation (>= 1024px):
- * Preserves ~13%–14% empty space on BOTH left and right sides on every PC screen
- * (1024x600, 1280x720, 1366x768, 1440x900, 1920x1080) matching the FBS Luxury Layout.
- * Outer <section> backgrounds can span 100%, while inner content containers stay framed at ~72vw–74vw.
+ * Preserves 10% empty space on BOTH left and right sides on every PC screen
+ * (1024x600, 1280x720, 1366x768, 1440x900, 1536x864, 1920x1080).
+ * Outer <section> backgrounds can span 100%, while inner content containers stay framed at 80%.
  */
 @media (min-width: 64rem) {
   :root {
-    --pf-side-gutter: clamp(5rem, 13.5vw, 16rem);
-    --pf-framed-width: min(73vw, 78rem);
+    --pf-side-gutter: clamp(4rem, 10%, 14rem);
+    --pf-framed-width: min(80%, 84rem);
   }
   .pf-framed-container,
   .page-shell {
@@ -587,8 +587,14 @@ svg {
   }
 }
 
-/* Mobile Landscape (< 960px wide AND <= 500px tall): compact 2-column split */
+/* Mobile Landscape (< 960px wide AND <= 500px tall): slim fixed header (< 14% height) + compact 2-column split */
 @media (orientation: landscape) and (max-width: 59.99rem) and (max-height: 31.25rem) {
+  .site-header-pill {
+    top: 0.35rem !important;
+  }
+  .site-header-inner {
+    height: 2.75rem !important;
+  }
   .pf-hero-landscape-split {
     display: grid !important;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
@@ -602,20 +608,44 @@ svg {
   }
 }
 
-/* 7. Tablet/Mobile Menu Breakpoint (Triggers at <= 900px / 56.25rem) */
-@media (max-width: 56.25rem) {
-  .site-nav-desktop {
-    display: none !important;
-  }
-  .site-nav-mobile-btn {
-    display: flex !important;
+/* 7. Container-Aware Header Menu Breakpoint (Adapts to tablets < 900px AND 200% root-font zoom) */
+.site-header-pill {
+  container-type: inline-size;
+  container-name: site-header;
+}
+.site-nav-desktop {
+  display: none !important;
+}
+.site-nav-mobile-btn {
+  display: flex !important;
+}
+.site-nav-mobile-drawer {
+  display: block;
+}
+.site-header-cta {
+  display: none;
+}
+.site-header-cta-extra {
+  display: none;
+}
+@container site-header (min-width: 22rem) {
+  .site-header-cta {
+    display: inline-flex;
   }
 }
-@media (min-width: 56.26rem) {
+@container site-header (min-width: 36rem) {
+  .site-header-cta-extra {
+    display: inline;
+  }
+}
+@container site-header (min-width: 56rem) {
   .site-nav-desktop {
     display: flex !important;
   }
   .site-nav-mobile-btn {
+    display: none !important;
+  }
+  .site-nav-mobile-drawer {
     display: none !important;
   }
 }

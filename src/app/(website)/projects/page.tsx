@@ -60,7 +60,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
     <motion.div 
       initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-20px" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="group flex flex-col lg:flex-row bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50"
     >
@@ -107,12 +107,12 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
             </div>
           </div>
 
-          <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-5 text-justify [text-align-last:right]">
+          <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-5 text-start">
             {project.description}
           </p>
 
-          {/* Specifications Grid (Always 4 columns row layout) */}
-          <div className="grid grid-cols-4 gap-1 sm:gap-3 p-2 sm:p-3 rounded-2xl bg-white/[0.03] border border-white/5 mb-5 sm:mb-6 text-[11px] sm:text-xs text-text-secondary text-center">
+          {/* Specifications Grid (2x2 on narrow mobile, 4 columns on sm+) */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-2xl bg-white/[0.03] border border-white/5 mb-5 sm:mb-6 text-xs text-text-secondary text-center">
             <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 min-w-0">
               <span className="text-[8px] sm:text-[9px] text-text-muted">المنطقة</span>
               <span className="font-bold text-white text-[11px] sm:text-xs truncate">{project.location.district}</span>
@@ -200,7 +200,7 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
     <motion.div 
       initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-20px" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="group relative bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50 flex flex-col h-full text-right"
     >
@@ -240,7 +240,7 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
             {project.tagline || project.description}
           </p>
 
-          <div className="grid grid-cols-2 gap-2 p-2.5 sm:p-3 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 text-[10px] sm:text-[11px] text-text-secondary text-center">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 p-2.5 sm:p-3 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 text-xs text-text-secondary text-center">
             <div className="flex flex-col gap-0.5 min-w-0">
               <span className="text-[8px] sm:text-[9px] text-text-muted">تاريخ التسليم</span>
               <span className="font-bold text-white text-xs sm:text-sm">{project.specs.completionDate}</span>
@@ -491,11 +491,11 @@ export default function ProjectsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-bg-midnight relative overflow-x-hidden" dir="rtl">
+    <main className="min-h-screen bg-bg-midnight relative overflow-x-hidden" dir="rtl" data-pf-full-bleed>
       {/* ----------------------------------------------------
          1. Full-screen Hero Section (100vh & Full Width)
          ---------------------------------------------------- */}
-      <section className="relative w-full min-h-[100dvh] h-[100dvh] flex items-center justify-center bg-bg-deep overflow-hidden">
+      <section className="relative w-full min-h-[100svh] lg:min-h-[100dvh] flex items-center justify-center bg-bg-deep overflow-hidden py-20 lg:py-0" data-pf-full-bleed>
         {/* Background Image with Slow Zoom effect */}
         <div className="absolute inset-0 z-0 select-none">
           <Image 
@@ -568,7 +568,7 @@ export default function ProjectsPage() {
       <div className="absolute bottom-[20%] end-0 w-[35vw] h-[35vw] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-[120px] pointer-events-none -z-10" />
 
       {/* 2. Listings Wrapper */}
-      <div id="projects-listings-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 relative z-10">
+      <div id="projects-listings-section" className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 py-20 sm:py-24 relative z-10">
 
         {/* Filter panel card */}
         <section className="bg-bg-navy/35 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl mb-10 transition-all duration-300">

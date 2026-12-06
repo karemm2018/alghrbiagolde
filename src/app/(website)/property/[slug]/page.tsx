@@ -130,7 +130,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
       <div className="absolute top-[20%] end-[-10%] w-[45vw] h-[45vw] bg-gradient-to-tl from-gold-primary/12 via-[#102A4E]/25 to-transparent rounded-full blur-[130px] pointer-events-none -z-10 opacity-80" />
       <div className="absolute bottom-[10%] start-[10%] w-[40vw] h-[40vw] bg-gradient-to-tr from-[#0F2342]/40 via-gold-primary/5 to-transparent rounded-full blur-[150px] pointer-events-none -z-10 opacity-70" />
 
-      <div className="w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 space-y-10">
         
         {/* 1. Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="min-w-0">
@@ -202,7 +202,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <PriceDisplay amount={property.pricing.price} />
               </h2>
 
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 border-t border-white/10 pt-5 text-xs text-text-secondary">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 border-t border-white/10 pt-5 text-xs text-text-secondary">
                 <div className="min-w-0">
                   <span className="text-[9px] text-text-muted block mb-1">سعر المتر المربع</span>
                   <span className="font-extrabold text-white font-sans text-xs sm:text-sm inline-flex items-center gap-1">
@@ -266,7 +266,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             <span>مواصفات وتفاصيل الوحدة</span>
           </h2>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
             
             {/* Spec item 1: Area */}
             <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-gold-primary/30 transition-all duration-300">
@@ -355,7 +355,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 start-0 w-24 h-24 bg-gold-primary/5 rounded-full blur-2xl pointer-events-none" />
           <h2 className="text-lg font-extrabold text-white mb-4 font-el-messiri">الوصف التفصيلي</h2>
-          <p className="text-base text-text-secondary leading-relaxed font-sans text-justify [text-align-last:right] whitespace-pre-line">
+          <p className="text-base text-text-secondary leading-relaxed font-sans text-start whitespace-pre-line">
             {property.description}
           </p>
         </section>

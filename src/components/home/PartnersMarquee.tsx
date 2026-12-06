@@ -29,19 +29,19 @@ export default function PartnersMarquee() {
     <section data-pf-full-bleed className="relative w-full overflow-hidden py-24 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F7F3EB] border-b border-slate-200/40 z-10">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(201,169,110,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,0.02)_1px,transparent_1px)] bg-[size:45px_45px] pointer-events-none -z-10 opacity-70" />
 
-      <div className="absolute top-0 start-[10%] w-[25rem] h-[25rem] bg-gradient-to-br from-gold-primary/6 to-transparent rounded-full blur-3xl -z-10 animate-pulse duration-[12000ms]"></div>
-      <div className="absolute bottom-0 end-[10%] w-[25rem] h-[25rem] bg-gradient-to-tl from-gold-warm/6 to-transparent rounded-full blur-3xl -z-10 animate-pulse duration-[15000ms]"></div>
+      <div className="absolute top-0 start-[10%] w-[25rem] h-[25rem] bg-gradient-to-br from-gold-primary/6 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
+      <div className="absolute bottom-0 end-[10%] w-[25rem] h-[25rem] bg-gradient-to-tl from-gold-warm/6 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
       <div className="relative w-full mx-auto z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: "some" }}
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.1 } }
           }}
-          className="flex flex-col items-center text-center mb-16 w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8"
+          className="flex flex-col items-center text-center mb-16 w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0"
         >
           <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-extrabold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full uppercase mb-3.5 tracking-wider">
             شركاء النجاح
@@ -57,7 +57,7 @@ export default function PartnersMarquee() {
           </motion.div>
         </motion.div>
 
-        <div data-pf-carousel className="w-full max-w-[75rem] mx-auto relative overflow-hidden py-4 select-none" dir="ltr">
+        <div data-pf-carousel className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto relative overflow-hidden py-4 select-none" dir="ltr">
           <div className="absolute top-0 bottom-0 start-0 w-20 sm:w-28 md:w-36 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/90 to-transparent pointer-events-none z-20"></div>
           <div className="absolute top-0 bottom-0 end-0 w-20 sm:w-28 md:w-36 bg-gradient-to-l from-[#FAF8F5] via-[#FAF8F5]/90 to-transparent pointer-events-none z-20"></div>
 

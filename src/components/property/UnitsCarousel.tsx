@@ -66,28 +66,28 @@ export default function UnitsCarousel({ properties }: UnitsCarouselProps) {
 
   return (
     <div className="relative w-full group/carousel">
-      {/* Scroll Navigation Buttons (Hidden on mobile touch screen, visible on hover/tablet+) */}
+      {/* Scroll Navigation Buttons positioned cleanly above track to never overlap card badges */}
       {showButtons && (
-        <>
+        <div className="hidden md:flex items-center justify-end gap-2.5 mb-2">
           <button
             type="button"
             onClick={() => scroll('right')}
             disabled={!canScrollRight}
-            className="absolute top-1/2 -translate-y-1/2 start-[-24px] z-30 w-12 h-12 rounded-full bg-gold-primary hover:bg-gold-light text-bg-deep border border-gold-dark/40 flex items-center justify-center shadow-[0_4px_20px_rgba(201,169,110,0.35)] hover:shadow-[0_4px_25px_rgba(201,169,110,0.5)] transition-all duration-300 cursor-pointer hidden md:flex hover:scale-105 active:scale-95 disabled:opacity-20 disabled:pointer-events-none disabled:scale-100"
+            className="w-10 h-10 rounded-full bg-gold-primary hover:bg-gold-light text-bg-deep border border-gold-dark/40 flex items-center justify-center shadow-[0_4px_16px_rgba(201,169,110,0.3)] hover:shadow-[0_4px_22px_rgba(201,169,110,0.45)] transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 disabled:opacity-25 disabled:pointer-events-none disabled:scale-100"
             aria-label="السابق"
           >
-            <ChevronRight className="w-6 h-6 stroke-[2.5]" />
+            <ChevronRight className="w-5 h-5 stroke-[2.5]" />
           </button>
           <button
             type="button"
             onClick={() => scroll('left')}
             disabled={!canScrollLeft}
-            className="absolute top-1/2 -translate-y-1/2 end-[-24px] z-30 w-12 h-12 rounded-full bg-gold-primary hover:bg-gold-light text-bg-deep border border-gold-dark/40 flex items-center justify-center shadow-[0_4px_20px_rgba(201,169,110,0.35)] hover:shadow-[0_4px_25px_rgba(201,169,110,0.5)] transition-all duration-300 cursor-pointer hidden md:flex hover:scale-105 active:scale-95 disabled:opacity-20 disabled:pointer-events-none disabled:scale-100"
+            className="w-10 h-10 rounded-full bg-gold-primary hover:bg-gold-light text-bg-deep border border-gold-dark/40 flex items-center justify-center shadow-[0_4px_16px_rgba(201,169,110,0.3)] hover:shadow-[0_4px_22px_rgba(201,169,110,0.45)] transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 disabled:opacity-25 disabled:pointer-events-none disabled:scale-100"
             aria-label="التالي"
           >
-            <ChevronLeft className="w-6 h-6 stroke-[2.5]" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
           </button>
-        </>
+        </div>
       )}
 
       {/* Carousel Container */}

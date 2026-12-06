@@ -52,19 +52,19 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
   };
 
   return (
-    <div className="h-[60vh] md:h-[80vh] flex flex-col bg-[#0F2342]/40 backdrop-blur-xl border border-gold-primary/35 rounded-3xl overflow-hidden shadow-2xl">
+    <div className="min-h-[19rem] h-[60vh] md:h-[80vh] flex flex-col bg-[#0F2342]/40 backdrop-blur-xl border border-gold-primary/35 rounded-3xl overflow-hidden shadow-2xl">
       {/* Media Switcher Header */}
-      <div className="flex border-b border-white/10 bg-black/20 p-2 gap-2 shrink-0">
+      <div className="flex flex-wrap border-b border-white/10 bg-black/20 p-2 gap-2 shrink-0">
         <button
           type="button"
           onClick={() => setActiveTab('photos')}
-          className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'photos'
-              ? 'bg-gold-primary text-bg-midnight font-extrabold shadow-md shadow-gold-primary/10'
+              ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
               : 'text-text-muted hover:text-white'
           }`}
         >
-          <Camera className="w-4 h-4" />
+          <Camera className="w-4 h-4 shrink-0" />
           <span>معرض الصور ({images.length})</span>
         </button>
 
@@ -72,13 +72,13 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
           <button
             type="button"
             onClick={() => setActiveTab('video')}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === 'video'
-                ? 'bg-gold-primary text-bg-midnight font-extrabold shadow-md shadow-gold-primary/10'
+                ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
                 : 'text-text-muted hover:text-white'
             }`}
           >
-            <Video className="w-4 h-4" />
+            <Video className="w-4 h-4 shrink-0" />
             <span>فيديو العرض</span>
           </button>
         )}
@@ -87,13 +87,13 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
           <button
             type="button"
             onClick={() => setActiveTab('tour')}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === 'tour'
-                ? 'bg-gold-primary text-bg-midnight font-extrabold shadow-md shadow-gold-primary/10'
+                ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
                 : 'text-text-muted hover:text-white'
             }`}
           >
-            <Rotate3d className="w-4 h-4" />
+            <Rotate3d className="w-4 h-4 shrink-0" />
             <span>جولة افتراضية 3D</span>
           </button>
         )}
@@ -173,9 +173,9 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
           </>
         )}
 
-        {/* Image Counter Label */}
+        {/* Image Counter Label (Bottom-center to stay clear of left/right arrows on short landscape screens) */}
         {activeTab === 'photos' && (
-          <div className="absolute bottom-4 start-4 bg-black/75 px-3 py-1.5 rounded-lg border border-white/10 text-[10px] sm:text-xs text-slate-100 font-bold z-20 font-sans">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/75 px-3 py-1 rounded-lg border border-white/10 text-xs text-slate-100 font-bold z-20 font-sans pointer-events-none">
             {currentPhotoIndex + 1} / {images.length}
           </div>
         )}

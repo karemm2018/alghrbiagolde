@@ -103,14 +103,14 @@ export default function TestimonialsSection() {
 
   return (
     <section className="relative w-full overflow-hidden py-20 sm:py-24 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 z-10" data-pf-full-bleed>
-      <div className="absolute top-0 end-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-gold-primary/5 to-transparent rounded-full blur-3xl -z-10 animate-pulse duration-[8000ms]"></div>
-      <div className="absolute bottom-0 start-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 animate-pulse duration-[10000ms]"></div>
+      <div className="absolute top-0 end-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-gold-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
+      <div className="absolute bottom-0 start-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
-      <div className="relative w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      <div className="relative w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: "some" }}
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.1 } }

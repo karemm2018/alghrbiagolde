@@ -59,11 +59,11 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
 
   return (
     <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-t border-border-gold/15 pt-32 sm:pt-36 lg:pt-40 pb-16" data-pf-full-bleed>
-      <section className="w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: "some" }}
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.12 } }

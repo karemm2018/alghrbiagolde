@@ -33,12 +33,12 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
     <section className="relative w-full overflow-hidden py-20 sm:py-24 bg-bg-deep" data-pf-full-bleed>
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50 z-0 shadow-inner"></div>
 
-      <div className="relative w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8 z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Info Details */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: "some" }}
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.1 } }
@@ -51,7 +51,7 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
           <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-bg-midnight liquid-gold-heading lg:whitespace-nowrap">
             جولة افتراضية تفاعلية 360°
           </motion.h2>
-          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 leading-relaxed max-w-md text-justify [text-align-last:right]">
+          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 leading-relaxed max-w-md text-start">
             عش تجربة التواجد الفعلي داخل أرقى مشاريعنا السكنية. اسحب الصورة البانورامية للمشاهدة حولك واكتشف التفاصيل الهندسية والتشطيبات الفاخرة للغرف المزدوجة والصالات الواسعة.
           </motion.p>
           <div className="flex flex-wrap gap-4 pt-2">

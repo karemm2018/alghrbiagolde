@@ -95,26 +95,26 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   )}`;
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-44 lg:pt-[18vh] pb-20 relative overflow-x-hidden text-right animate-fade-in" dir="rtl">
+    <main className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-36 sm:pt-40 lg:pt-40 pb-20 relative overflow-x-hidden text-right animate-fade-in" dir="rtl" data-pf-full-bleed>
       {/* Background Ambience */}
       <div className="absolute top-[-5%] start-[-10%] w-[50vw] h-[50vw] bg-gradient-to-br from-gold-primary/20 via-[#102A4E]/30 to-transparent rounded-full blur-[140px] pointer-events-none -z-10 opacity-90 animate-pulse-slow" />
       <div className="absolute top-[20%] end-[-10%] w-[45vw] h-[45vw] bg-gradient-to-tl from-gold-primary/12 via-[#102A4E]/25 to-transparent rounded-full blur-[130px] pointer-events-none -z-10 opacity-80" />
       <div className="absolute bottom-[10%] start-[10%] w-[40vw] h-[40vw] bg-gradient-to-tr from-[#0F2342]/40 via-gold-primary/5 to-transparent rounded-full blur-[150px] pointer-events-none -z-10 opacity-70" />
 
-      <div className="w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 space-y-10">
         
         {/* 1. Breadcrumbs */}
         <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-xs sm:text-sm text-text-muted justify-start">
+          <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-text-muted justify-start">
             <li>
               <Link href="/" className="hover:text-gold-primary transition-colors">الرئيسية</Link>
             </li>
-            <ChevronLeft className="w-3.5 h-3.5 text-text-subtle" />
+            <ChevronLeft className="w-3.5 h-3.5 text-text-subtle shrink-0" />
             <li>
               <Link href="/projects" className="hover:text-gold-primary transition-colors">مشاريعنا</Link>
             </li>
-            <ChevronLeft className="w-3.5 h-3.5 text-text-subtle" />
-            <li className="text-text-secondary truncate max-w-[12.5rem] sm:max-w-none" aria-current="page">
+            <ChevronLeft className="w-3.5 h-3.5 text-text-subtle shrink-0" />
+            <li className="text-text-secondary max-w-full min-w-0 break-words" aria-current="page">
               {project.name}
             </li>
           </ol>
@@ -242,7 +242,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <span>مميزات ومواصفات المجمع السكني</span>
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
               <Building2 className="w-6 h-6 text-gold-primary mb-2" />
               <span className="text-xs text-text-muted mb-1">إجمالي الوحدات</span>
@@ -275,7 +275,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="lg:col-span-2 h-full">
             <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl h-full">
               <h2 className="text-lg font-extrabold text-white mb-4 font-el-messiri">عن المشروع</h2>
-              <p className="text-base text-text-secondary leading-relaxed font-sans text-justify [text-align-last:right] whitespace-pre-line">
+              <p className="text-base text-text-secondary leading-relaxed font-sans text-start whitespace-pre-line">
                 {project.description}
               </p>
             </section>

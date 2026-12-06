@@ -54,11 +54,11 @@ function FeaturedProjectCard({ project }: { project: Project }) {
               <span>{project.location.district}، {project.location.city}</span>
             </div>
 
-            <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-6 line-clamp-4 text-justify [text-align-last:right]">
+            <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-6 line-clamp-4 text-start">
               {project.description}
             </p>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/5 mb-6 text-xs text-text-secondary">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/5 mb-6 text-xs text-text-secondary">
               <div className="min-w-0">
                 <span className="block text-text-muted mb-1 text-[10px] sm:text-xs uppercase tracking-wider">تاريخ التسليم</span>
                 <div className="flex items-center gap-1.5">
@@ -93,20 +93,20 @@ function FeaturedProjectCard({ project }: { project: Project }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-2 w-full">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-2.5 sm:gap-3 pt-2 w-full">
             <a
               href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
               target={project.brochureUrl ? "_blank" : undefined}
               rel={project.brochureUrl ? "noopener noreferrer" : undefined}
               download={!project.brochureUrl}
-              className="w-full py-2.5 px-3 text-[11px] sm:text-xs font-extrabold btn-premium-gold flex items-center justify-center text-center gap-1.5 whitespace-nowrap cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
+              className="w-full py-2.5 px-3 text-[0.75rem] font-bold btn-premium-gold flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
             >
               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>تحميل البروفايل (PDF)</span>
             </a>
             <Link
               href={`/projects/${project.slug}`}
-              className="w-full py-2.5 px-3 text-[11px] sm:text-xs font-extrabold btn-premium-glass flex items-center justify-center text-center gap-1.5 whitespace-nowrap cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
+              className="w-full py-2.5 px-3 text-[0.75rem] font-bold btn-premium-glass flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri min-h-[2.75rem] rounded-full"
             >
               <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>استعرض المشروع</span>
@@ -152,15 +152,14 @@ function SimplifiedProjectCard({ project }: { project: Project }) {
           <span className="line-clamp-1">{project.location.district}، {project.location.city}</span>
         </div>
 
-        <div className="flex items-center gap-2.5 text-[0.9375rem] text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
-          <span className="inline-flex items-center gap-1.5 font-semibold">
+        <div className="grid grid-cols-2 items-center text-[0.9375rem] text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
+          <span className="flex items-center justify-center gap-1.5 font-semibold text-center px-1 min-w-0">
             <Layers className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-            <span>{project.specs.totalUnits} وحدة</span>
+            <span className="truncate">{project.specs.totalUnits} وحدة</span>
           </span>
-          <span className="w-px h-3.5 bg-white/15" aria-hidden="true"></span>
-          <span className="inline-flex items-center gap-1.5 font-mono">
+          <span className="flex items-center justify-center gap-1.5 font-mono text-center px-1 min-w-0 border-s border-white/15">
             <Calendar className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-            <span>{project.specs.completionDate}</span>
+            <span className="truncate">{project.specs.completionDate}</span>
           </span>
         </div>
 
@@ -247,11 +246,11 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
 
   return (
     <section id="projects-section" className="bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 py-20 sm:py-24">
-      <div className="w-[min(calc(100%-2rem),78rem)] lg:w-[min(73vw,78rem)] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: "some" }}
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.1 } }

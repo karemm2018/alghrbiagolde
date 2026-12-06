@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { MapPin, Building, Building2, DollarSign, Layers, Bed, Bath, Ruler, ArrowLeft } from 'lucide-react';
+import { MapPin, Building, Building2, DollarSign, Layers, Bed, Bath, Ruler, ArrowLeft, Car, ShieldCheck, Waves, Trees, Wind, CheckCircle2 } from 'lucide-react';
 import type { Property } from '@/lib/mockData';
 import CustomSelect from '@/components/ui/CustomSelect';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
@@ -56,32 +56,92 @@ const getPropertyImage = (type: Property['type']) => {
   }
 };
 
+const renderFeatureIcon = (feature: string) => {
+  const f = feature.trim();
+  if (/موقف|جراج|سيارة|باركنج/i.test(f)) {
+    return <Car className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-gold-primary shrink-0" aria-hidden="true" />;
+  }
+  if (/مصعد/i.test(f)) {
+    return (
+      <svg
+        className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-gold-primary shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="4" y="3" width="16" height="18" rx="2.5" />
+        <path d="M12 7v10" />
+        <path d="M8.5 10.5 10 8.5l1.5 2" />
+        <path d="M12.5 13.5 14 15.5l1.5-2" />
+      </svg>
+    );
+  }
+  if (/تشطيب|فاخر|ديكور|سوبر|تصميم/i.test(f)) {
+    return (
+      <svg
+        className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-gold-primary shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="14" height="6" rx="2" />
+        <path d="M17 6h2a1 1 0 0 1 1 1v2.5a2 2 0 0 1-2 2h-6a2 2 0 0 0-2 2V15" />
+        <rect x="8" y="15" width="4" height="6" rx="1.5" />
+      </svg>
+    );
+  }
+  if (/مسبح|بسين/i.test(f)) {
+    return <Waves className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-gold-primary shrink-0" aria-hidden="true" />;
+  }
+  if (/أمن|حراسة|كاميرا|دخول|ضمان/i.test(f)) {
+    return <ShieldCheck className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-gold-primary shrink-0" aria-hidden="true" />;
+  }
+  if (/حديقة|تراس|إطلالة|سطح|روف/i.test(f)) {
+    return <Trees className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-gold-primary shrink-0" aria-hidden="true" />;
+  }
+  if (/تكييف|مركزي|تهوية/i.test(f)) {
+    return <Wind className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-gold-primary shrink-0" aria-hidden="true" />;
+  }
+  return <CheckCircle2 className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-gold-primary shrink-0" aria-hidden="true" />;
+};
+
 function FeaturedPropertyCard({ property }: { property: Property }) {
+  const topFeatures = (property.specs.features || []).slice(0, 3);
+  const featureGridCols =
+    topFeatures.length === 1 ? 'grid-cols-1' : topFeatures.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
+
   return (
     <div className="group relative w-full bg-bg-navy/40 backdrop-blur-xl rounded-3xl overflow-hidden border border-gold-primary/40 shadow-[0_16px_48px_rgba(0,0,0,0.4)] hover:border-gold-primary/75 transition-all duration-500 mb-8 sm:mb-12">
       <div className="absolute top-0 start-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
         {/* Left side: Image */}
-        <div className="order-1 lg:order-2 lg:col-span-7 relative h-56 sm:h-72 md:h-80 lg:h-auto min-h-[14rem] lg:min-h-[21rem] overflow-hidden bg-bg-deep">
+        <div className="order-1 lg:order-2 lg:col-span-7 relative h-64 sm:h-80 md:h-96 lg:h-auto min-h-[16.5rem] lg:min-h-[26.5rem] overflow-hidden bg-bg-deep">
           <div className="absolute inset-0 bg-gradient-to-t from-bg-deep/75 via-transparent to-transparent z-10 pointer-events-none"></div>
 
-          {/* Location badge on top right (start in RTL) */}
-          <div className="absolute top-3.5 start-3.5 sm:top-5 sm:start-5 z-20">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-full shadow-lg">
+          {/* Top Image Badges Row (Single flex-wrap row prevents collision at 240px–320px & 150%/200% font zoom) */}
+          <div className="absolute top-3.5 inset-x-3.5 sm:top-5 sm:inset-x-5 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-full shadow-lg max-w-full min-w-0">
               <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-              <span>{property.location.district}، {property.location.city}</span>
+              <span className="truncate">{property.location.district}، {property.location.city}</span>
             </span>
-          </div>
 
-          {/* Status badges on top left (end in RTL) */}
-          <div className="absolute top-3.5 end-3.5 sm:top-5 sm:end-5 z-20 flex flex-wrap gap-1.5 sm:gap-2">
-            <span className="px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-bg-midnight bg-gold-primary border border-gold-primary rounded-full shadow-lg shadow-gold-primary/25 uppercase">
-              عقار مميز جداً
-            </span>
-            <span className="px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-white bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-full">
-              {property.status === 'available' ? 'متاح للبيع' : property.status === 'reserved' ? 'محجوز' : 'مباع'}
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="px-3 sm:px-4 py-1 sm:py-1.5 text-[0.6875rem] sm:text-xs font-bold text-bg-midnight bg-gold-primary border border-gold-primary rounded-full shadow-lg shadow-gold-primary/25 uppercase">
+                عقار مميز جداً
+              </span>
+              <span className="px-3 sm:px-4 py-1 sm:py-1.5 text-[0.6875rem] sm:text-xs font-bold text-white bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-full">
+                {property.status === 'available' ? 'متاح للبيع' : property.status === 'reserved' ? 'محجوز' : 'مباع'}
+              </span>
+            </div>
           </div>
 
           {/* Property type badge on bottom left (end in RTL) */}
@@ -102,48 +162,60 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
         </div>
 
         {/* Right side: Content */}
-        <div className="order-2 lg:order-1 lg:col-span-5 p-4 sm:p-6 lg:p-7 flex flex-col justify-between text-start">
+        <div className="order-2 lg:order-1 lg:col-span-5 p-5 sm:p-7 lg:p-9 flex flex-col justify-between text-start">
           <div>
-            <div className="flex items-center gap-1.5 mb-1.5 text-xs font-semibold text-text-muted font-el-messiri">
+            <div className="flex items-center gap-1.5 mb-2 text-xs font-semibold text-text-muted font-el-messiri">
               <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
               <span>{property.project.name}</span>
             </div>
 
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-text-primary mb-2 sm:mb-2.5 leading-snug font-el-messiri group-hover:text-gold-primary transition-colors duration-300">
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-text-primary mb-3 leading-snug font-el-messiri group-hover:text-gold-primary transition-colors duration-300">
               {property.title}
             </h3>
 
-            <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-3 sm:mb-3.5 line-clamp-2 sm:line-clamp-3 text-justify [text-align-last:right]">
+            <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-4 sm:mb-5 line-clamp-3 text-start">
               {property.description}
             </p>
 
-            {property.specs.features && property.specs.features.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-3.5">
-                {property.specs.features.slice(0, 4).map((feat, i) => (
-                  <span key={i} className="py-0.5 px-2.5 text-[11px] sm:text-xs font-bold bg-white/[0.03] border border-white/10 text-text-muted rounded-md font-el-messiri">
-                    {feat}
-                  </span>
+            {topFeatures.length > 0 && (
+              <div className={`grid ${featureGridCols} gap-1 sm:gap-2.5 p-2.5 sm:p-3 rounded-xl bg-white/[0.02] border border-white/5 mb-3.5 sm:mb-4 text-xs text-text-secondary`}>
+                {topFeatures.map((feat, i) => (
+                  <div
+                    key={i}
+                    className={`flex flex-col items-center justify-center gap-1.5 py-1 text-center min-w-0 ${
+                      topFeatures.length === 3 && i === 1
+                        ? 'border-x border-white/10 px-1'
+                        : topFeatures.length === 2 && i === 1
+                          ? 'border-s border-white/10 ps-1'
+                          : ''
+                    }`}
+                  >
+                    {renderFeatureIcon(feat)}
+                    <span className="font-bold text-text-primary text-[0.75rem] sm:text-[0.8125rem] leading-snug font-el-messiri line-clamp-1">
+                      {feat}
+                    </span>
+                  </div>
                 ))}
               </div>
             )}
 
-            <div className="grid grid-cols-3 gap-1 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl bg-white/[0.02] border border-white/5 mb-3 sm:mb-4 text-[11px] sm:text-xs text-text-secondary">
-              <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 text-center min-w-0">
-                <span className="text-[10px] sm:text-xs text-text-muted font-el-messiri">الغرف</span>
+            <div className="grid grid-cols-3 gap-1 sm:gap-2.5 p-2.5 sm:p-3 rounded-xl bg-white/[0.02] border border-white/5 mb-5 sm:mb-6 text-xs text-text-secondary">
+              <div className="flex flex-col items-center justify-center gap-1 py-0.5 text-center min-w-0">
+                <span className="text-[0.6875rem] sm:text-xs text-text-muted font-el-messiri">الغرف</span>
                 <div className="flex items-center gap-1">
                   <Bed className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-primary shrink-0" />
                   <span className="font-bold text-text-primary font-mono text-xs sm:text-sm">{property.specs.bedrooms}</span>
                 </div>
               </div>
-              <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 text-center border-x border-white/10 min-w-0">
-                <span className="text-[10px] sm:text-xs text-text-muted font-el-messiri">الحمامات</span>
+              <div className="flex flex-col items-center justify-center gap-1 py-0.5 text-center border-x border-white/10 min-w-0">
+                <span className="text-[0.6875rem] sm:text-xs text-text-muted font-el-messiri">الحمامات</span>
                 <div className="flex items-center gap-1">
                   <Bath className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-primary shrink-0" />
                   <span className="font-bold text-text-primary font-mono text-xs sm:text-sm">{property.specs.bathrooms}</span>
                 </div>
               </div>
-              <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 text-center min-w-0">
-                <span className="text-[10px] sm:text-xs text-text-muted font-el-messiri">المساحة</span>
+              <div className="flex flex-col items-center justify-center gap-1 py-0.5 text-center min-w-0">
+                <span className="text-[0.6875rem] sm:text-xs text-text-muted font-el-messiri">المساحة</span>
                 <div className="flex items-center gap-1">
                   <Ruler className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-primary shrink-0" />
                   <span className="font-bold text-text-primary font-mono text-xs sm:text-sm">{formatArea(property.specs.area)}</span>
@@ -152,8 +224,8 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
             </div>
           </div>
 
-          {/* Price & Action Button (ALWAYS single horizontal row on all screens) */}
-          <div className="pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+          {/* Price & Action Button (Single row on standard viewports, wraps cleanly on ultra-narrow / 200% zoom) */}
+          <div className="pt-4 sm:pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 sm:gap-4 min-w-0">
             <div className="min-w-0">
               <p className="text-[10px] sm:text-xs text-text-muted uppercase mb-0.5 font-el-messiri">السعر الإجمالي</p>
               <p className="text-sm sm:text-lg lg:text-xl font-extrabold text-gold-primary font-el-messiri whitespace-nowrap">
@@ -218,15 +290,14 @@ function SimplifiedPropertyCard({ property }: { property: Property }) {
           <span className="line-clamp-1">{property.location.district}</span>
         </div>
 
-        <div className="flex items-center gap-2.5 text-[0.9375rem] text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
-          <span className="inline-flex items-center gap-1.5 font-semibold">
+        <div className="grid grid-cols-2 items-center text-[0.9375rem] text-text-secondary border-t border-white/5 pt-2.5 mb-4 font-el-messiri">
+          <span className="flex items-center justify-center gap-1.5 font-semibold text-center px-1 min-w-0">
             <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-            <span>{property.specs.bedrooms} غرف</span>
+            <span className="truncate">{property.specs.bedrooms} غرف</span>
           </span>
-          <span className="w-px h-3.5 bg-white/15" aria-hidden="true"></span>
-          <span className="inline-flex items-center gap-1.5 font-mono">
+          <span className="flex items-center justify-center gap-1.5 font-mono text-center px-1 min-w-0 border-s border-white/15">
             <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-            <span>{formatArea(property.specs.area)}</span>
+            <span className="truncate">{formatArea(property.specs.area)}</span>
           </span>
         </div>
 
@@ -301,9 +372,9 @@ export default function PropertyListingsSection({
   };
 
   return (
-    <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-b border-border-gold/15 pb-16">
+    <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-b border-border-gold/15 pb-16" data-pf-full-bleed>
       {/* Category Tabs */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 pt-4 sm:pb-10 sm:pt-8">
+      <section className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 pb-6 pt-4 sm:pb-10 sm:pt-8">
         <div role="group" aria-label="تصفية حسب نوع العقار" className="grid w-full grid-cols-6 gap-2 rounded-2xl border border-border-gold/15 bg-bg-royal/20 p-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
           {[
             { id: 'all', label: 'الكل' },
@@ -331,7 +402,7 @@ export default function PropertyListingsSection({
       </section>
 
       {/* Main Listings Section */}
-      <section id="listings-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
+      <section id="listings-section" className="w-[min(calc(100%-2rem),84rem)] lg:w-[min(80%,84rem)] mx-auto px-4 sm:px-6 lg:px-0 scroll-mt-28">
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-5 mb-6 sm:mb-10">
           <div className="w-full md:w-auto text-center md:text-start">
             <span className="block text-xs font-semibold text-gold-primary uppercase">قائمتنا المحدثة</span>
@@ -391,9 +462,6 @@ export default function PropertyListingsSection({
                 </button>
               </div>
             </div>
-            <p role="status" className="mt-3 text-center md:text-start">
-              تم العثور على <strong className="text-gold-primary font-mono">{properties.length}</strong> وحدة مطروحة
-            </p>
           </div>
         </div>
 

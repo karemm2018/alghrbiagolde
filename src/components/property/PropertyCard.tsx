@@ -60,25 +60,25 @@ export default function PropertyCard({ property }: PropertyCardProps) {
     switch (status) {
       case 'available':
         return (
-          <span className="px-3 py-1 text-[10px] font-extrabold text-white bg-status-available border border-status-available rounded-full shadow-[0_4px_12px_rgba(34,169,110,0.3)]">
+          <span className="px-3 py-1 text-[0.6875rem] font-bold text-white bg-status-available border border-status-available rounded-full shadow-[0_4px_12px_rgba(34,169,110,0.3)] shrink-0">
             متاح للبيع
           </span>
         );
       case 'reserved':
         return (
-          <span className="px-3 py-1 text-[10px] font-extrabold text-white bg-status-reserved border border-status-reserved rounded-full shadow-[0_4px_12px_rgba(212,136,58,0.3)]">
+          <span className="px-3 py-1 text-[0.6875rem] font-bold text-white bg-status-reserved border border-status-reserved rounded-full shadow-[0_4px_12px_rgba(212,136,58,0.3)] shrink-0">
             محجوز
           </span>
         );
       case 'sold':
         return (
-          <span className="px-3 py-1 text-[10px] font-extrabold text-white bg-status-sold border border-status-sold rounded-full shadow-[0_4px_12px_rgba(192,57,43,0.3)]">
+          <span className="px-3 py-1 text-[0.6875rem] font-bold text-white bg-status-sold border border-status-sold rounded-full shadow-[0_4px_12px_rgba(192,57,43,0.3)] shrink-0">
             مباع
           </span>
         );
       case 'coming_soon':
         return (
-          <span className="px-3 py-1 text-[10px] font-extrabold text-white bg-status-soon border border-status-soon rounded-full shadow-[0_4px_12px_rgba(36,112,194,0.3)]">
+          <span className="px-3 py-1 text-[0.6875rem] font-bold text-white bg-status-soon border border-status-soon rounded-full shadow-[0_4px_12px_rgba(36,112,194,0.3)] shrink-0">
             قريباً
           </span>
         );
@@ -92,33 +92,32 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       variants={cardVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-40px" }}
+      viewport={{ once: true, amount: "some" }}
       className="group relative flex flex-col h-full bg-bg-navy/45 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/22 transition-all duration-500 shadow-[0_12px_36px_rgba(0,0,0,0.3)] hover:-translate-y-2 hover:border-white/35 hover:bg-bg-navy/60 hover:shadow-[0_24px_50px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.08)]"
     >
       {/* Top Gold Shimmer Bar */}
       <div className="absolute top-0 start-0 w-full h-[2.5px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
 
       {/* Thumbnail Image Container (Cinematic 16/10 ratio to optimize card height) */}
-      <div className="relative aspect-[16/10] rounded-t-2xl overflow-hidden bg-bg-deep shrink-0">
+      <div className="relative aspect-[16/10] min-h-[12rem] rounded-t-2xl overflow-hidden bg-bg-deep shrink-0">
         {/* Subtle overlay for text contrast */}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent z-10 pointer-events-none"></div>
         
-        {/* Location Tag Badge inside image (Top Right in RTL) */}
-        <div className="absolute top-3 start-3 z-20 flex items-center gap-1 px-2.5 py-1 text-[10px] font-semibold text-white bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-full shadow-md max-w-[65%]">
-          <MapPin className="w-3 h-3 text-gold-primary shrink-0" />
-          <span className="truncate">{property.location.district}، {property.location.city}</span>
-        </div>
+        {/* Unified Image Overlay Badges (Flex-col justify-between prevents top/bottom overlap at 200% zoom) */}
+        <div className="absolute inset-0 p-3 z-20 flex flex-col justify-between gap-2 pointer-events-none">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <div className="flex items-center gap-1 px-2.5 py-1 text-[0.6875rem] font-semibold text-white bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-full shadow-md max-w-[65%] min-w-0">
+              <MapPin className="w-3 h-3 text-gold-primary shrink-0" />
+              <span className="truncate">{property.location.district}، {property.location.city}</span>
+            </div>
+            {renderStatusBadge(property.status)}
+          </div>
 
-        {/* Status Badge (Top Left in RTL) */}
-        <div className="absolute top-3 end-3 z-20">
-          {renderStatusBadge(property.status)}
-        </div>
-
-        {/* Type tag overlay (Bottom Right in RTL) */}
-        <div className="absolute bottom-3 start-3 z-20">
-          <span className="px-2.5 py-1 text-[9px] font-extrabold text-white bg-slate-900/85 backdrop-blur-md border border-white/10 rounded-md uppercase">
-            {property.type === 'annex' ? 'ملحق روف' : property.type === 'villa' ? 'فيلا مستقلة' : property.type === 'penthouse' ? 'بنتهاوس' : 'شقة سكنية'}
-          </span>
+          <div className="flex items-center justify-start">
+            <span className="px-2.5 py-1 text-[0.6875rem] font-bold text-white bg-slate-900/85 backdrop-blur-md border border-white/10 rounded-md uppercase">
+              {property.type === 'annex' ? 'ملحق روف' : property.type === 'villa' ? 'فيلا مستقلة' : property.type === 'penthouse' ? 'بنتهاوس' : 'شقة سكنية'}
+            </span>
+          </div>
         </div>
 
         {/* Premium Image with slow pan/scale effect on hover */}
@@ -141,28 +140,28 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           </motion.div>
 
           {/* Title */}
-          <motion.h3 variants={itemVariants} className="text-base font-extrabold text-text-primary mb-2.5 line-clamp-1 leading-snug hover-premium-gold">
+          <motion.h3 variants={itemVariants} className="text-base font-bold text-text-primary mb-2.5 line-clamp-1 leading-snug hover-premium-gold">
             {property.title}
           </motion.h3>
 
           {/* Key Specs Icons (Always 3 columns in a single compact row) */}
-          <motion.div variants={itemVariants} className="grid grid-cols-3 gap-1 py-1.5 px-1 sm:px-2 rounded-xl bg-white/[0.04] border border-white/10 mb-3 text-[11px] text-text-secondary">
+          <motion.div variants={itemVariants} className="grid grid-cols-3 gap-1 py-1.5 px-1 sm:px-2 rounded-xl bg-white/[0.04] border border-white/10 mb-3 text-[0.6875rem] text-text-secondary">
             <div className="flex flex-col items-center justify-center gap-0.5 text-center min-w-0">
-              <span className="text-[9px] text-text-muted uppercase">الغرف</span>
+              <span className="text-[0.6875rem] text-text-muted uppercase">الغرف</span>
               <div className="flex items-center gap-1">
                 <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" />
                 <span className="font-bold text-text-primary font-mono text-xs">{property.specs.bedrooms}</span>
               </div>
             </div>
             <div className="flex flex-col items-center justify-center gap-0.5 text-center border-x border-white/10 min-w-0">
-              <span className="text-[9px] text-text-muted uppercase">الحمامات</span>
+              <span className="text-[0.6875rem] text-text-muted uppercase">الحمامات</span>
               <div className="flex items-center gap-1">
                 <Bath className="w-3.5 h-3.5 text-gold-primary shrink-0" />
                 <span className="font-bold text-text-primary font-mono text-xs">{property.specs.bathrooms}</span>
               </div>
             </div>
             <div className="flex flex-col items-center justify-center gap-0.5 text-center min-w-0">
-              <span className="text-[9px] text-text-muted uppercase">المساحة</span>
+              <span className="text-[0.6875rem] text-text-muted uppercase">المساحة</span>
               <div className="flex items-center gap-1">
                 <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" />
                 <span className="font-bold text-text-primary font-mono text-xs">{formatArea(property.specs.area)}</span>
@@ -171,11 +170,11 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           </motion.div>
         </div>
 
-        {/* Bottom Row: Price and Button ALWAYS in one single horizontal row */}
-        <motion.div variants={itemVariants} className="border-t border-white/10 pt-2.5 mt-auto flex items-center justify-between gap-2 min-w-0">
+        {/* Bottom Row: Price and Button (Wraps cleanly on ultra-narrow screens) */}
+        <motion.div variants={itemVariants} className="border-t border-white/10 pt-2.5 mt-auto flex flex-wrap items-center justify-between gap-2 min-w-0">
           <div className="text-right min-w-0">
-            <span className="text-[9px] text-text-muted block leading-none mb-1">السعر الإجمالي</span>
-            <span className="text-xs sm:text-sm lg:text-base font-extrabold text-gold-primary font-el-messiri whitespace-nowrap leading-none block">
+            <span className="text-[0.6875rem] text-text-muted block leading-none mb-1">السعر الإجمالي</span>
+            <span className="text-xs sm:text-sm lg:text-base font-bold text-gold-primary font-el-messiri whitespace-nowrap leading-none block">
               <PriceDisplay amount={property.pricing.price} />
             </span>
           </div>

@@ -5,29 +5,29 @@ import React from 'react';
 import { Phone } from 'lucide-react';
 
 export default function FloatingContact() {
-  const whatsappUrl = "https://wa.me/966550085811?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%B4%D8%AF%D9%86%D9%8I%20%D9%84%D9%84%D9%81%D8%B1%D8%B5%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F";
+  const whatsappUrl = "https://wa.me/966550085811?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%B4%D8%AF%D9%86%D9%8A%20%D9%84%D9%84%D9%81%D8%B1%D8%B5%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F";
   const phoneUrl = "tel:920016581";
 
   return (
     <>
-      {/* 1. Floating Phone Call Button - Bottom Right */}
+      {/* 1. Floating Phone Call Button - Bottom Start (Right in RTL) */}
       <a
         href={phoneUrl}
         data-pf-ignore
-        className="fixed bottom-6 right-6 z-45 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep hover:from-gold-primary hover:to-gold-light text-bg-midnight border border-gold-light/20 flex items-center justify-center shadow-[0_4px_16px_rgba(201,169,110,0.3)] hover:shadow-[0_4px_24px_rgba(201,169,110,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 group select-none"
+        className="fixed bottom-4 start-4 sm:bottom-6 sm:start-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep hover:from-gold-primary hover:to-gold-light text-bg-midnight border border-gold-light/20 flex items-center justify-center shadow-[0_4px_16px_rgba(201,169,110,0.3)] hover:shadow-[0_4px_24px_rgba(201,169,110,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 group select-none"
         title="اتصال هاتفي مباشر"
         aria-label="اتصال هاتفي مباشر"
       >
-        <Phone className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2] animate-pulse" />
+        <Phone className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" aria-hidden="true" />
       </a>
 
-      {/* 2. Floating WhatsApp Button - Bottom Left */}
+      {/* 2. Floating WhatsApp Button - Bottom End (Left in RTL) */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         data-pf-ignore
-        className="fixed bottom-6 left-6 z-45 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep hover:from-gold-primary hover:to-gold-light text-bg-midnight border border-gold-light/20 flex items-center justify-center shadow-[0_4px_16px_rgba(201,169,110,0.3)] hover:shadow-[0_4px_24px_rgba(201,169,110,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 select-none"
+        className="fixed bottom-4 end-4 sm:bottom-6 sm:end-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep hover:from-gold-primary hover:to-gold-light text-bg-midnight border border-gold-light/20 flex items-center justify-center shadow-[0_4px_16px_rgba(201,169,110,0.3)] hover:shadow-[0_4px_24px_rgba(201,169,110,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 select-none"
         title="محادثة واتساب فورية"
         aria-label="محادثة واتساب فورية"
       >
