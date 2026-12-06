@@ -5,6 +5,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
 import { PROJECTS, Project } from '@/lib/mockData';
 import { getProjectsListAdmin } from '@/app/actions/properties';
 import { normalizeProject } from '@/lib/normalizers';
@@ -58,10 +59,10 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
 
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 15 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      viewport={SECTION_VIEWPORT}
+      transition={{ duration: 1.0, ease: LUXURY_EASE }}
       className="group flex flex-col lg:flex-row bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50"
     >
       {/* Image Block */}
@@ -198,10 +199,10 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
 
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 15 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      viewport={SECTION_VIEWPORT}
+      transition={{ duration: 1.0, ease: LUXURY_EASE }}
       className="group relative bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50 flex flex-col h-full text-start"
     >
       {/* Image Block */}
@@ -505,8 +506,9 @@ export default function ProjectsPage() {
             priority
             className="object-cover scale-105"
           />
-          {/* Lightened premium overlay for readability and visual clarity */}
+          {/* Lightened premium overlay + 12vh top midnight scrim for header brand consistency */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#060D1A]/90 via-[#060D1A]/55 to-[#060D1A]/15"></div>
+          <div className="absolute top-0 inset-x-0 h-[12vh] min-h-[5.5rem] bg-gradient-to-b from-[#060D1A]/85 via-[#060D1A]/45 to-transparent pointer-events-none" aria-hidden="true" />
         </div>
 
         {/* Banner Contents (Centered vertically and horizontally with balanced padding) */}

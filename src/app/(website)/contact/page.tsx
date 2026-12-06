@@ -4,7 +4,8 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
 import {
   MapPin,
   Building,
@@ -27,6 +28,7 @@ import { createSubmission } from '@/app/actions/submissions';
 
 export default function ContactPage() {
   const openInquiry = useInquiryStore((state) => state.open);
+  const shouldReduceMotion = useReducedMotion();
 
   // Form States
   const [residentType, setResidentType] = useState<'citizen' | 'resident'>('citizen');
@@ -41,15 +43,8 @@ export default function ContactPage() {
   // Active Branch Switcher State
   const [activeBranch, setActiveBranch] = useState<'jeddah' | 'riyadh'>('jeddah');
 
-  // Stagger entry animations
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
+  // Unified deliberate luxury entry animations
+  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
 
   // Submit Handler for contact form
   const handleContactSubmit = async (e: React.FormEvent) => {
@@ -114,8 +109,9 @@ export default function ContactPage() {
           className="object-cover object-center"
           priority
         />
-        {/* Dark Luxury Gradient Overlay - Lightened for better image visibility */}
+        {/* Dark Luxury Gradient Overlay + 12vh top midnight scrim for header brand consistency */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#060D1A]/20 via-[#060D1A]/55 to-[#060D1A] z-10" />
+        <div className="absolute top-0 inset-x-0 h-[12vh] min-h-[5.5rem] bg-gradient-to-b from-[#060D1A]/85 via-[#060D1A]/45 to-transparent z-10 pointer-events-none" aria-hidden="true" />
 
         {/* Content on Top - Centered Header + 4 Direct Contact Cards */}
         <div className="relative z-20 w-full flex flex-col items-center justify-center">
@@ -274,7 +270,7 @@ export default function ContactPage() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: "some" }}
+            viewport={SECTION_VIEWPORT}
             variants={fadeUpVariants}
             className="lg:col-span-7 min-w-0"
           >
@@ -502,7 +498,7 @@ export default function ContactPage() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: "some" }}
+            viewport={SECTION_VIEWPORT}
             variants={fadeUpVariants}
             className="lg:col-span-5 min-w-0"
           >
@@ -704,11 +700,8 @@ export default function ContactPage() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } }
-          }}
+          viewport={SECTION_VIEWPORT}
+          variants={createStaggerContainer(0.16, 0.08)}
           className="flex flex-col items-center text-center mb-10"
         >
           <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3">
@@ -727,11 +720,8 @@ export default function ContactPage() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } }
-          }}
+          viewport={SECTION_VIEWPORT}
+          variants={createStaggerContainer(0.16, 0.08)}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
         >
           {/* Instagram Card */}

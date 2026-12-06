@@ -7,8 +7,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { MapPin, Download, ArrowLeft, Building2, Layers, Calendar, Tag, CheckCircle2, Compass } from 'lucide-react';
 import { Project } from '@/lib/mockData';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
+import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
+import { useSectionPreload } from '@/hooks/useSectionPreload';
 
-function FeaturedProjectCard({ project }: { project: Project }) {
+function FeaturedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
   return (
     <div className="group relative w-full bg-bg-navy/40 backdrop-blur-xl rounded-3xl overflow-hidden border border-gold-primary/40 shadow-[0_16px_48px_rgba(0,0,0,0.4)] hover:border-gold-primary/75 transition-all duration-500 mb-12">
       <div className="absolute top-0 start-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
@@ -26,14 +28,16 @@ function FeaturedProjectCard({ project }: { project: Project }) {
             </span>
           </div>
 
-          <Image
-            src={project.media.hero || "/projects/amal-stars-showcase.webp"}
-            alt={project.name}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-cover transition-transform duration-[8000ms] ease-luxury group-hover:scale-108"
-          />
+          {preloadMedia && (
+            <Image
+              src={project.media.hero || "/projects/amal-stars-showcase.webp"}
+              alt={project.name}
+              fill
+              loading="eager"
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover transition-transform duration-[8000ms] ease-luxury group-hover:scale-108"
+            />
+          )}
         </div>
 
         <div className="order-2 lg:order-1 lg:col-span-5 p-6 sm:p-8 md:p-10 flex flex-col justify-between text-start">
@@ -118,21 +122,23 @@ function FeaturedProjectCard({ project }: { project: Project }) {
   );
 }
 
-function SimplifiedProjectCard({ project }: { project: Project }) {
+function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
   return (
     <div className="group relative flex flex-col h-full bg-bg-navy/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 transition-all duration-500 hover:border-border-gold/30 hover:bg-bg-navy/60 hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
       <div className="absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
 
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-deep">
         <div className="absolute inset-0 bg-gradient-to-t from-bg-deep/50 to-transparent z-10 pointer-events-none"></div>
-        <Image
-          src={project.media.hero || "/projects/amal-stars-showcase.webp"}
-          alt={project.name}
-          fill
-          loading="eager"
-          sizes="(max-width: 768px) 280px, 310px"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        {preloadMedia && (
+          <Image
+            src={project.media.hero || "/projects/amal-stars-showcase.webp"}
+            alt={project.name}
+            fill
+            loading="eager"
+            sizes="(max-width: 768px) 280px, 310px"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
         <div className="absolute top-3 end-3 z-20">
           <span className="px-2.5 py-1 text-xs font-bold text-white bg-gold-primary/90 rounded font-el-messiri">
             {project.status === 'completed' ? 'مكتمل' : project.status === 'under_construction' ? 'تحت الإنشاء' : 'قريباً'}
@@ -204,17 +210,11 @@ interface ProjectHighlightSectionProps {
 
 export default function ProjectHighlightSection({ projects }: ProjectHighlightSectionProps) {
   const shouldReduceMotion = useReducedMotion();
+  const { ref: preloadRef, shouldLoad: preloadMedia } = useSectionPreload<HTMLElement>();
   const [projectsViewMode, setProjectsViewMode] = useState<'grid' | 'table'>('grid');
   const projectsTableRef = useRef<HTMLDivElement>(null);
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.8, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
+  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
 
   const featuredProject = useMemo(() => {
     return projects.find(p => p.featured) || projects[0];
@@ -246,16 +246,13 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
   }, [projectsViewMode]);
 
   return (
-    <section id="projects-section" data-pf-full-bleed className="bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 py-20 sm:py-24">
+    <section ref={preloadRef} id="projects-section" data-pf-full-bleed className="bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 py-20 sm:py-24">
       <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } }
-          }}
+          viewport={SECTION_VIEWPORT}
+          variants={createStaggerContainer(0.16, 0.06)}
           className="text-center mb-12 sm:mb-16"
         >
           <motion.span variants={fadeUpVariants} className="block text-xs font-semibold text-gold-primary uppercase">مشاريعنا العقارية الكبرى</motion.span>
@@ -362,13 +359,13 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
           </div>
         ) : (
           <>
-            {featuredProject && <FeaturedProjectCard project={featuredProject} />}
+            {featuredProject && <FeaturedProjectCard project={featuredProject} preloadMedia={preloadMedia} />}
             {carouselProjects.length > 0 && (
               <div data-pf-carousel className="w-full relative overflow-hidden py-4 select-none" dir="ltr">
                 <div className="flex flex-row flex-nowrap gap-4 sm:gap-6 w-max animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused] cursor-pointer">
                   {getProjectMarqueeItems(carouselProjects).map((project, idx) => (
                     <div key={`${project.id}-marquee-${idx}`} dir="rtl">
-                      <SimplifiedProjectCard project={project} />
+                      <SimplifiedProjectCard project={project} preloadMedia={preloadMedia} />
                     </div>
                   ))}
                 </div>

@@ -3,6 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
+import { SECTION_VIEWPORT, LUXURY_EASE, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
+import { useSectionPreload } from '@/hooks/useSectionPreload';
 
 interface RequestPropertyBannerProps {
   onOpenInquiry: () => void;
@@ -10,18 +12,11 @@ interface RequestPropertyBannerProps {
 
 export default function RequestPropertyBanner({ onOpenInquiry }: RequestPropertyBannerProps) {
   const shouldReduceMotion = useReducedMotion();
-
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.8, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
+  const { ref: preloadRef, shouldLoad: preloadMedia } = useSectionPreload<HTMLElement>();
+  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
 
   return (
-    <section data-pf-full-bleed className="relative w-full overflow-hidden py-14 sm:py-16 md:py-20 bg-bg-deep flex items-center">
+    <section ref={preloadRef} data-pf-full-bleed className="relative w-full overflow-hidden py-14 sm:py-16 md:py-20 bg-bg-deep flex items-center">
       {/* Light Background Divider */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] -skew-y-2 origin-top-right border-y border-border-gold/25 z-0 shadow-inner"></div>
 
@@ -31,11 +26,8 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.12 } }
-          }}
+          viewport={SECTION_VIEWPORT}
+          variants={createStaggerContainer(0.16, 0.08)}
           className="md:col-span-6 w-full text-center md:text-start space-y-5 z-10 flex flex-col items-center md:items-start"
         >
           <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
@@ -47,14 +39,13 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
 
           {/* Calligraphy Brush stroke style text */}
           <motion.div
-            initial={{ scale: shouldReduceMotion ? 1 : 1.15, opacity: 0 }}
+            initial={{ scale: shouldReduceMotion ? 1 : 1.08, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: "some" }}
+            viewport={SECTION_VIEWPORT}
             transition={{
-              type: "spring",
-              stiffness: 45,
-              damping: 18,
-              delay: 0.1
+              duration: shouldReduceMotion ? 0.05 : 1.15,
+              ease: LUXURY_EASE,
+              delay: shouldReduceMotion ? 0 : 0.18
             }}
             className="relative inline-block"
           >
@@ -88,28 +79,29 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
           </motion.div>
         </motion.div>
 
-        {/* Image Column — Compact, balanced architectural scale */}
+        {/* Image Column — Compact, balanced architectural scale with lookahead preload */}
         <div className="md:col-span-6 w-full flex items-center justify-center md:justify-end">
           <motion.div
-            initial={{ scale: shouldReduceMotion ? 1 : 1.06, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: "some" }}
+            initial={{ scale: shouldReduceMotion ? 1 : 0.96, opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
+            whileInView={{ scale: 1, opacity: 1, y: 0 }}
+            viewport={SECTION_VIEWPORT}
             transition={{
-              type: "spring",
-              stiffness: 38,
-              damping: 18,
-              delay: 0.15
+              duration: shouldReduceMotion ? 0.05 : 1.2,
+              ease: LUXURY_EASE,
+              delay: shouldReduceMotion ? 0 : 0.2
             }}
             className="w-full max-w-[18.5rem] sm:max-w-[21.5rem] md:max-w-[23rem] lg:max-w-[25.5rem] xl:max-w-[27.5rem] aspect-[594/362] relative z-10 group bg-transparent"
           >
-            <Image
-              src="/projects/villa_3d_render.webp"
-              alt="تصميم ثلاثي الأبعاد لفيلا فخمة"
-              fill
-              loading="eager"
-              sizes="(max-width: 768px) 340px, 440px"
-              className="object-contain object-center transition-transform duration-[6000ms] ease-luxury group-hover:-translate-y-2 group-hover:scale-104"
-            />
+            {preloadMedia && (
+              <Image
+                src="/projects/villa_3d_render.webp"
+                alt="تصميم ثلاثي الأبعاد لفيلا فخمة"
+                fill
+                loading="eager"
+                sizes="(max-width: 768px) 340px, 440px"
+                className="object-contain object-center transition-transform duration-[6000ms] ease-luxury group-hover:-translate-y-2 group-hover:scale-104"
+              />
+            )}
           </motion.div>
         </div>
       </div>

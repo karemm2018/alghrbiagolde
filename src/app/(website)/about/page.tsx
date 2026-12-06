@@ -1,11 +1,12 @@
 // src/app/about/page.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useInView } from 'framer-motion';
 import CountUp from 'react-countup';
+import { SECTION_VIEWPORT, LUXURY_EASE, createFadeUpVariants, createScaleInVariants, createStaggerContainer } from '@/lib/motion';
 import {
   Award,
   ShieldCheck,
@@ -27,34 +28,13 @@ export default function AboutPage() {
   const openInquiry = useInquiryStore((state) => state.open);
   const shouldReduceMotion = useReducedMotion();
   const [activeTimelineYear, setActiveTimelineYear] = useState<number | null>(null);
+  const statsRef = useRef<HTMLDivElement | null>(null);
+  const statsInView = useInView(statsRef, { once: true, margin: '0px 0px -18% 0px' });
 
-  // Animation variants
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
-
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const scaleUpVariants = {
-    hidden: { opacity: 0, scale: shouldReduceMotion ? 1 : 0.95 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
+  // Unified deliberate luxury animation variants
+  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
+  const containerVariants = createStaggerContainer(0.16, 0.08);
+  const scaleUpVariants = createScaleInVariants(shouldReduceMotion, 0.96, 1.15);
 
   // Core values mock data
   const values = [
@@ -133,8 +113,9 @@ export default function AboutPage() {
           </motion.div>
         </div>
 
-        {/* Luxury Vignettes */}
+        {/* Luxury Vignettes + 12vh top midnight scrim for header brand consistency */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#060D1A]/20 via-[#060D1A]/55 to-[#060D1A] z-10" />
+        <div className="absolute top-0 inset-x-0 h-[12vh] min-h-[5.5rem] bg-gradient-to-b from-[#060D1A]/85 via-[#060D1A]/45 to-transparent z-10 pointer-events-none" aria-hidden="true" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_30%,_#060D1A_90%)] z-10 opacity-60" />
 
         {/* Glowing Ambient Light Leaks */}
@@ -211,12 +192,11 @@ export default function AboutPage() {
       <div className="bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50 relative z-10">
         
         {/* 1.5. Floating Liquid Glass Statistics Card — straddles 50/50 across Dark & Light seam, reveals on scroll */}
-        <div className="relative z-30 w-[calc(100%-2rem)] lg:w-[var(--pf-framed-width)] mx-auto -mt-[5.25rem] sm:-mt-[4.75rem] lg:-mt-[4.5rem] mb-4">
+        <div ref={statsRef} className="relative z-30 w-[calc(100%-2rem)] lg:w-[var(--pf-framed-width)] mx-auto -mt-[5.25rem] sm:-mt-[4.75rem] lg:-mt-[4.5rem] mb-4">
           <motion.div
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: shouldReduceMotion ? 0.05 : 0.75, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+            animate={statsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+            transition={{ duration: shouldReduceMotion ? 0.05 : 1.1, ease: LUXURY_EASE }}
             className="liquid-glass-stats rounded-[2rem] sm:rounded-[2.25rem] relative overflow-hidden"
           >
             {/* Subtle luminous gold hairline on top edge */}
@@ -227,7 +207,7 @@ export default function AboutPage() {
               {/* Stat 1 */}
               <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-5 border-b border-e border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
                 <span className="block text-3xl sm:text-4xl md:text-5xl font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  <CountUp end={15} duration={2.5} enableScrollSpy scrollSpyOnce />+
+                  {statsInView ? <CountUp end={15} duration={3.2} /> : 0}+
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
                   عاماً من الخبرة العقارية
@@ -237,7 +217,7 @@ export default function AboutPage() {
               {/* Stat 2 */}
               <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-5 border-b border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
                 <span className="block text-3xl sm:text-4xl md:text-5xl font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  <CountUp end={5} duration={2.5} enableScrollSpy scrollSpyOnce />K+
+                  {statsInView ? <CountUp end={5} duration={3.2} /> : 0}K+
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
                   وحدة سكنية واستثمارية
@@ -247,7 +227,7 @@ export default function AboutPage() {
               {/* Stat 3 */}
               <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-5 border-e border-white/15 lg:border-e lg:border-gold-primary/25">
                 <span className="block text-3xl sm:text-4xl md:text-5xl font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  <CountUp end={2.5} decimals={1} duration={2.5} enableScrollSpy scrollSpyOnce />B+
+                  {statsInView ? <CountUp end={2.5} decimals={1} duration={3.2} /> : '0.0'}B+
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
                   ريال حجم الاستثمارات
@@ -257,7 +237,7 @@ export default function AboutPage() {
               {/* Stat 4 */}
               <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-5">
                 <span className="block text-3xl sm:text-4xl md:text-5xl font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  <CountUp end={98} duration={2.5} enableScrollSpy scrollSpyOnce />%
+                  {statsInView ? <CountUp end={98} duration={3.2} /> : 0}%
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
                   نسبة رضا وسعادة العملاء
@@ -276,7 +256,7 @@ export default function AboutPage() {
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: "some" }}
+              viewport={SECTION_VIEWPORT}
               variants={containerVariants}
               className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center"
             >
@@ -334,7 +314,7 @@ export default function AboutPage() {
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: true, amount: "some" }}
+                  viewport={SECTION_VIEWPORT}
                   variants={scaleUpVariants}
                   className="relative w-full max-w-[min(100%,26.25rem)] aspect-[4/5]"
                 >
@@ -392,7 +372,7 @@ export default function AboutPage() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: "some" }}
+            viewport={SECTION_VIEWPORT}
             variants={containerVariants}
             className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch"
           >
@@ -490,8 +470,8 @@ export default function AboutPage() {
                     key={evt.year}
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.5, delay: idx * 0.12 }}
+                    viewport={SECTION_VIEWPORT}
+                    transition={{ duration: shouldReduceMotion ? 0.05 : 1.0, delay: shouldReduceMotion ? 0 : idx * 0.16, ease: LUXURY_EASE }}
                     className="relative flex flex-col items-center text-center group cursor-pointer h-full"
                     onMouseEnter={() => setActiveTimelineYear(evt.year)}
                     onMouseLeave={() => setActiveTimelineYear(null)}
@@ -568,7 +548,7 @@ export default function AboutPage() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: "some" }}
+            viewport={SECTION_VIEWPORT}
             variants={containerVariants}
             className="flex flex-col items-center text-center mb-16"
           >
@@ -589,7 +569,7 @@ export default function AboutPage() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: "some" }}
+            viewport={SECTION_VIEWPORT}
             variants={containerVariants}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
           >
@@ -639,7 +619,7 @@ export default function AboutPage() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: "some" }}
+            viewport={SECTION_VIEWPORT}
             variants={containerVariants}
             className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center"
           >

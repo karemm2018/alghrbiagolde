@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
+import { LUXURY_EASE } from '@/lib/motion';
 
 const HERO_IMAGES = [
   '/hero-bg-3.webp',
@@ -14,6 +15,17 @@ export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
   const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
   const [animateZoom, setAnimateZoom] = useState(false);
+  // Load only the primary Hero LCP image immediately; mount subsequent slideshow frames progressively before each transition
+  const [loadedSlidesCount, setLoadedSlidesCount] = useState(1);
+
+  useEffect(() => {
+    const t2 = setTimeout(() => setLoadedSlidesCount((c) => Math.max(c, 2)), 2800);
+    const t3 = setTimeout(() => setLoadedSlidesCount((c) => Math.max(c, 3)), 8800);
+    return () => {
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -31,11 +43,11 @@ export default function HeroSection() {
   }, [currentHeroIndex]);
 
   const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
+    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 16 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.8, ease: [0.16, 1, 0.3, 1] }
+      transition: { duration: shouldReduceMotion ? 0.05 : 1.0, ease: LUXURY_EASE }
     }
   };
 
@@ -44,13 +56,13 @@ export default function HeroSection() {
       {/* Dark luxury fallback background & radial overlay */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-deep/15 via-bg-midnight/70 to-bg-midnight/90 z-0"></div>
 
-      {/* Slideshow background images */}
-      {HERO_IMAGES.map((imgSrc, index) => (
+      {/* Slideshow background images — progressive mounting prevents initial LCP bandwidth contention */}
+      {HERO_IMAGES.slice(0, loadedSlidesCount).map((imgSrc, index) => (
         <div
           key={imgSrc}
           className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out z-0 ${
- index === currentHeroIndex ? 'opacity-75' : 'opacity-0'
- }`}
+            index === currentHeroIndex ? 'opacity-75' : 'opacity-0'
+          }`}
         >
           <Image
             src={imgSrc}
@@ -59,13 +71,14 @@ export default function HeroSection() {
             priority={index === 0}
             sizes="100vw"
             className={`object-cover transition-transform duration-[6500ms] ease-luxury ${
- index === currentHeroIndex && animateZoom && !shouldReduceMotion ? 'scale-[1.08]' : 'scale-100'
- }`}
+              index === currentHeroIndex && animateZoom && !shouldReduceMotion ? 'scale-[1.08]' : 'scale-100'
+            }`}
           />
         </div>
       ))}
 
-      {/* Bottom gradient overlay */}
+      {/* Top header-anchoring midnight scrim (~12vh) + bottom gradient overlay */}
+      <div className="absolute top-0 inset-x-0 h-[12vh] min-h-[5.5rem] bg-gradient-to-b from-[#060D1A]/85 via-[#060D1A]/45 to-transparent z-10 pointer-events-none" aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-t from-bg-midnight/85 via-transparent to-transparent z-10"></div>
 
       {/* Hero Content - Fluid Clamp Typography with padding for elevated search bar */}

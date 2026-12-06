@@ -16,6 +16,7 @@ interface CustomSelectProps {
   value: string;
   onChange: (value: string) => void;
   title: string;
+  buttonClassName?: string;
 }
 
 export default function CustomSelect({
@@ -24,6 +25,7 @@ export default function CustomSelect({
   value,
   onChange,
   title,
+  buttonClassName,
 }: CustomSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -76,7 +78,10 @@ export default function CustomSelect({
         aria-haspopup="listbox"
         aria-label={title}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between bg-white/10 border border-border-gold/30 hover:border-gold-primary/50 rounded-xl px-4 py-3 text-sm text-text-primary font-semibold focus:outline-none focus:border-gold-primary transition-all duration-300 cursor-pointer"
+        className={
+          buttonClassName ||
+          'w-full flex items-center justify-between bg-white/10 border border-border-gold/30 hover:border-gold-primary/50 rounded-xl px-4 py-3 text-sm text-text-primary font-semibold focus:outline-none focus:border-gold-primary transition-all duration-300 cursor-pointer'
+        }
       >
         <span className="truncate">{activeOption.label}</span>
         <ChevronDown 

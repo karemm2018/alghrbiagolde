@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Star, Quote, ChevronRight, ChevronLeft } from 'lucide-react';
+import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
 
 const TESTIMONIALS = [
   {
@@ -92,14 +93,7 @@ export default function TestimonialsSection() {
     }
   };
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.8, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
+  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
 
   return (
     <section className="relative w-full overflow-hidden py-20 sm:py-24 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 z-10" data-pf-full-bleed>
@@ -110,11 +104,8 @@ export default function TestimonialsSection() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } }
-          }}
+          viewport={SECTION_VIEWPORT}
+          variants={createStaggerContainer(0.16, 0.06)}
           className="flex flex-col items-center text-center mb-12 sm:mb-16"
         >
           <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-bold text-gold-primary bg-bg-royal/60 border border-border-gold/20 rounded-full uppercase mb-3.5">

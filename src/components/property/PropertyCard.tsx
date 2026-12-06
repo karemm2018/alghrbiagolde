@@ -8,20 +8,21 @@ import { motion } from 'framer-motion';
 import { Property } from '@/lib/mockData';
 import { Bed, Bath, Ruler, MapPin, ArrowLeft, Building2 } from 'lucide-react';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
+import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
 
 interface PropertyCardProps {
   property: Property;
 }
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.6,
-      ease: [0.16, 1, 0.3, 1],
-      staggerChildren: 0.08
+      duration: 1.0,
+      ease: LUXURY_EASE,
+      staggerChildren: 0.1
     }
   }
 };
@@ -31,7 +32,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+    transition: { duration: 0.85, ease: LUXURY_EASE }
   }
 };
 
@@ -92,7 +93,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       variants={cardVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: "some" }}
+      viewport={SECTION_VIEWPORT}
       className="group relative flex flex-col h-full bg-bg-navy/45 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/22 transition-all duration-500 shadow-[0_12px_36px_rgba(0,0,0,0.3)] hover:-translate-y-2 hover:border-white/35 hover:bg-bg-navy/60 hover:shadow-[0_24px_50px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.08)]"
     >
       {/* Top Gold Shimmer Bar */}

@@ -3,18 +3,11 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Award, ShieldCheck, Clock, Wrench } from 'lucide-react';
+import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
 
 export default function WhyUsSection() {
   const shouldReduceMotion = useReducedMotion();
-
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.7, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
+  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
 
   const CARDS = [
     {
@@ -56,11 +49,8 @@ export default function WhyUsSection() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } }
-          }}
+          viewport={SECTION_VIEWPORT}
+          variants={createStaggerContainer(0.16, 0.06)}
           className="flex flex-col items-center text-center mb-12 sm:mb-14"
         >
           <motion.span
@@ -80,10 +70,8 @@ export default function WhyUsSection() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-          variants={{
-            visible: { transition: { staggerChildren: 0.08 } }
-          }}
+          viewport={SECTION_VIEWPORT}
+          variants={createStaggerContainer(0.16, 0.08)}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-start"
         >
           {CARDS.map((card, idx) => {

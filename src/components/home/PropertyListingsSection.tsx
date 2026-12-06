@@ -3,10 +3,13 @@
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
 import { MapPin, Building, Building2, DollarSign, Layers, Bed, Bath, Ruler, ArrowLeft, Car, ShieldCheck, Waves, Trees, Wind, CheckCircle2 } from 'lucide-react';
 import type { Property } from '@/lib/mockData';
 import CustomSelect from '@/components/ui/CustomSelect';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
+import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
+import { useSectionPreload } from '@/hooks/useSectionPreload';
 
 const CITY_OPTIONS = [
   { value: 'all', label: 'كل المدن' },
@@ -113,7 +116,7 @@ const renderFeatureIcon = (feature: string) => {
   return <CheckCircle2 className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-gold-primary shrink-0" aria-hidden="true" />;
 };
 
-function FeaturedPropertyCard({ property }: { property: Property }) {
+function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; preloadMedia: boolean }) {
   const topFeatures = (property.specs.features || []).slice(0, 3);
   const featureGridCols =
     topFeatures.length === 1 ? 'grid-cols-1' : topFeatures.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
@@ -151,14 +154,16 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
             </span>
           </div>
 
-          <Image
-            src={property.media.thumbnail || getPropertyImage(property.type)}
-            alt={property.title}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-cover transition-transform duration-[8000ms] ease-luxury group-hover:scale-108"
-          />
+          {preloadMedia && (
+            <Image
+              src={property.media.thumbnail || getPropertyImage(property.type)}
+              alt={property.title}
+              fill
+              loading="eager"
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover transition-transform duration-[8000ms] ease-luxury group-hover:scale-108"
+            />
+          )}
         </div>
 
         {/* Right side: Content */}
@@ -252,21 +257,23 @@ function FeaturedPropertyCard({ property }: { property: Property }) {
   );
 }
 
-function SimplifiedPropertyCard({ property }: { property: Property }) {
+function SimplifiedPropertyCard({ property, preloadMedia }: { property: Property; preloadMedia: boolean }) {
   return (
     <div className="group relative flex flex-col h-full bg-bg-navy/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 transition-colors duration-300 hover:border-border-gold/30 hover:bg-bg-navy/60 md:hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
       <div className="absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
 
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-deep">
         <div className="absolute inset-0 bg-gradient-to-t from-bg-deep/50 to-transparent z-10 pointer-events-none"></div>
-        <Image
-          src={property.media.thumbnail || getPropertyImage(property.type)}
-          alt={property.title}
-          fill
-          loading="eager"
-          sizes="(max-width: 768px) 280px, 310px"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        {preloadMedia && (
+          <Image
+            src={property.media.thumbnail || getPropertyImage(property.type)}
+            alt={property.title}
+            fill
+            loading="eager"
+            sizes="(max-width: 768px) 280px, 310px"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
         <div className="absolute top-3 end-3 z-20">
           <span className="px-2.5 py-1 text-xs font-bold text-white bg-gold-primary/90 rounded font-el-messiri">
             {property.type === 'annex' ? 'ملحق' : property.type === 'villa' ? 'فيلا' : property.type === 'penthouse' ? 'روف' : 'شقة'}
@@ -346,6 +353,8 @@ export default function PropertyListingsSection({
   maxPrice,
   setMaxPrice,
 }: PropertyListingsSectionProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const { ref: preloadRef, shouldLoad: preloadMedia } = useSectionPreload<HTMLDivElement>();
   const [showLocalFilters, setShowLocalFilters] = useState<boolean>(false);
   const [propertiesViewMode, setPropertiesViewMode] = useState<'grid' | 'table'>('grid');
 
@@ -373,7 +382,7 @@ export default function PropertyListingsSection({
   };
 
   return (
-    <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-b border-border-gold/15 pb-16" data-pf-full-bleed>
+    <div ref={preloadRef} className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-b border-border-gold/15 pb-16" data-pf-full-bleed>
       {/* Category Tabs */}
       <section className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto pb-6 pt-4 sm:pb-10 sm:pt-8">
         <div role="group" aria-label="تصفية حسب نوع العقار" className="grid w-full grid-cols-6 gap-2 rounded-2xl border border-border-gold/15 bg-bg-royal/20 p-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
@@ -605,13 +614,22 @@ export default function PropertyListingsSection({
               </div>
             ) : (
               <>
-                {featuredProperty && <FeaturedPropertyCard property={featuredProperty} />}
+                {featuredProperty && (
+                  <motion.div
+                    initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={SECTION_VIEWPORT}
+                    transition={{ duration: shouldReduceMotion ? 0.05 : 1.05, ease: LUXURY_EASE }}
+                  >
+                    <FeaturedPropertyCard property={featuredProperty} preloadMedia={preloadMedia} />
+                  </motion.div>
+                )}
                 {carouselProperties.length > 0 && (
                   <div data-pf-carousel className="w-full relative overflow-hidden py-4 select-none" dir="ltr" aria-label="المزيد من الوحدات العقارية">
                     <div className="flex flex-row flex-nowrap gap-4 sm:gap-6 w-max animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused] cursor-pointer">
                       {getMarqueeItems(carouselProperties).map((property, idx) => (
                         <div key={`${property.id}-marquee-${idx}`} dir="rtl">
-                          <SimplifiedPropertyCard property={property} />
+                          <SimplifiedPropertyCard property={property} preloadMedia={preloadMedia} />
                         </div>
                       ))}
                     </div>

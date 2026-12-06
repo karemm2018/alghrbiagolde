@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Property } from '@/lib/mockData';
+import { SECTION_VIEWPORT, LUXURY_EASE, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
 
 interface CitiesSectionProps {
   selectedCity: string;
@@ -13,15 +14,7 @@ interface CitiesSectionProps {
 
 export default function CitiesSection({ selectedCity, setSelectedCity, properties }: CitiesSectionProps) {
   const shouldReduceMotion = useReducedMotion();
-
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.8, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
+  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
 
   const getCityCount = (city: string) => {
     return properties.filter(p => p.location.city === city).length;
@@ -63,11 +56,8 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.12 } }
-          }}
+          viewport={SECTION_VIEWPORT}
+          variants={createStaggerContainer(0.16, 0.06)}
           className="flex flex-col items-center text-center mb-10 sm:mb-14"
         >
           <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs sm:text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3.5">
@@ -88,10 +78,10 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
             return (
               <motion.div
                 key={city.id}
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.6, delay: city.delay }}
+                viewport={SECTION_VIEWPORT}
+                transition={{ duration: shouldReduceMotion ? 0.05 : 1.0, delay: shouldReduceMotion ? 0 : city.delay * 1.4, ease: LUXURY_EASE }}
                 className={`group relative h-44 sm:h-56 md:h-72 rounded-2xl overflow-hidden border cursor-pointer transition-all duration-500 ${
  isSelected
  ? 'ring-2 ring-gold-primary/70 border-gold-primary scale-[1.02] shadow-[0_0_20px_rgba(201,169,110,0.3)] z-20'
