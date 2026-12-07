@@ -58,7 +58,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
         <button
           type="button"
           onClick={() => setActiveTab('photos')}
-          className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
  activeTab === 'photos'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
  : 'text-text-muted hover:text-white'
@@ -72,7 +72,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
           <button
             type="button"
             onClick={() => setActiveTab('video')}
-            className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
  activeTab === 'video'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
  : 'text-text-muted hover:text-white'
@@ -87,7 +87,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
           <button
             type="button"
             onClick={() => setActiveTab('tour')}
-            className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
  activeTab === 'tour'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
  : 'text-text-muted hover:text-white'
@@ -227,7 +227,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
  }`}
               >
                 <Video className="w-6 h-6 text-gold-primary" />
-                <span className="absolute bottom-1 end-1 bg-black/75 text-xs text-white px-1.5 py-0.5 rounded font-el-messiri tabular-nums font-bold">
+                <span className="absolute bottom-1 end-1 bg-black/75 text-sm text-white px-1.5 py-0.5 rounded font-el-messiri tabular-nums font-bold">
                   فيديو {idx + 1}
                 </span>
               </button>

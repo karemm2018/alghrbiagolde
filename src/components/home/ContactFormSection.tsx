@@ -93,7 +93,7 @@ function FieldLabel({ htmlFor, icon: Icon, children, required = false, tone = 't
   tone?: string;
 }) {
   return (
-    <label htmlFor={htmlFor} className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#d5dfed] mb-1.5 whitespace-nowrap">
+    <label htmlFor={htmlFor} className="flex items-center gap-1 sm:gap-1.5 text-sm font-semibold text-[#d5dfed] mb-1.5 leading-snug">
       <Icon aria-hidden="true" className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${tone}`} />
       <span>{children}{required && <span className="text-gold-primary"> *</span>}</span>
     </label>

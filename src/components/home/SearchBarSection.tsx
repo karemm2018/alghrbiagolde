@@ -69,9 +69,9 @@ export default function SearchBarSection({
   return (
     <section id="search-filter-section" className="relative z-40 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto -mt-[5rem] sm:-mt-[5.25rem] lg:-mt-[6.125rem]">
       <form onSubmit={handleSearch} className="relative w-full max-w-[54rem] mx-auto">
-        {/* Sleek single-layer Liquid Glass search capsule — exact width match with filter drawer */}
+        {/* Sleek single-layer smoked Liquid Glass search bar — matches outer radius & border of filter card */}
         <div className="w-full relative z-50">
-          <div className="liquid-glass-search w-full rounded-full p-2 flex items-center justify-between gap-2">
+          <div className="liquid-glass-search w-full rounded-2xl sm:rounded-3xl p-2 flex items-center justify-between gap-2">
             {/* Search Input */}
             <div className="flex-1 flex items-center gap-2.5 ps-3.5 sm:ps-4 pe-1 min-w-0">
               <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gold-light shrink-0 drop-shadow-[0_1px_3px_rgba(6,13,26,0.65)]" aria-hidden="true" />
@@ -100,10 +100,10 @@ export default function SearchBarSection({
 
             {/* Action buttons group */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              {/* Search Submit Button — sleek wide pill */}
+              {/* Search Submit Button — matches filter card button radius */}
               <button
                 type="submit"
-                className="h-10 sm:h-11 px-4 sm:px-7 text-xs sm:text-sm font-bold btn-premium-gold shrink-0 flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri rounded-full whitespace-nowrap shadow-[0_6px_18px_rgba(201,169,110,0.3),inset_0_1.5px_1px_rgba(255,255,255,0.5)]"
+                className="h-10 sm:h-11 px-4 sm:px-7 text-sm font-bold btn-premium-gold shrink-0 flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri rounded-xl sm:rounded-2xl whitespace-nowrap shadow-[0_6px_18px_rgba(201,169,110,0.26),inset_0_1px_1px_rgba(255,255,255,0.42)]"
               >
                 <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                 <span>بحث</span>
@@ -113,10 +113,10 @@ export default function SearchBarSection({
               <button
                 type="button"
                 onClick={() => setShowMobileFilters(!showMobileFilters)}
-                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border transition-all duration-300 cursor-pointer shrink-0 ${
+                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center border transition-all duration-300 cursor-pointer shrink-0 ${
                   showMobileFilters
-                    ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-[0_6px_16px_rgba(201,169,110,0.35),inset_0_1px_1px_rgba(255,255,255,0.45)] scale-95'
-                    : 'bg-white/[0.12] text-white border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.32),0_4px_12px_rgba(0,0,0,0.28)] hover:bg-white/[0.20] hover:border-gold-primary/60'
+                    ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-[0_6px_16px_rgba(201,169,110,0.32),inset_0_1px_1px_rgba(255,255,255,0.4)] scale-95'
+                    : 'bg-white/[0.08] text-white border-white/[0.14] shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_4px_12px_rgba(0,0,0,0.28)] hover:bg-white/[0.15] hover:border-gold-primary/45'
                 }`}
                 title="تصفية متقدمة"
                 aria-label="تصفية متقدمة"
@@ -143,11 +143,11 @@ export default function SearchBarSection({
               }}
               className={`w-full mt-3.5 relative z-40 ${isFiltersOpenComplete ? 'overflow-visible' : 'overflow-hidden'}`}
             >
-              <div className="p-4 sm:p-5 lg:p-6 bg-[#081529]/82 backdrop-blur-2xl border border-white/25 rounded-3xl shadow-[0_28px_64px_rgba(0,0,0,0.72),inset_0_1.5px_1px_rgba(255,255,255,0.24)] flex flex-col gap-4">
+              <div className="p-4 sm:p-5 lg:p-6 bg-[#081529]/82 backdrop-blur-2xl border border-white/[0.14] rounded-2xl sm:rounded-3xl shadow-[0_24px_56px_rgba(6,13,26,0.68),inset_0_1px_1px_rgba(255,255,255,0.16)] flex flex-col gap-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3.5 items-end">
                   {/* City */}
                   <div className="space-y-1.5">
-                    <label htmlFor="filter-city" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                    <label htmlFor="filter-city" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                       <MapPin className="w-3.5 h-3.5 text-gold-primary" /> المدينة
                     </label>
                     <CustomSelect
@@ -161,7 +161,7 @@ export default function SearchBarSection({
 
                   {/* Type */}
                   <div className="space-y-1.5">
-                    <label htmlFor="filter-type" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                    <label htmlFor="filter-type" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                       <Building className="w-3.5 h-3.5 text-gold-primary" /> نوع العقار
                     </label>
                     <CustomSelect
@@ -175,7 +175,7 @@ export default function SearchBarSection({
 
                   {/* Rooms */}
                   <div className="space-y-1.5">
-                    <label htmlFor="filter-rooms" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                    <label htmlFor="filter-rooms" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                       <Layers className="w-3.5 h-3.5 text-gold-primary" /> عدد الغرف
                     </label>
                     <CustomSelect
@@ -189,7 +189,7 @@ export default function SearchBarSection({
 
                   {/* Max Price */}
                   <div className="space-y-1.5">
-                    <label htmlFor="filter-price" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                    <label htmlFor="filter-price" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                       <DollarSign className="w-3.5 h-3.5 text-gold-primary" /> السعر الأقصى
                     </label>
                     <CustomSelect
@@ -203,10 +203,10 @@ export default function SearchBarSection({
 
                   {/* Search & Apply CTA Button - Matches CustomSelect height (46px) & rounded style */}
                   <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-transparent mb-2 hidden lg:block select-none pointer-events-none">&nbsp;</span>
+                    <span className="text-sm font-bold text-transparent mb-2 hidden lg:block select-none pointer-events-none">&nbsp;</span>
                     <button
                       type="submit"
-                      className="w-full h-[2.875rem] text-xs sm:text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri rounded-xl sm:rounded-2xl whitespace-nowrap shadow-md"
+                      className="w-full h-[2.875rem] text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri rounded-xl sm:rounded-2xl whitespace-nowrap shadow-md"
                     >
                       <Search className="w-4 h-4 shrink-0" />
                       <span>تطبيق الفلاتر</span>
@@ -225,7 +225,7 @@ export default function SearchBarSection({
                         setSelectedRooms('all');
                         setMaxPrice('all');
                       }}
-                      className="text-xs text-text-muted hover:text-white transition-colors duration-200 underline cursor-pointer font-el-messiri min-h-[2.75rem] px-2 flex items-center"
+                      className="text-sm text-text-muted hover:text-white transition-colors duration-200 underline cursor-pointer font-el-messiri min-h-[2.75rem] px-2 flex items-center"
                     >
                       إعادة تعيين الفلاتر
                     </button>

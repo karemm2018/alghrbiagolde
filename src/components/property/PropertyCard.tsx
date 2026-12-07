@@ -181,7 +181,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           </div>
           <Link
             href={`/property/${property.slug}`}
-            className="shrink-0 flex items-center justify-center gap-1.5 py-1.5 px-5 sm:px-6 h-9 text-xs font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md whitespace-nowrap"
+            className="shrink-0 flex items-center justify-center gap-1.5 py-1.5 px-5 sm:px-6 h-9 text-sm font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md whitespace-nowrap"
           >
             <span>عرض التفاصيل</span>
             <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300" />

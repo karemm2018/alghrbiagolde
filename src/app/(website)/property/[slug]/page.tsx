@@ -134,7 +134,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         
         {/* 1. Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="min-w-0">
-          <ol className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-text-muted justify-start">
+          <ol className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-sm text-text-muted justify-start">
             <li className="shrink-0">
               <Link href="/" className="hover:text-gold-primary transition-colors">الرئيسية</Link>
             </li>
@@ -162,7 +162,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               {property.project.slug !== 'independent' && property.project.slug && (
                 <Link
                   href={`/projects/${property.project.slug}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold border rounded-full bg-brand-primary/10 text-brand-light border-brand-primary/20 hover:border-gold-primary/40 hover:text-gold-light transition-all font-el-messiri"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1 text-sm font-bold border rounded-full bg-brand-primary/10 text-brand-light border-brand-primary/20 hover:border-gold-primary/40 hover:text-gold-light transition-all font-el-messiri"
                 >
                   <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
                   <span>{property.project.name}</span>

@@ -159,18 +159,20 @@ export default function ContactPage() {
               {/* Card 1: Direct Phone */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col justify-between text-start relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-5 lg:px-3 lg:py-4 xl:p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shrink-0 group-hover:bg-gold-primary group-hover:text-bg-midnight transition-colors">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-xs text-text-muted block">الاتصال المباشر</span>
-                    <h4 className="text-base font-bold text-white font-el-messiri truncate">هاتف المبيعات</h4>
-                  </div>
+                <div className="w-full text-center mb-3">
+                  <span className="text-xs text-text-muted block mb-0.5">الاتصال المباشر</span>
+                  <h4 className="text-base font-bold text-white font-el-messiri">هاتف المبيعات</h4>
                 </div>
-                <p className="text-base text-text-secondary font-el-messiri tabular-nums mb-3.5" dir="ltr">+966 12 600 0000</p>
+                <div className="w-full flex items-center justify-center gap-1.5 mb-4 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shrink-0 group-hover:bg-gold-primary group-hover:text-bg-midnight transition-colors">
+                    <Phone className="w-3.5 h-3.5" />
+                  </div>
+                  <p className="text-sm lg:text-xs xl:text-sm 2xl:text-base text-text-secondary font-el-messiri tabular-nums truncate">
+                    <bdi dir="ltr">+966 12 600 0000</bdi>
+                  </p>
+                </div>
                 <a
                   href="tel:+966126000000"
                   className="w-full py-2 px-3 text-base font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 font-el-messiri cursor-pointer"
@@ -183,18 +185,20 @@ export default function ContactPage() {
               {/* Card 2: WhatsApp */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col justify-between text-start relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-5 lg:px-3 lg:py-4 xl:p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-status-available/10 border border-status-available/30 flex items-center justify-center text-status-available shrink-0 group-hover:bg-status-available group-hover:text-white transition-colors">
-                    <MessageCircle className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-xs text-text-muted block">خدمة فورية</span>
-                    <h4 className="text-base font-bold text-white font-el-messiri truncate">واتساب المستشارين</h4>
-                  </div>
+                <div className="w-full text-center mb-3">
+                  <span className="text-xs text-text-muted block mb-0.5">خدمة فورية</span>
+                  <h4 className="text-base font-bold text-white font-el-messiri">واتساب المستشارين</h4>
                 </div>
-                <p className="text-base text-text-secondary font-el-messiri tabular-nums mb-3.5" dir="ltr">+966 55 883 7846</p>
+                <div className="w-full flex items-center justify-center gap-1.5 mb-4 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-status-available/10 border border-status-available/30 flex items-center justify-center text-status-available shrink-0 group-hover:bg-status-available group-hover:text-white transition-colors">
+                    <MessageCircle className="w-3.5 h-3.5" />
+                  </div>
+                  <p className="text-sm lg:text-xs xl:text-sm 2xl:text-base text-text-secondary font-el-messiri tabular-nums truncate">
+                    <bdi dir="ltr">+966 55 883 7846</bdi>
+                  </p>
+                </div>
                 <a
                   href="https://wa.me/966558837846"
                   target="_blank"
@@ -209,18 +213,20 @@ export default function ContactPage() {
               {/* Card 3: Official Email */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col justify-between text-start relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-5 lg:px-3 lg:py-4 xl:p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shrink-0 group-hover:bg-gold-primary group-hover:text-bg-midnight transition-colors">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-xs text-text-muted block">المراسلات الرسمية</span>
-                    <h4 className="text-base font-bold text-white font-el-messiri truncate">البريد الإلكتروني</h4>
-                  </div>
+                <div className="w-full text-center mb-3">
+                  <span className="text-xs text-text-muted block mb-0.5">المراسلات الرسمية</span>
+                  <h4 className="text-base font-bold text-white font-el-messiri">البريد الإلكتروني</h4>
                 </div>
-                <p className="text-base text-text-secondary font-el-messiri mb-3.5 truncate" dir="ltr">info@alghrbiagolden.com</p>
+                <div className="w-full flex items-center justify-center gap-1.5 mb-4 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shrink-0 group-hover:bg-gold-primary group-hover:text-bg-midnight transition-colors">
+                    <Mail className="w-3.5 h-3.5" />
+                  </div>
+                  <p className="text-sm lg:text-xs xl:text-sm 2xl:text-base text-text-secondary font-el-messiri truncate">
+                    <bdi dir="ltr">info@alghrbiagolden.com</bdi>
+                  </p>
+                </div>
                 <a
                   href="mailto:info@alghrbiagolden.com"
                   className="w-full py-2 px-3 text-base font-bold btn-premium-glass rounded-xl flex items-center justify-center gap-1.5 font-el-messiri cursor-pointer"
@@ -233,18 +239,20 @@ export default function ContactPage() {
               {/* Card 4: Main Office */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col justify-between text-start relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-5 lg:px-3 lg:py-4 xl:p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shrink-0 group-hover:bg-gold-primary group-hover:text-bg-midnight transition-colors">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-xs text-text-muted block">مقر الإدارة العامة</span>
-                    <h4 className="text-base font-bold text-white font-el-messiri truncate">المركز الرئيسي</h4>
-                  </div>
+                <div className="w-full text-center mb-3">
+                  <span className="text-xs text-text-muted block mb-0.5">مقر الإدارة العامة</span>
+                  <h4 className="text-base font-bold text-white font-el-messiri">المركز الرئيسي</h4>
                 </div>
-                <p className="text-base text-text-secondary mb-3.5 truncate">طريق الملك عبد العزيز، جدة</p>
+                <div className="w-full flex items-center justify-center gap-1.5 mb-4 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shrink-0 group-hover:bg-gold-primary group-hover:text-bg-midnight transition-colors">
+                    <MapPin className="w-3.5 h-3.5" />
+                  </div>
+                  <p className="text-sm lg:text-xs xl:text-sm 2xl:text-base text-text-secondary font-el-messiri truncate">
+                    طريق الملك عبد العزيز، جدة
+                  </p>
+                </div>
                 <a
                   href="https://maps.google.com/?q=Al+Ghrbia+Golden+Jeddah"
                   target="_blank"

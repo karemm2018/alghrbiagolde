@@ -166,7 +166,7 @@ export default function AboutPage() {
           >
             <Link
               href="/properties"
-              className="w-full h-10 sm:h-11 px-2.5 sm:px-6 text-xs sm:text-base font-bold btn-premium-gold flex items-center justify-center gap-1.5 sm:gap-2 rounded-full cursor-pointer hover:scale-[1.03] transition-all duration-300 shadow-[0_8px_24px_rgba(201,169,110,0.28),inset_0_1.5px_1px_rgba(255,255,255,0.5)] whitespace-nowrap"
+              className="w-full h-10 sm:h-11 px-2 sm:px-6 text-sm sm:text-base font-bold btn-premium-gold flex items-center justify-center gap-1 sm:gap-2 rounded-full cursor-pointer hover:scale-[1.03] transition-all duration-300 shadow-[0_8px_24px_rgba(201,169,110,0.28),inset_0_1.5px_1px_rgba(255,255,255,0.5)] whitespace-nowrap"
             >
               <Building2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-bg-midnight shrink-0" />
               <span>تصفح العقارات</span>
@@ -174,7 +174,7 @@ export default function AboutPage() {
             
             <Link
               href="/projects"
-              className="w-full h-10 sm:h-11 px-2.5 sm:px-6 text-xs sm:text-base font-bold btn-premium-glass flex items-center justify-center gap-1.5 sm:gap-2 rounded-full cursor-pointer hover:scale-[1.03] transition-all duration-300 shadow-[0_8px_24px_rgba(6,13,26,0.45),inset_0_1px_1px_rgba(255,255,255,0.28)] whitespace-nowrap"
+              className="w-full h-10 sm:h-11 px-2 sm:px-6 text-sm sm:text-base font-bold btn-premium-glass flex items-center justify-center gap-1 sm:gap-2 rounded-full cursor-pointer hover:scale-[1.03] transition-all duration-300 shadow-[0_8px_24px_rgba(6,13,26,0.45),inset_0_1px_1px_rgba(255,255,255,0.28)] whitespace-nowrap"
             >
               <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-light shrink-0" />
               <span>مشاريعنا العقارية</span>

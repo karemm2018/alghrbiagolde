@@ -168,7 +168,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
           <button 
             type="button"
             onClick={openInquiry}
-            className="py-2.5 px-6 text-xs font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri transition-transform active:scale-95"
+            className="py-2.5 px-6 text-sm font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri transition-transform active:scale-95"
           >
             <span>طلب معاينة خاصة</span>
           </button>
@@ -177,7 +177,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
             href={`https://wa.me/9665xxxxxxxx?text=${encodeURIComponent(`السلام عليكم، أريد الاستفسار عن الوحدة العقارية: ${property.title}`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="py-2.5 px-4 text-xs font-bold bg-gold-primary/10 text-gold-light border border-gold-primary/25 rounded-xl hover:bg-gold-primary hover:text-bg-midnight transition-all duration-300 flex items-center justify-center gap-1.5 font-el-messiri"
+            className="py-2.5 px-4 text-sm font-bold bg-gold-primary/10 text-gold-light border border-gold-primary/25 rounded-xl hover:bg-gold-primary hover:text-bg-midnight transition-all duration-300 flex items-center justify-center gap-1.5 font-el-messiri"
           >
             <MessageCircle className="w-4 h-4" />
             <span>واتساب</span>
@@ -185,7 +185,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
 
           <a 
             href="tel:+9665xxxxxxxx"
-            className="py-2.5 px-4 text-xs font-bold bg-white/[0.04] text-text-secondary border border-white/10 rounded-xl hover:bg-white/[0.08] hover:text-white transition-all duration-300 flex items-center justify-center gap-1.5 font-el-messiri"
+            className="py-2.5 px-4 text-sm font-bold bg-white/[0.04] text-text-secondary border border-white/10 rounded-xl hover:bg-white/[0.08] hover:text-white transition-all duration-300 flex items-center justify-center gap-1.5 font-el-messiri"
           >
             <Phone className="w-4 h-4" />
             <span>اتصال</span>
@@ -193,7 +193,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
 
           <Link 
             href={`/property/${property.slug}`}
-            className="ms-auto py-2 px-3 text-xs font-bold text-text-muted hover:text-gold-primary transition-colors flex items-center gap-1"
+            className="ms-auto py-2 px-3 text-sm font-bold text-text-muted hover:text-gold-primary transition-colors flex items-center gap-1"
           >
             <span>عرض التفاصيل</span>
             <ChevronLeft className="w-4 h-4" />
@@ -746,7 +746,7 @@ export default function PropertiesPage() {
                               key={amenity}
                               type="button"
                               onClick={() => handleToggleAmenity(amenity)}
-                              className={`px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all duration-300 flex items-center gap-1.5 ${
+                              className={`px-3 py-1.5 rounded-xl border text-sm font-semibold cursor-pointer transition-all duration-300 flex items-center gap-1.5 ${
  isSelected 
  ? 'bg-gold-primary border-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
  : 'bg-white/5 border-white/10 text-text-secondary hover:border-gold-primary/40 hover:text-white'
@@ -772,7 +772,7 @@ export default function PropertiesPage() {
                 <button
                   type="button"
                   onClick={() => setShowAdvanced(!showAdvanced)}
-                  className={`px-4 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all duration-300 ${
+                  className={`px-4 py-2.5 rounded-xl border text-sm font-bold flex items-center gap-1.5 cursor-pointer transition-all duration-300 ${
  showAdvanced 
  ? 'bg-white/10 border-gold-primary/50 text-gold-primary' 
  : 'bg-white/5 border-white/10 text-text-secondary hover:border-gold-primary/40 hover:text-white'
@@ -787,7 +787,7 @@ export default function PropertiesPage() {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 text-red-400 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors duration-300"
+                    className="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 text-red-400 text-sm font-bold flex items-center gap-1.5 cursor-pointer transition-colors duration-300"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>إعادة تعيين ({activeFiltersCount})</span>
@@ -1053,7 +1053,7 @@ export default function PropertiesPage() {
                               <td className="py-3 px-5 text-center border-x border-border-gold/10 first:border-s-0 last:border-e-0">
                                 <Link
                                   href={`/property/${property.slug}`}
-                                  className="py-1.5 px-6 h-9 text-xs font-bold btn-premium-gold rounded-full inline-flex items-center justify-center font-el-messiri whitespace-nowrap text-center"
+                                  className="py-1.5 px-6 h-9 text-sm font-bold btn-premium-gold rounded-full inline-flex items-center justify-center font-el-messiri whitespace-nowrap text-center"
                                 >
                                   التفاصيل
                                 </Link>
@@ -1083,7 +1083,7 @@ export default function PropertiesPage() {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="py-3 px-8 text-xs font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 mx-auto cursor-pointer font-el-messiri active:scale-95 transition-transform"
+                className="py-3 px-8 text-sm font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 mx-auto cursor-pointer font-el-messiri active:scale-95 transition-transform"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>إعادة تعيين لوحة الفلاتر</span>

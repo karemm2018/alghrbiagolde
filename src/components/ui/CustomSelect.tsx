@@ -119,7 +119,7 @@ export default function CustomSelect({
                       onChange(opt.value);
                       setIsOpen(false);
                     }}
-                    className={`flex items-center justify-between px-4 py-3 text-xs sm:text-sm cursor-pointer transition-colors duration-200 ${
+                    className={`flex items-center justify-between px-4 py-3 text-sm cursor-pointer transition-colors duration-200 ${
  isSelected 
  ? 'bg-gold-primary/20 text-gold-light font-bold' 
  : 'text-text-secondary hover:bg-white/5 hover:text-white'

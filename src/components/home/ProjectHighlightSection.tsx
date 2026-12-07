@@ -103,14 +103,14 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
               target={project.brochureUrl ? "_blank" : undefined}
               rel={project.brochureUrl ? "noopener noreferrer" : undefined}
               download={!project.brochureUrl}
-              className="w-full py-2 px-4 h-10 text-xs font-bold btn-premium-gold flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri rounded-full"
+              className="w-full py-2 px-4 h-10 text-sm font-bold btn-premium-gold flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri rounded-full"
             >
               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>تحميل البروفايل (PDF)</span>
             </a>
             <Link
               href={`/projects/${project.slug}`}
-              className="w-full py-2 px-4 h-10 text-xs font-bold btn-premium-glass flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri rounded-full"
+              className="w-full py-2 px-4 h-10 text-sm font-bold btn-premium-glass flex items-center justify-center text-center gap-1.5 leading-tight cursor-pointer font-el-messiri rounded-full"
             >
               <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>استعرض المشروع</span>
@@ -192,7 +192,7 @@ function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; pr
             </a>
             <Link
               href={`/projects/${project.slug}`}
-              className="py-1.5 px-5 min-w-[6.25rem] h-9 text-xs font-bold btn-premium-gold flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri text-center whitespace-nowrap"
+              className="py-1.5 px-5 min-w-[6.25rem] h-9 text-sm font-bold btn-premium-gold flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri text-center whitespace-nowrap"
             >
               <span>استعرض</span>
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -263,7 +263,7 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
               <button
                 type="button"
                 onClick={() => setProjectsViewMode('grid')}
-                className={`px-4 py-2 rounded-md transition-all duration-300 cursor-pointer text-xs sm:text-sm font-semibold font-el-messiri min-h-[2.75rem] flex items-center ${
+                className={`px-4 py-2 rounded-md transition-all duration-300 cursor-pointer text-sm font-semibold font-el-messiri min-h-[2.75rem] flex items-center ${
  projectsViewMode === 'grid'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
  : 'text-text-muted hover:text-white'
@@ -274,7 +274,7 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
               <button
                 type="button"
                 onClick={() => setProjectsViewMode('table')}
-                className={`px-4 py-2 rounded-md transition-all duration-300 cursor-pointer text-xs sm:text-sm font-semibold font-el-messiri min-h-[2.75rem] flex items-center ${
+                className={`px-4 py-2 rounded-md transition-all duration-300 cursor-pointer text-sm font-semibold font-el-messiri min-h-[2.75rem] flex items-center ${
  projectsViewMode === 'table'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
  : 'text-text-muted hover:text-white'
@@ -346,7 +346,7 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
                         </a>
                         <Link
                           href={`/projects/${project.slug}`}
-                          className="py-1.5 px-6 h-9 text-xs font-bold btn-premium-gold rounded-full font-el-messiri whitespace-nowrap min-w-[8.5rem] flex items-center justify-center"
+                          className="py-1.5 px-6 h-9 text-sm font-bold btn-premium-gold rounded-full font-el-messiri whitespace-nowrap min-w-[8.5rem] flex items-center justify-center"
                         >
                           عرض كامل التفاصيل
                         </Link>
@@ -377,7 +377,7 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
         <div className="text-center mt-6">
           <Link
             href="/projects"
-            className="py-3.5 px-10 text-xs sm:text-sm font-bold btn-premium-gold inline-flex items-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem]"
+            className="py-3.5 px-10 text-sm font-bold btn-premium-gold inline-flex items-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem]"
           >
             <span>عرض جميع المشاريع العقارية</span>
             <ArrowLeft className="w-4 h-4 transition-transform duration-300 -translate-x-0.5 group-hover:-translate-x-1.5" />

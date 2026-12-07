@@ -137,7 +137,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
         <div className="flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-white/5 pt-5">
           <Link
             href={`/properties?project=${project.slug}`}
-            className="w-full sm:w-auto py-2.5 px-6 text-xs font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-gold-primary/40 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
+            className="w-full sm:w-auto py-2.5 px-6 text-sm font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-gold-primary/40 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
           >
             <span>استعراض وحدات المشروع</span>
             <ChevronLeft className="w-3.5 h-3.5" />
@@ -148,7 +148,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
             target={project.brochureUrl ? "_blank" : undefined}
             rel={project.brochureUrl ? "noopener noreferrer" : undefined}
             download={!project.brochureUrl}
-            className="w-full sm:w-auto py-2.5 px-6 text-xs font-bold bg-gold-primary/10 hover:bg-gold-primary/20 text-gold-primary border border-gold-primary/25 hover:border-gold-primary/50 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
+            className="w-full sm:w-auto py-2.5 px-6 text-sm font-bold bg-gold-primary/10 hover:bg-gold-primary/20 text-gold-primary border border-gold-primary/25 hover:border-gold-primary/50 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
           >
             <Download className="w-3.5 h-3.5" />
             <span>تحميل البروفايل PDF</span>
@@ -158,7 +158,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto py-2.5 px-6 text-xs font-bold bg-gold-primary/10 hover:bg-gold-primary/20 text-gold-light border border-gold-primary/20 hover:border-gold-primary/40 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
+            className="w-full sm:w-auto py-2.5 px-6 text-sm font-bold bg-gold-primary/10 hover:bg-gold-primary/20 text-gold-light border border-gold-primary/20 hover:border-gold-primary/40 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>استفسار واتساب</span>
@@ -167,7 +167,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
           <button
             type="button"
             onClick={openInquiry}
-            className="w-full sm:w-auto py-2.5 px-6 text-xs font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98"
+            className="w-full sm:w-auto py-2.5 px-6 text-sm font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98"
           >
             <Phone className="w-3.5 h-3.5" />
             <span>طلب تفاصيل المشروع</span>
@@ -276,7 +276,7 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
               </a>
               <Link
                 href={`/projects/${project.slug}`}
-                className="py-1.5 px-5 min-w-[5.75rem] h-9 text-xs font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md inline-flex items-center justify-center whitespace-nowrap"
+                className="py-1.5 px-5 min-w-[5.75rem] h-9 text-sm font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md inline-flex items-center justify-center whitespace-nowrap"
               >
                 تفاصيل
               </Link>
@@ -678,7 +678,7 @@ export default function ProjectsPage() {
                 <button
                   type="button"
                   onClick={() => setShowAdvanced(!showAdvanced)}
-                  className={`px-4 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all duration-300 ${
+                  className={`px-4 py-2.5 rounded-xl border text-sm font-bold flex items-center gap-1.5 cursor-pointer transition-all duration-300 ${
  showAdvanced 
  ? 'bg-white/10 border-gold-primary/50 text-gold-primary' 
  : 'bg-white/5 border-white/10 text-text-secondary hover:border-gold-primary/40 hover:text-white'
@@ -693,7 +693,7 @@ export default function ProjectsPage() {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 text-red-400 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors duration-300"
+                    className="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 text-red-400 text-sm font-bold flex items-center gap-1.5 cursor-pointer transition-colors duration-300"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>إعادة تعيين ({activeFiltersCount})</span>
@@ -961,14 +961,14 @@ export default function ProjectsPage() {
                                 </a>
                                 <Link
                                   href={`/properties?project=${project.slug}`}
-                                  className="py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/10 text-xs font-bold transition-all text-center"
+                                  className="py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/10 text-sm font-bold transition-all text-center"
                                 >
                                   استعراض الوحدات
                                 </Link>
                                 <button
                                   type="button"
                                   onClick={openInquiry}
-                                  className="py-1.5 px-3 rounded-lg btn-premium-gold text-xs font-bold transition-all"
+                                  className="py-1.5 px-3 rounded-lg btn-premium-gold text-sm font-bold transition-all"
                                 >
                                   تفاصيل
                                 </button>
@@ -1000,7 +1000,7 @@ export default function ProjectsPage() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="py-2 px-6 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 text-xs font-bold transition-all"
+                  className="py-2 px-6 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 text-sm font-bold transition-all"
                 >
                   إعادة تعيين كافة الفلاتر
                 </button>

@@ -51,8 +51,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6 mb-14 text-start">
           {/* Column 1: Brand Identity & Official Licenses */}
           <div className="flex flex-col space-y-5 min-w-0">
-            <Link href="/" className="inline-flex items-center gap-3 w-fit group">
-              <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
+            <div className="inline-flex items-center gap-3 w-fit group">
+              <Link
+                href="/"
+                aria-label="الغربية الذهبية - الرئيسية"
+                className="relative w-12 h-12 flex items-center justify-center shrink-0"
+              >
                 <Image
                   src="/logo-new.webp"
                   alt="الغربية الذهبية"
@@ -60,16 +64,19 @@ export default function Footer() {
                   height={48}
                   className="object-contain"
                 />
-              </div>
+              </Link>
               <div>
-                <h4 className="text-xl font-bold text-white group-hover:text-gold-light transition-colors leading-tight font-el-messiri">
+                <Link
+                  href="/"
+                  className="block text-xl font-bold text-white group-hover:text-gold-light transition-colors leading-tight font-el-messiri"
+                >
                   الغربية الذهبية
-                </h4>
+                </Link>
                 <p className="text-xs text-gold-primary/85 tracking-[0.22em] font-serif uppercase font-medium mt-0.5">
                   GOLDEN WESTERN
                 </p>
               </div>
-            </Link>
+            </div>
 
             <p className="text-base text-slate-300 leading-relaxed font-el-messiri text-start">
               نطوّر مجمعات سكنية وفللاً فاخرة في المملكة بمعايير معمارية راقية تليق بتطلعاتكم.
@@ -287,8 +294,8 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Footer Bottom Copyright Bar */}
-      <div className="w-full relative z-10 border-t border-white/[0.06] bg-[#040913]/95 backdrop-blur-md pt-7 pb-[clamp(4.5rem,8dvh,6rem)]">
+      {/* Footer Bottom Copyright Bar — clears elevated mobile/tablet FloatingContact FABs (5.75rem–9rem) */}
+      <div className="w-full relative z-10 border-t border-white/[0.06] bg-[#040913]/95 backdrop-blur-md pt-7 pb-[9.5rem] sm:pb-[10rem] lg:pb-[clamp(4.5rem,8dvh,6rem)]">
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center text-slate-300 text-base">
           <p className="font-el-messiri tabular-nums" dir="ltr">
             &copy; {new Date().getFullYear()} GOLDEN WESTERN. All Rights Reserved.

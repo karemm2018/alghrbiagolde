@@ -23,7 +23,7 @@ export default function FloorPlansSection({ plans, title, name }: Props) {
               <div className="relative aspect-[3/4] bg-white">
                 <Image src={url} alt={`مخطط ${name} ${index + 1}`} fill sizes={plans.length > 1 ? '(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 400px' : '(max-width: 768px) 100vw, 768px'} className="object-contain p-3" />
               </div>
-              <figcaption className="flex min-h-12 items-center justify-between gap-3 bg-[#0B1A30] px-4 py-3 text-xs text-gold-light group-hover:text-white">
+              <figcaption className="flex min-h-12 items-center justify-between gap-3 bg-[#0B1A30] px-4 py-3 text-sm text-gold-light group-hover:text-white">
                 <span>مخطط {index + 1}</span>
                 <span className="flex items-center gap-2">عرض بالحجم الكامل <ExternalLink className="h-4 w-4" aria-hidden="true" /></span>
               </figcaption>

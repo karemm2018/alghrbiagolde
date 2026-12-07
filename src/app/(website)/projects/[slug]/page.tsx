@@ -105,7 +105,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         
         {/* 1. Breadcrumbs */}
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-text-muted justify-start">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-text-muted justify-start">
             <li>
               <Link href="/" className="hover:text-gold-primary transition-colors">الرئيسية</Link>
             </li>
@@ -146,7 +146,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               target={project.brochureUrl ? "_blank" : undefined}
               rel={project.brochureUrl ? "noopener noreferrer" : undefined}
               download={!project.brochureUrl}
-              className="py-3 px-6 text-xs font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri"
+              className="py-3 px-6 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri"
             >
               <Download className="w-4 h-4" />
               <span>تحميل البروفايل (PDF)</span>
@@ -311,7 +311,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             
             <Link
               href={`/properties?project=${project.slug}`}
-              className="px-5 py-2.5 text-xs font-bold bg-white/5 hover:bg-gold-primary/10 text-white hover:text-gold-light border border-white/10 hover:border-gold-primary/30 rounded-xl transition-all text-center self-start sm:self-center"
+              className="px-5 py-2.5 text-sm font-bold bg-white/5 hover:bg-gold-primary/10 text-white hover:text-gold-light border border-white/10 hover:border-gold-primary/30 rounded-xl transition-all text-center self-start sm:self-center"
             >
               عرض كافة الوحدات
             </Link>

@@ -245,7 +245,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
 
             <Link
               href={`/property/${property.slug}`}
-              className="py-1.5 px-6 sm:px-9 h-9 sm:h-10 text-xs sm:text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 group/btn cursor-pointer font-el-messiri shrink-0 whitespace-nowrap rounded-full shadow-md"
+              className="py-1.5 px-6 sm:px-9 h-9 sm:h-10 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 group/btn cursor-pointer font-el-messiri shrink-0 whitespace-nowrap rounded-full shadow-md"
             >
               <span>عرض كامل التفاصيل</span>
               <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover/btn:-translate-x-1 shrink-0" />
@@ -319,7 +319,7 @@ function SimplifiedPropertyCard({ property, preloadMedia }: { property: Property
 
           <Link
             href={`/property/${property.slug}`}
-            className="py-1.5 px-6 min-w-[6.75rem] h-9 text-xs font-bold btn-premium-gold flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri whitespace-nowrap"
+            className="py-1.5 px-6 min-w-[6.75rem] h-9 text-sm font-bold btn-premium-gold flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri whitespace-nowrap"
           >
             <span>عرض</span>
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -398,7 +398,7 @@ export default function PropertyListingsSection({
               type="button"
               aria-pressed={selectedType === tab.id}
               aria-controls="property-results"
-              className={`${index < 3 ? 'col-span-2' : 'col-span-3'} min-w-0 py-2.5 px-2 sm:px-6 rounded-xl sm:rounded-full text-center text-xs sm:text-sm leading-relaxed font-bold transition-all duration-200 border cursor-pointer min-h-[2.5rem] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-primary ${
+              className={`${index < 3 ? 'col-span-2' : 'col-span-3'} min-w-0 py-2.5 px-1.5 sm:px-6 rounded-xl sm:rounded-full text-center text-sm leading-snug font-bold transition-all duration-200 border cursor-pointer min-h-[2.5rem] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-primary ${
  selectedType === tab.id
  ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-lg shadow-gold-primary/10'
  : 'bg-bg-royal/40 hover:bg-bg-royal/70 text-text-secondary border-border-gold/20 hover:border-gold-primary hover:text-white'
@@ -429,7 +429,7 @@ export default function PropertyListingsSection({
                 aria-expanded={showLocalFilters}
                 aria-controls="property-local-filters"
                 onClick={() => setShowLocalFilters(open => !open)}
-                className={`w-full md:w-auto flex items-center justify-center gap-2 py-2 px-4 rounded-xl border transition-all duration-300 cursor-pointer min-h-[2.5rem] text-xs sm:text-sm font-bold font-el-messiri ${
+                className={`w-full md:w-auto flex items-center justify-center gap-2 py-2 px-4 rounded-xl border transition-all duration-300 cursor-pointer min-h-[2.5rem] text-sm font-bold font-el-messiri ${
  showLocalFilters
  ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-lg shadow-gold-primary/20'
  : 'bg-bg-royal/30 text-gold-primary border border-border-gold/25 hover:border-gold-primary hover:bg-gold-primary/10'
@@ -449,7 +449,7 @@ export default function PropertyListingsSection({
                   aria-pressed={propertiesViewMode === 'grid'}
                   aria-controls="property-results"
                   onClick={() => setPropertiesViewMode('grid')}
-                  className={`px-3 py-1.5 rounded-lg transition-colors duration-200 cursor-pointer whitespace-nowrap text-xs sm:text-sm font-bold font-el-messiri min-h-[2.25rem] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-primary ${
+                  className={`px-3 py-1.5 rounded-lg transition-colors duration-200 cursor-pointer whitespace-nowrap text-sm font-bold font-el-messiri min-h-[2.25rem] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-primary ${
  propertiesViewMode === 'grid'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/15'
  : 'text-text-muted hover:text-white'
@@ -462,7 +462,7 @@ export default function PropertyListingsSection({
                   aria-pressed={propertiesViewMode === 'table'}
                   aria-controls="property-results"
                   onClick={() => setPropertiesViewMode('table')}
-                  className={`px-3 py-1.5 rounded-lg transition-colors duration-200 cursor-pointer whitespace-nowrap text-xs sm:text-sm font-bold font-el-messiri min-h-[2.25rem] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-primary ${
+                  className={`px-3 py-1.5 rounded-lg transition-colors duration-200 cursor-pointer whitespace-nowrap text-sm font-bold font-el-messiri min-h-[2.25rem] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-primary ${
  propertiesViewMode === 'table'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/15'
  : 'text-text-muted hover:text-white'
@@ -480,7 +480,7 @@ export default function PropertyListingsSection({
           <div className="p-5 sm:p-7 bg-white/10 backdrop-blur-xl border border-border-gold/30 rounded-3xl shadow-2xl flex flex-col gap-4">
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
               <div className="space-y-1.5 text-start">
-                <label htmlFor="local-filter-city" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                <label htmlFor="local-filter-city" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                   <MapPin className="w-3.5 h-3.5 text-gold-primary" /> المدينة
                 </label>
                 <CustomSelect
@@ -493,7 +493,7 @@ export default function PropertyListingsSection({
               </div>
 
               <div className="space-y-1.5 text-start">
-                <label htmlFor="local-filter-type" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                <label htmlFor="local-filter-type" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                   <Building className="w-3.5 h-3.5 text-gold-primary" /> نوع العقار
                 </label>
                 <CustomSelect
@@ -506,7 +506,7 @@ export default function PropertyListingsSection({
               </div>
 
               <div className="space-y-1.5 text-start">
-                <label htmlFor="local-filter-rooms" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                <label htmlFor="local-filter-rooms" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                   <Layers className="w-3.5 h-3.5 text-gold-primary" /> عدد الغرف
                 </label>
                 <CustomSelect
@@ -519,7 +519,7 @@ export default function PropertyListingsSection({
               </div>
 
               <div className="space-y-1.5 text-start">
-                <label htmlFor="local-filter-price" className="text-xs font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
+                <label htmlFor="local-filter-price" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
                   <DollarSign className="w-3.5 h-3.5 text-gold-primary" /> السعر الأقصى
                 </label>
                 <CustomSelect
@@ -542,7 +542,7 @@ export default function PropertyListingsSection({
                     setSelectedRooms('all');
                     setMaxPrice('all');
                   }}
-                  className="text-xs text-text-muted hover:text-white transition-colors duration-200 underline cursor-pointer font-el-messiri min-h-[2.75rem] px-2 flex items-center"
+                  className="text-sm text-text-muted hover:text-white transition-colors duration-200 underline cursor-pointer font-el-messiri min-h-[2.75rem] px-2 flex items-center"
                 >
                   إعادة تعيين الفلاتر
                 </button>
@@ -602,7 +602,7 @@ export default function PropertyListingsSection({
                             <PriceDisplay amount={property.pricing.price} />
                           </td>
                           <td className="py-3 px-5 text-center border-x border-border-gold/10">
-                            <Link href={`/property/${property.slug}`} className="py-1.5 px-6 h-9 text-xs font-bold btn-premium-gold rounded-full font-el-messiri whitespace-nowrap min-w-[8.5rem] flex items-center justify-center">
+                            <Link href={`/property/${property.slug}`} className="py-1.5 px-6 h-9 text-sm font-bold btn-premium-gold rounded-full font-el-messiri whitespace-nowrap min-w-[8.5rem] flex items-center justify-center">
                               عرض كامل التفاصيل
                             </Link>
                           </td>
@@ -641,7 +641,7 @@ export default function PropertyListingsSection({
             <div className="text-center mt-6">
               <Link
                 href="/properties"
-                className="py-3.5 px-10 text-xs sm:text-sm font-bold btn-premium-gold inline-flex items-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem]"
+                className="py-3.5 px-10 text-sm font-bold btn-premium-gold inline-flex items-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem]"
               >
                 <span>عرض جميع الوحدات العقارية</span>
                 <ArrowLeft className="w-4 h-4 transition-transform duration-300 -translate-x-0.5 group-hover:-translate-x-1.5" />
@@ -654,7 +654,7 @@ export default function PropertyListingsSection({
             <p className="text-sm font-semibold text-text-secondary">عذراً، لم نجد أي عروض تطابق فلاتر البحث الحالية.</p>
             <button
               type="button"
-              className="mt-4 text-xs font-bold text-gold-primary underline hover:text-gold-light cursor-pointer min-h-[2.75rem] px-4"
+              className="mt-4 text-sm font-bold text-gold-primary underline hover:text-gold-light cursor-pointer min-h-[2.75rem] px-4"
               onClick={() => {
                 setSelectedCity('all');
                 setSelectedType('all');
