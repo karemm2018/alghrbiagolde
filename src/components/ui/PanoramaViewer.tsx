@@ -229,7 +229,7 @@ export default function PanoramaViewer({
   return (
     <div 
       ref={containerRef}
-      className={`relative w-full overflow-hidden bg-bg-midnight rounded-3xl border border-border-gold/30 shadow-2xl cursor-grab active:cursor-grabbing ${heightClass}`}
+      className={`relative w-full overflow-hidden bg-bg-midnight rounded-2xl border border-border-gold/30 shadow-2xl cursor-grab active:cursor-grabbing ${heightClass}`}
       onMouseDown={onMouseDown}
       onMouseMove={onMouseMove}
       onMouseUp={onMouseUpOrLeave}

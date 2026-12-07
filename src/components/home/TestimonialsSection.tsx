@@ -112,7 +112,7 @@ export default function TestimonialsSection() {
             آراء عملائنا
           </motion.span>
           <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-text-primary liquid-gold-heading leading-tight font-el-messiri">
-            تجارب حقيقية لشركاء النجاح
+            تجارب عملائنا
           </motion.h2>
         </motion.div>
 
@@ -120,7 +120,7 @@ export default function TestimonialsSection() {
           <motion.div
             whileHover={shouldReduceMotion ? {} : { scale: 1.01, y: -4 }}
             transition={{ type: "spring", stiffness: 400, damping: 22 }}
-            className="relative bg-bg-royal/45 backdrop-blur-2xl border border-gold-primary/30 rounded-[2.5rem] p-8 sm:p-12 md:p-16 shadow-[0_45px_90px_rgba(0,0,0,0.55)] hover:shadow-[0_55px_100px_rgba(201,169,110,0.15)] transition-all duration-500 overflow-hidden text-center min-h-[23.75rem] sm:min-h-[21.25rem] flex flex-col justify-between cursor-pointer"
+            className="relative bg-bg-royal/45 backdrop-blur-2xl border border-gold-primary/30 rounded-2xl p-8 sm:p-12 md:p-16 shadow-[0_45px_90px_rgba(0,0,0,0.55)] hover:shadow-[0_55px_100px_rgba(201,169,110,0.15)] transition-all duration-500 overflow-hidden text-center min-h-[23.75rem] sm:min-h-[21.25rem] flex flex-col justify-between cursor-pointer"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}

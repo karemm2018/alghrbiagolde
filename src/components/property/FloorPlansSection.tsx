@@ -11,7 +11,7 @@ export default function FloorPlansSection({ plans, title, name }: Props) {
   if (!plans.length) return null;
 
   return (
-    <section className="rounded-3xl border border-gold-primary/35 bg-[#0E203D]/50 p-4 shadow-2xl sm:p-8">
+    <section className="rounded-2xl border border-gold-primary/35 bg-[#0E203D]/50 p-4 shadow-2xl sm:p-8">
       <h2 className="mb-6 flex items-center gap-2 font-el-messiri pf-type-h3 font-bold text-white">
         <Layers className="h-5 w-5 shrink-0 text-gold-primary" aria-hidden="true" />
         {title}

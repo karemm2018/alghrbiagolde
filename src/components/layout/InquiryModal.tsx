@@ -77,7 +77,7 @@ export default function InquiryModal() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-3xl max-h-[85dvh] overflow-y-auto bg-white/95 backdrop-blur-3xl border border-gold-primary/30 shadow-[0_40px_80px_rgba(201,169,110,0.15)] rounded-3xl p-6 sm:p-8 text-start transform transition-all duration-500"
+            className="relative w-full max-w-3xl max-h-[85dvh] overflow-y-auto bg-white/95 backdrop-blur-3xl border border-gold-primary/30 shadow-[0_40px_80px_rgba(201,169,110,0.15)] rounded-2xl p-6 sm:p-8 text-start transform transition-all duration-500"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Ambient Background Glows */}
@@ -188,7 +188,7 @@ export default function InquiryModal() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 bg-white rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-4"
+                  className="absolute inset-0 bg-white rounded-2xl p-8 flex flex-col items-center justify-center text-center space-y-4"
                 >
                   <div className="w-16 h-16 rounded-full bg-gold-primary/10 border border-gold-primary flex items-center justify-center">
                     <CheckCircle className="w-8 h-8 text-gold-primary" />

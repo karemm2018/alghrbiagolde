@@ -122,7 +122,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
     topFeatures.length === 1 ? 'grid-cols-1' : topFeatures.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
 
   return (
-    <div className="group relative w-full bg-bg-navy/40 backdrop-blur-xl rounded-3xl overflow-hidden border border-gold-primary/40 shadow-[0_16px_48px_rgba(0,0,0,0.4)] hover:border-gold-primary/75 transition-all duration-500 mb-8 sm:mb-12">
+    <div className="group relative w-full bg-bg-navy/40 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/40 shadow-[0_16px_48px_rgba(0,0,0,0.4)] hover:border-gold-primary/75 transition-all duration-500 mb-8 sm:mb-12">
       <div className="absolute top-0 start-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
@@ -417,7 +417,7 @@ export default function PropertyListingsSection({
           <div className="w-full md:w-auto text-center md:text-start">
             <span className="block text-xs font-semibold text-gold-primary uppercase">قائمتنا المحدثة</span>
             <h2 className="pf-type-h2 font-bold text-text-primary mt-1 font-el-messiri">
-              تصفح آخر العروض والفرص الحالية
+              آخر العروض
             </h2>
           </div>
           <div className="w-full md:w-auto text-xs sm:text-sm text-text-muted">
@@ -477,7 +477,7 @@ export default function PropertyListingsSection({
 
         {/* Local Filter Card */}
         <div id="property-local-filters" hidden={!showLocalFilters} className="w-full mb-8 relative z-30">
-          <div className="p-6 bg-white/10 backdrop-blur-xl border border-border-gold/30 rounded-3xl shadow-2xl flex flex-col gap-4">
+          <div className="p-6 bg-white/10 backdrop-blur-xl border border-border-gold/30 rounded-2xl shadow-2xl flex flex-col gap-4">
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
               <div className="space-y-2 text-start">
                 <label htmlFor="local-filter-city" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">

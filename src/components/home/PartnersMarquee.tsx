@@ -39,7 +39,7 @@ export default function PartnersMarquee() {
             شركاء النجاح
           </motion.span>
           <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri">
-            نعتز بثقتهم لبناء مستقبل واعد
+            شركاؤنا في النجاح
           </motion.h2>
 
           <motion.div variants={fadeUpVariants} className="mt-6 flex items-center justify-center gap-2">
@@ -58,7 +58,7 @@ export default function PartnersMarquee() {
               <div
                 key={`${partner.id}-marquee-${idx}`}
                 dir="rtl"
-                className="group relative flex items-center justify-center p-6 bg-white border border-gold-primary/30 hover:border-gold-primary/60 rounded-3xl w-[9.375rem] sm:w-[11.25rem] md:w-[13.75rem] h-[5.625rem] sm:h-[6.875rem] md:h-[8.125rem] transition-all duration-300 cursor-pointer overflow-hidden shrink-0 shadow-[0_8px_20px_rgba(201,169,110,0.05)] hover:shadow-[0_12px_28px_rgba(201,169,110,0.12)] hover:-translate-y-1"
+                className="group relative flex items-center justify-center p-6 bg-white border border-gold-primary/30 hover:border-gold-primary/60 rounded-2xl w-[9.375rem] sm:w-[11.25rem] md:w-[13.75rem] h-[5.625rem] sm:h-[6.875rem] md:h-[8.125rem] transition-all duration-300 cursor-pointer overflow-hidden shrink-0 shadow-[0_8px_20px_rgba(201,169,110,0.05)] hover:shadow-[0_12px_28px_rgba(201,169,110,0.12)] hover:-translate-y-1"
               >
                 <div className="relative w-full h-full flex items-center justify-center">
                   {preloadMedia && (

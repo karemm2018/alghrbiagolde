@@ -64,10 +64,10 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
             وجهاتنا الرئيسية
           </motion.span>
           <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-text-primary mb-3 liquid-gold-heading">
-            اختر وجهتك المفضلة في المملكة
+            اختر وجهتك المفضلة
           </motion.h2>
           <motion.p variants={fadeUpVariants} className="pf-type-caption text-text-secondary max-w-[24rem] mx-auto">
-            نساعدك على امتلاك منزل أحلامك في أرقى أحياء المدن الرئيسية
+            أرقى الأحياء السكنية في جدة والرياض ومكة
           </motion.p>
         </motion.div>
 

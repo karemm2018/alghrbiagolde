@@ -64,7 +64,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
       whileInView={{ opacity: 1, y: 0 }}
       viewport={SECTION_VIEWPORT}
       transition={{ duration: 1.0, ease: LUXURY_EASE }}
-      className="group flex flex-col lg:flex-row bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50"
+      className="group flex flex-col lg:flex-row bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50"
     >
       {/* Image Block */}
       <div className="relative w-full lg:w-[35%] aspect-[16/10] lg:aspect-auto min-h-[15rem] overflow-hidden bg-bg-deep">
@@ -116,19 +116,19 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
           {/* Specifications Grid (2x2 on narrow mobile, 4 columns on sm+) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5 mb-6 text-sm text-text-secondary text-center">
             <div className="flex flex-col items-center justify-center gap-1 min-w-0">
-              <span className="text-sm text-text-muted">المنطقة</span>
+              <span className="text-xs text-text-muted">المنطقة</span>
               <span className="font-bold text-white text-base truncate">{project.location.district}</span>
             </div>
             <div className="flex flex-col items-center justify-center gap-1 border-s border-white/5 min-w-0">
-              <span className="text-sm text-text-muted">إجمالي الوحدات</span>
+              <span className="text-xs text-text-muted">إجمالي الوحدات</span>
               <span className="font-bold text-white text-base">{project.specs.totalUnits} شقة</span>
             </div>
             <div className="flex flex-col items-center justify-center gap-1 border-s border-white/5 min-w-0">
-              <span className="text-sm text-text-muted">الوحدات المتاحة</span>
+              <span className="text-xs text-text-muted">الوحدات المتاحة</span>
               <span className="font-bold text-gold-light text-base">{project.specs.availableUnits} شقة</span>
             </div>
             <div className="flex flex-col items-center justify-center gap-1 border-s border-white/5 min-w-0">
-              <span className="text-sm text-text-muted">تاريخ التسليم</span>
+              <span className="text-xs text-text-muted">تاريخ التسليم</span>
               <span className="font-bold text-white text-base">{project.specs.completionDate}</span>
             </div>
           </div>
@@ -204,7 +204,7 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={SECTION_VIEWPORT}
       transition={{ duration: 1.0, ease: LUXURY_EASE }}
-      className="group relative bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50 flex flex-col h-full text-start"
+      className="group relative bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50 flex flex-col h-full text-start"
     >
       {/* Image Block */}
       <div className="relative aspect-[16/10] rounded-t-3xl overflow-hidden bg-bg-deep shrink-0">
@@ -244,11 +244,11 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
 
           <div className="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 text-sm text-text-secondary text-center">
             <div className="flex flex-col gap-1 min-w-0">
-              <span className="text-sm text-text-muted">تاريخ التسليم</span>
+              <span className="text-xs text-text-muted">تاريخ التسليم</span>
               <span className="font-bold text-white text-base">{project.specs.completionDate}</span>
             </div>
             <div className="flex flex-col gap-1 flex-1 min-w-0 border-s border-white/5">
-              <span className="text-sm text-text-muted">الوحدات المتاحة</span>
+              <span className="text-xs text-text-muted">الوحدات المتاحة</span>
               <span className="font-bold text-gold-light text-base">{project.specs.availableUnits} من {project.specs.totalUnits}</span>
             </div>
           </div>
@@ -258,7 +258,7 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
         <div>
           <div className="border-t border-white/5 pt-4 flex items-center justify-between gap-2 min-w-0">
             <div className="text-start min-w-0">
-              <span className="text-sm text-text-muted block">تبدأ الأسعار من</span>
+              <span className="text-xs text-text-muted block">تبدأ الأسعار من</span>
               <span className="text-base font-bold text-gold-primary font-el-messiri whitespace-nowrap">
                 <PriceDisplay amount={project.priceRange.min} />
               </span>
@@ -526,17 +526,17 @@ export default function ProjectsPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="pf-type-h1 font-bold text-white font-el-messiri mb-6 drop-shadow-xl text-center"
+            className="pf-type-h1 font-bold text-white font-el-messiri mb-4 drop-shadow-xl text-center"
           >
-            اكتشف <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient">مشاريعنا المعمارية الفاخرة</span>
+            مشاريعنا <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient">المعمارية الفاخرة</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base text-text-secondary leading-relaxed mb-8 max-w-[28rem] drop-shadow-md text-center"
+            className="text-sm sm:text-base text-text-secondary leading-relaxed mb-6 max-w-[24rem] sm:max-w-[28rem] drop-shadow-md text-center"
           >
-            نصنع مجتمعات سكنية متكاملة تواكب تطلعاتكم، ونقدم رؤية هندسية مبتكرة تجمع الأصالة بالحداثة في مواقع استراتيجية متميزة.
+            مجتمعات سكنية متكاملة بتصاميم عصرية ومواقع استراتيجية.
           </motion.p>
 
           {/* Call To Actions */}
@@ -544,23 +544,23 @@ export default function ProjectsPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md sm:max-w-none px-4 sm:px-0"
+            className="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-[23rem] sm:max-w-none"
           >
             <button
               type="button"
               onClick={openInquiry}
-              className="w-full sm:w-auto py-4 px-8 text-base font-bold btn-premium-gold rounded-full flex items-center justify-center gap-2 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-lg shadow-gold-primary/10"
+              className="w-full sm:w-auto h-11 px-3 sm:px-6 text-sm sm:text-base font-bold btn-premium-gold rounded-full flex items-center justify-center gap-1 sm:gap-2 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-lg shadow-gold-primary/10 whitespace-nowrap"
             >
-              <Calendar className="w-4 h-4 shrink-0" />
-              <span>تواصل معنا للاستفسار</span>
+              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>تواصل للاستفسار</span>
             </button>
 
             <Link
               href="/properties"
-              className="w-full sm:w-auto py-4 px-8 text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-primary/50 rounded-full flex items-center justify-center gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center"
+              className="w-full sm:w-auto h-11 px-3 sm:px-6 text-sm sm:text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-primary/50 rounded-full flex items-center justify-center gap-1 sm:gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center whitespace-nowrap"
             >
-              <Compass className="w-4 h-4 shrink-0 text-gold-primary" />
-              <span>تصفح الوحدات السكنية</span>
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-gold-primary" />
+              <span>تصفح الوحدات</span>
             </Link>
           </motion.div>
         </div>
@@ -574,7 +574,7 @@ export default function ProjectsPage() {
       <div id="projects-listings-section" className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto py-20 relative z-10">
 
         {/* Filter panel card */}
-        <section className="bg-bg-navy/35 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl mb-8 transition-all duration-300">
+        <section className="bg-bg-navy/35 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl mb-8 transition-all duration-300">
           <div className="flex flex-col gap-6">
             
             {/* Primary filter row */}
@@ -991,7 +991,7 @@ export default function ProjectsPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
-                className="text-center py-20 bg-bg-navy/20 border border-white/5 rounded-3xl"
+                className="text-center py-20 bg-bg-navy/20 border border-white/5 rounded-2xl"
               >
                 <Building className="w-12 h-12 text-gold-primary/40 mx-auto mb-4" />
                 <h3 className="pf-type-h3 font-bold text-white mb-2 font-el-messiri">لم نجد مشاريع مطابقة</h3>

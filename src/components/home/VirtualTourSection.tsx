@@ -39,10 +39,10 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
             تجربة غامرة فريدة
           </motion.span>
           <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-bg-midnight liquid-gold-heading">
-            جولة افتراضية تفاعلية 360°
+            جولة افتراضية 360°
           </motion.h2>
           <motion.p variants={fadeUpVariants} className="pf-type-caption text-slate-600 leading-relaxed max-w-[28.5rem] text-center lg:text-start px-2 sm:px-0">
-            عش تجربة التواجد الفعلي داخل أرقى مشاريعنا السكنية. اسحب الصورة البانورامية للمشاهدة حولك واكتشف التفاصيل الهندسية والتشطيبات الفاخرة للغرف المزدوجة والصالات الواسعة.
+            اسحب الصورة البانورامية لاستكشاف التصميم والتشطيبات الفاخرة عن قرب.
           </motion.p>
           <motion.div variants={fadeUpVariants} className="flex flex-wrap gap-4 pt-2">
             <button
@@ -56,7 +56,7 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
         </motion.div>
 
         {/* Interactive Panorama Canvas — deferred until lookahead zone so WebGL & 360 texture never contend with Hero */}
-        <div className="lg:col-span-6 w-full z-10 rounded-3xl overflow-hidden border border-gold-primary/30 shadow-[0_25px_60px_rgba(0,0,0,0.5)] bg-bg-royal/20 p-1 hover:border-gold-primary/50 transition-all duration-500">
+        <div className="lg:col-span-6 w-full z-10 rounded-2xl overflow-hidden border border-gold-primary/30 shadow-[0_25px_60px_rgba(0,0,0,0.5)] bg-bg-royal/20 p-1 hover:border-gold-primary/50 transition-all duration-500">
           {preloadViewer ? (
             <PanoramaViewer
               imageSrc="/projects/panorama-penthouse.webp"

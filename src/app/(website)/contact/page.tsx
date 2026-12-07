@@ -140,17 +140,17 @@ export default function ContactPage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="pf-type-h1 font-bold text-white font-el-messiri"
             >
-              قنوات الاتصال المباشر لـ <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient font-bold">نخبة المستثمرين العقاريين</span>
+              تواصل مباشر{' '}
+              <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient font-bold whitespace-nowrap">مع مستشارينا</span>
             </motion.h1>
             
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-base text-slate-300 max-w-[28rem] mx-auto leading-relaxed mt-4 font-el-messiri"
+              className="text-sm sm:text-base text-slate-300 max-w-[24rem] sm:max-w-[28rem] mx-auto leading-relaxed mt-4 font-el-messiri"
             >
-              نقدّم تجربة استشارية متكاملة تتوافق مع تطلعاتكم. تواصلوا معنا مباشرة عبر قنوات الاتصال الهاتفي والمراسلة الرقمية.
+              استشارات عقارية فورية عبر الهاتف أو المراسلة المباشرة.
             </motion.p>
           </div>
 
@@ -291,7 +291,7 @@ export default function ContactPage() {
             variants={fadeUpVariants}
             className="lg:col-span-7 min-w-0"
           >
-            <div className="p-6 sm:p-8 bg-[#FAF8F5] border border-gold-primary/35 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.12)] h-full flex flex-col justify-between relative overflow-hidden group">
+            <div className="p-6 sm:p-8 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_30px_70px_rgba(201,169,110,0.12)] h-full flex flex-col justify-between relative overflow-hidden group">
               {/* Metallic Gold Top Accent Bar */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
@@ -316,9 +316,9 @@ export default function ContactPage() {
                     </motion.h3>
                     <motion.p 
                       variants={fadeUpVariants}
-                      className="text-base text-slate-600 mb-6 max-w-[28rem] leading-relaxed text-start"
+                      className="pf-type-caption text-slate-600 mb-6 max-w-[25.5rem] leading-relaxed text-start"
                     >
-                      يرجى تعبئة الحقول وسيقوم مستشارنا العقاري المعتمد بالتواصل معكم في غضون 24 ساعة لتقديم الاستشارة اللازمة.
+                      أرسل بياناتك وسيتواصل معك مستشارنا خلال 24 ساعة.
                     </motion.p>
 
                     <form onSubmit={handleContactSubmit} className="space-y-4">
@@ -511,7 +511,7 @@ export default function ContactPage() {
             variants={fadeUpVariants}
             className="lg:col-span-5 min-w-0"
           >
-            <div className="p-4 sm:p-8 bg-[#FAF8F5] border border-gold-primary/35 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.12)] h-full flex flex-col justify-between gap-6 relative overflow-hidden group">
+            <div className="p-4 sm:p-8 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_30px_70px_rgba(201,169,110,0.12)] h-full flex flex-col justify-between gap-6 relative overflow-hidden group">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
               
@@ -717,7 +717,7 @@ export default function ContactPage() {
             منصاتنا الرقمية
           </motion.span>
           <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-white leading-tight font-el-messiri">
-            تواصل معنا عبر شبكاتنا الاجتماعية
+            تابعنا عبر منصاتنا
           </motion.h2>
           <motion.div variants={fadeUpVariants} className="mt-4 flex items-center justify-center gap-2">
             <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-gold-primary/60"></div>
@@ -737,7 +737,7 @@ export default function ContactPage() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
@@ -766,7 +766,7 @@ export default function ContactPage() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
@@ -795,7 +795,7 @@ export default function ContactPage() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
@@ -824,7 +824,7 @@ export default function ContactPage() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />

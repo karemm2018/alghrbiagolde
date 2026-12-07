@@ -63,7 +63,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
       whileInView={{ opacity: 1, y: 0 }}
       viewport={SECTION_VIEWPORT}
       transition={{ duration: 1.0, ease: LUXURY_EASE }}
-      className="group flex flex-col lg:flex-row bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50"
+      className="group flex flex-col lg:flex-row bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50"
     >
       {/* Image Block */}
       <div className="relative w-full lg:w-[35%] aspect-[16/10] lg:aspect-auto min-h-[15rem] overflow-hidden bg-bg-deep">
@@ -559,17 +559,17 @@ export default function PropertiesPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="pf-type-h1 font-bold text-white font-el-messiri mb-6 drop-shadow-xl text-center"
+            className="pf-type-h1 font-bold text-white font-el-messiri mb-4 drop-shadow-xl text-center"
           >
-            استكشف <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient">الوحدات العقارية الفاخرة</span>
+            وحداتنا <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient">العقارية الفاخرة</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base text-text-secondary leading-relaxed mb-8 max-w-[28rem] drop-shadow-md text-center"
+            className="text-sm sm:text-base text-text-secondary leading-relaxed mb-6 max-w-[24rem] sm:max-w-[28rem] drop-shadow-md text-center"
           >
-            مجموعتنا الفريدة من الوحدات السكنية الفاخرة المصممة خصيصاً لتلبي تطلعاتكم في العيش الراقي، بمواقع استراتيجية وتشطيبات عالمية الجودة في أفضل مناطق التوسع العمراني.
+            وحدات سكنية فاخرة بمواقع استراتيجية وتشطيبات راقية تواكب تطلعاتك.
           </motion.p>
 
           {/* Call To Actions */}
@@ -577,23 +577,23 @@ export default function PropertiesPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md sm:max-w-none px-4 sm:px-0"
+            className="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-[23rem] sm:max-w-none"
           >
             <button
               type="button"
               onClick={openInquiry}
-              className="w-full sm:w-auto py-4 px-8 text-base font-bold btn-premium-gold rounded-full flex items-center justify-center gap-2 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-lg shadow-gold-primary/10"
+              className="w-full sm:w-auto h-11 px-3 sm:px-6 text-sm sm:text-base font-bold btn-premium-gold rounded-full flex items-center justify-center gap-1 sm:gap-2 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-lg shadow-gold-primary/10 whitespace-nowrap"
             >
-              <Calendar className="w-4 h-4 shrink-0" />
-              <span>تواصل معنا للمعاينة</span>
+              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>تواصل للمعاينة</span>
             </button>
 
             <Link
               href="/#projects-section"
-              className="w-full sm:w-auto py-4 px-8 text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-primary/50 rounded-full flex items-center justify-center gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center"
+              className="w-full sm:w-auto h-11 px-3 sm:px-6 text-sm sm:text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-primary/50 rounded-full flex items-center justify-center gap-1 sm:gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center whitespace-nowrap"
             >
-              <Compass className="w-4 h-4 shrink-0 text-gold-primary" />
-              <span>تصفح المشاريع السكنية</span>
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-gold-primary" />
+              <span>تصفح المشاريع</span>
             </Link>
           </motion.div>
         </div>
@@ -607,7 +607,7 @@ export default function PropertiesPage() {
       <div id="properties-listings-section" className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto py-20 relative z-10">
 
         {/* Filter panel card */}
-        <section className="bg-bg-navy/35 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl mb-8 transition-all duration-300">
+        <section className="bg-bg-navy/35 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl mb-8 transition-all duration-300">
           <div className="flex flex-col gap-6">
             
             {/* Primary filter row */}
@@ -1074,7 +1074,7 @@ export default function PropertiesPage() {
             <motion.div 
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-center py-16 bg-bg-royal/10 border border-border-gold/15 rounded-3xl max-w-md mx-auto shadow-2xl backdrop-blur-md"
+              className="text-center py-16 bg-bg-royal/10 border border-border-gold/15 rounded-2xl max-w-md mx-auto shadow-2xl backdrop-blur-md"
             >
               <Building className="w-12 h-12 text-text-muted mx-auto mb-4" />
               <h3 className="pf-type-h3 font-bold text-white font-el-messiri mb-2">لا توجد نتائج مطابقة</h3>

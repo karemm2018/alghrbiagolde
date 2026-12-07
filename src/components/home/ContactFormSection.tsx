@@ -182,7 +182,7 @@ export default function ContactFormSection() {
           </div>
           <h2 className="pf-type-h2 font-bold text-white leading-tight font-el-messiri">أبق على اتصال</h2>
           <p className="pf-type-caption text-text-secondary leading-relaxed max-w-[25.5rem] mx-auto font-el-messiri">
-            تمتلك شركتنا العقارية عدداً من القوائم الفاخرة والحصرية المثالية للعملاء الراغبين في التملك أو الاستثمار.
+            تواصل معنا لحجز معاينة خاصة أو استشارة عقارية مجانية.
           </p>
         </div>
 
@@ -193,7 +193,7 @@ export default function ContactFormSection() {
           transition={{ duration: shouldReduceMotion ? 0.05 : 1.1, ease: LUXURY_EASE }}
           className="w-full max-w-4xl mx-auto mt-8 sm:mt-12 z-10"
         >
-          <div className="relative bg-[#0B1A34]/80 backdrop-blur-2xl border border-white/20 p-4 sm:p-6 lg:p-8 rounded-3xl shadow-[0_28px_68px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.2)]">
+          <div className="relative bg-[#0B1A34]/80 backdrop-blur-2xl border border-white/20 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-[0_28px_68px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.2)]">
             <div className="absolute top-0 start-10 end-10 h-[1.5px] bg-gradient-to-r from-transparent via-gold-light/70 to-transparent pointer-events-none"></div>
 
             {submitSuccess ? (

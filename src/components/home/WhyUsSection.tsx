@@ -63,7 +63,7 @@ export default function WhyUsSection() {
             variants={fadeUpVariants}
             className="pf-type-h2 font-bold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri"
           >
-            لماذا يختار العملاء شركة الغربية الذهبية؟
+            لماذا الغربية الذهبية؟
           </motion.h2>
         </motion.div>
 

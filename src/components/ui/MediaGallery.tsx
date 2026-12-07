@@ -52,7 +52,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
   };
 
   return (
-    <div className="min-h-[19rem] h-[60vh] md:h-[80vh] flex flex-col bg-[#0F2342]/40 backdrop-blur-xl border border-gold-primary/35 rounded-3xl overflow-hidden shadow-2xl">
+    <div className="min-h-[19rem] h-[60vh] md:h-[80vh] flex flex-col bg-[#0F2342]/40 backdrop-blur-xl border border-gold-primary/35 rounded-2xl overflow-hidden shadow-2xl">
       {/* Media Switcher Header */}
       <div className="flex flex-wrap border-b border-white/10 bg-black/20 p-2 gap-2 shrink-0">
         <button

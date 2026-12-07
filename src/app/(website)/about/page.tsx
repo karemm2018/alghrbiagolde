@@ -141,7 +141,7 @@ export default function AboutPage() {
             transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="pf-type-h1 font-bold text-white font-el-messiri drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] max-w-4xl mx-auto"
           >
-            <span className="block text-white/95 mb-2">نصوغ معالم الفخامة برؤية</span>
+            <span className="block text-white/95 mb-2">نصوغ الفخامة برؤية</span>
             <span className="block bg-gradient-to-r from-[#F5EDD8] via-[#E8C98A] to-[#C9A96E] text-gold-gradient pb-1">
               الغربية الذهبية
             </span>
@@ -152,9 +152,9 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="pf-type-body text-white/90 max-w-[28rem] mx-auto leading-[1.85] mt-6 font-el-messiri font-normal [text-shadow:0_2px_12px_rgba(6,13,26,0.75)]"
+            className="text-sm sm:text-base text-white/90 max-w-[24rem] sm:max-w-[28rem] mx-auto leading-relaxed mt-4 font-el-messiri font-normal [text-shadow:0_2px_12px_rgba(6,13,26,0.75)]"
           >
-            نطوّر مجتمعاتٍ سكنية وفرصاً استثمارية راقية في المملكة، تجمع بين الأصالة المعمارية وجودة التنفيذ المستدامة وفق تطلعات رؤية 2030.
+            نطوّر مجتمعات سكنية وفرصاً استثمارية راقية تواكب رؤية 2030.
           </motion.p>
 
           {/* CTA Buttons — Equal-width side-by-side single row on mobile & desktop */}
@@ -197,7 +197,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
             animate={statsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
             transition={{ duration: shouldReduceMotion ? 0.05 : 1.1, ease: LUXURY_EASE }}
-            className="liquid-glass-stats rounded-[2rem] sm:rounded-[2.25rem] relative overflow-hidden"
+            className="liquid-glass-stats rounded-2xl relative overflow-hidden"
           >
             {/* Subtle luminous gold hairline on top edge */}
             <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-gold-light/70 to-transparent pointer-events-none" />
@@ -275,7 +275,7 @@ export default function AboutPage() {
                   variants={fadeUpVariants}
                   className="pf-type-h2 font-bold text-[#060D1A] leading-tight font-el-messiri liquid-gold-heading"
                 >
-                  مفهوم ريادي للتطوير العقاري <br />
+                  تطوير عقاري <br />
                   <span className="text-gold-deep font-bold">يصنع فارقاً مستداماً</span>
                 </motion.h2>
                 
@@ -322,7 +322,7 @@ export default function AboutPage() {
                   <div className="absolute inset-0 bg-gold-primary/15 blur-2xl pointer-events-none rounded-full" />
 
                   {/* Back Main Image */}
-                  <div className="absolute inset-0 rounded-[2.5rem] overflow-hidden border border-gold-primary/45 shadow-[0_20px_50px_rgba(201,169,110,0.18)] group/img1 z-10 transition-all duration-500 hover:border-gold-primary/70">
+                  <div className="absolute inset-0 rounded-2xl overflow-hidden border border-gold-primary/45 shadow-[0_20px_50px_rgba(201,169,110,0.18)] group/img1 z-10 transition-all duration-500 hover:border-gold-primary/70">
                     <Image
                       src="/projects/amal-stars-showcase.webp"
                       alt="مشروع الغربية الفاخر"
@@ -336,7 +336,7 @@ export default function AboutPage() {
                   <motion.div
                     whileHover={{ y: -10, x: -5, scale: 1.03 }}
                     transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-                    className="absolute bottom-[-1rem] start-0 sm:bottom-[-1.5rem] sm:start-[-1.5rem] w-[52%] aspect-square rounded-3xl overflow-hidden border-4 border-white shadow-[0_20px_45px_rgba(201,169,110,0.25)] z-20 group/img2 cursor-pointer"
+                    className="absolute bottom-[-1rem] start-0 sm:bottom-[-1.5rem] sm:start-[-1.5rem] w-[52%] aspect-square rounded-2xl overflow-hidden border-4 border-white shadow-[0_20px_45px_rgba(201,169,110,0.25)] z-20 group/img2 cursor-pointer"
                   >
                     <Image
                       src="/properties/villa.webp"
@@ -380,7 +380,7 @@ export default function AboutPage() {
             <motion.div
               variants={fadeUpVariants}
               whileHover={{ y: -8, scale: 1.015 }}
-              className="p-6 bg-[#FAF8F5] border border-gold-primary/45 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
+              className="p-6 bg-[#FAF8F5] border border-gold-primary/45 rounded-2xl shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
             >
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
@@ -407,7 +407,7 @@ export default function AboutPage() {
             <motion.div
               variants={fadeUpVariants}
               whileHover={{ y: -8, scale: 1.015 }}
-              className="p-6 bg-[#FAF8F5] border border-gold-primary/45 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
+              className="p-6 bg-[#FAF8F5] border border-gold-primary/45 rounded-2xl shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
             >
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
@@ -445,10 +445,10 @@ export default function AboutPage() {
               رحلة التطوير العقاري
             </span>
             <h2 className="pf-type-h2 font-bold text-[#060D1A] leading-tight font-el-messiri liquid-gold-heading">
-              مسيرة مكللة بالإنجازات والنمو
+              مسيرة الإنجاز والنمو
             </h2>
-            <p className="text-base text-slate-600 mt-3 max-w-[28rem] mx-auto font-el-messiri leading-relaxed">
-              تصفح المراحل التاريخية التي صنعت فارقًا حقيقيًا في تاريخ التطوير السكني والاستثماري بالمملكة
+            <p className="text-sm sm:text-base text-slate-600 mt-3 max-w-[24rem] sm:max-w-[28rem] mx-auto font-el-messiri leading-relaxed">
+              محطات بارزة صنعت فارقاً في التطوير السكني بالمملكة.
             </p>
           </div>
 
@@ -556,7 +556,7 @@ export default function AboutPage() {
               مبادئنا وقيمنا الراسخة
             </motion.span>
             <h2 className="pf-type-h2 font-bold text-white leading-tight font-el-messiri liquid-gold-heading">
-              الركائز الأساسية التي تقود مسيرتنا اليومية
+              ركائز مسيرتنا العقارية
             </h2>
             <div className="mt-4 flex items-center justify-center gap-2">
               <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-gold-primary/60"></div>
@@ -581,7 +581,7 @@ export default function AboutPage() {
                   variants={fadeUpVariants}
                   whileHover={{ y: -10, scale: 1.03 }}
                   transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                  className="group relative p-6 bg-gradient-to-br from-bg-navy/80 to-bg-deep/95 border border-gold-primary/30 hover:border-gold-primary/75 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col justify-between h-full cursor-pointer overflow-hidden text-center"
+                  className="group relative p-6 bg-gradient-to-br from-bg-navy/80 to-bg-deep/95 border border-gold-primary/30 hover:border-gold-primary/75 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col justify-between h-full cursor-pointer overflow-hidden text-center"
                 >
                   {/* Card top gold line */}
                   <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent rounded-t-full opacity-100"></div>
@@ -635,8 +635,8 @@ export default function AboutPage() {
                 variants={fadeUpVariants}
                 className="pf-type-h2 font-bold text-[#060D1A] leading-snug font-el-messiri liquid-gold-heading"
               >
-                التميز الإداري والبناء الممنهج <br />
-                <span className="text-gold-deep font-bold">لضمان دقة وموثوقية التنفيذ</span>
+                بناء ممنهج <br />
+                <span className="text-gold-deep font-bold">بدقة وموثوقية عالية</span>
               </motion.h2>
               
               <motion.p
@@ -670,7 +670,7 @@ export default function AboutPage() {
             <div className="min-w-0 space-y-6 order-1 lg:order-2">
               <motion.div
                 variants={scaleUpVariants}
-                className="p-6 bg-white border border-slate-200 shadow-md rounded-[2.5rem] text-start relative overflow-hidden group cursor-default"
+                className="p-6 bg-white border border-slate-200 shadow-md rounded-2xl text-start relative overflow-hidden group cursor-default"
               >
                 <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
                 

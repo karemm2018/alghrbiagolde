@@ -71,7 +71,7 @@ export default function SearchBarSection({
       <form onSubmit={handleSearch} className="relative w-full max-w-[54rem] mx-auto">
         {/* Sleek single-layer smoked Liquid Glass search bar — matches outer radius & border of filter card */}
         <div className="w-full relative z-50">
-          <div className="liquid-glass-search w-full rounded-2xl sm:rounded-3xl p-2 flex items-center justify-between gap-2">
+          <div className="liquid-glass-search w-full rounded-2xl p-2 flex items-center justify-between gap-2">
             {/* Search Input */}
             <div className="flex-1 flex items-center gap-3 ps-4 pe-1 min-w-0">
               <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gold-light shrink-0 drop-shadow-[0_1px_3px_rgba(6,13,26,0.65)]" aria-hidden="true" />
@@ -103,7 +103,7 @@ export default function SearchBarSection({
               {/* Search Submit Button — matches filter card button radius */}
               <button
                 type="submit"
-                className="h-10 sm:h-11 px-4 sm:px-6 text-sm font-bold btn-premium-gold shrink-0 flex items-center justify-center gap-2 cursor-pointer font-el-messiri rounded-xl sm:rounded-2xl whitespace-nowrap shadow-[0_6px_18px_rgba(201,169,110,0.26),inset_0_1px_1px_rgba(255,255,255,0.42)]"
+                className="h-10 sm:h-11 px-4 sm:px-6 text-sm font-bold btn-premium-gold shrink-0 flex items-center justify-center gap-2 cursor-pointer font-el-messiri rounded-xl whitespace-nowrap shadow-[0_6px_18px_rgba(201,169,110,0.26),inset_0_1px_1px_rgba(255,255,255,0.42)]"
               >
                 <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                 <span>بحث</span>
@@ -113,7 +113,7 @@ export default function SearchBarSection({
               <button
                 type="button"
                 onClick={() => setShowMobileFilters(!showMobileFilters)}
-                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center border transition-all duration-300 cursor-pointer shrink-0 ${
+                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center border transition-all duration-300 cursor-pointer shrink-0 ${
                   showMobileFilters
                     ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-[0_6px_16px_rgba(201,169,110,0.32),inset_0_1px_1px_rgba(255,255,255,0.4)] scale-95'
                     : 'bg-white/[0.08] text-white border-white/[0.14] shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_4px_12px_rgba(0,0,0,0.28)] hover:bg-white/[0.15] hover:border-gold-primary/45'
@@ -143,7 +143,7 @@ export default function SearchBarSection({
               }}
               className={`w-full mt-4 relative z-40 ${isFiltersOpenComplete ? 'overflow-visible' : 'overflow-hidden'}`}
             >
-              <div className="p-4 sm:p-6 bg-[#081529]/82 backdrop-blur-2xl border border-white/[0.14] rounded-2xl sm:rounded-3xl shadow-[0_24px_56px_rgba(6,13,26,0.68),inset_0_1px_1px_rgba(255,255,255,0.16)] flex flex-col gap-4">
+              <div className="p-4 sm:p-6 bg-[#081529]/82 backdrop-blur-2xl border border-white/[0.14] rounded-2xl shadow-[0_24px_56px_rgba(6,13,26,0.68),inset_0_1px_1px_rgba(255,255,255,0.16)] flex flex-col gap-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
                   {/* City */}
                   <div className="space-y-2">

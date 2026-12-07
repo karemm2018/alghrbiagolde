@@ -88,7 +88,7 @@ export default function HeroSection() {
         variants={{
           visible: { transition: { staggerChildren: 0.25 } }
         }}
-        className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center z-20 flex flex-col items-center justify-center pb-16 sm:pb-20 pt-12"
+        className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center z-20 flex flex-col items-center justify-center pb-16 sm:pb-20 pt-12"
       >
         <motion.h1
           variants={fadeUpVariants}
@@ -96,7 +96,7 @@ export default function HeroSection() {
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
           className="font-el-messiri leading-[1.2] drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)] cursor-default select-none group"
         >
-          <span className="block text-[#F5E6C8] font-bold mb-2 [text-shadow:0_2px_20px_rgba(245,230,200,0.25)] transition-all duration-500 group-hover:text-white pf-type-h1">
+          <span className="block text-[#F5E6C8] font-bold mb-2 tracking-tight sm:tracking-normal [text-shadow:0_2px_20px_rgba(245,230,200,0.25)] transition-all duration-500 group-hover:text-white pf-type-h1">
             نعتمد أحدث التقنيات
           </span>
           <span className="block text-white font-semibold [text-shadow:0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-500 group-hover:text-gold-light pf-type-h2">
