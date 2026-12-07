@@ -168,7 +168,7 @@ export default function ContactPage() {
               {/* Card 1: Direct Phone */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#081427]/92 backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_18px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/70 transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
                   <span className="text-xs text-text-muted block mb-1">الاتصال المباشر</span>
@@ -194,7 +194,7 @@ export default function ContactPage() {
               {/* Card 2: WhatsApp */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#081427]/92 backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_18px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/70 transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
                   <span className="text-xs text-text-muted block mb-1">خدمة فورية</span>
@@ -222,7 +222,7 @@ export default function ContactPage() {
               {/* Card 3: Official Email */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#081427]/92 backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_18px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/70 transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
                   <span className="text-xs text-text-muted block mb-1">المراسلات الرسمية</span>
@@ -248,7 +248,7 @@ export default function ContactPage() {
               {/* Card 4: Main Office */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#081427]/92 backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_18px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/70 transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
                   <span className="text-xs text-text-muted block mb-1">مقر الإدارة العامة</span>

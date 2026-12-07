@@ -41,8 +41,9 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
           <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-bg-midnight liquid-gold-heading">
             جولة افتراضية 360°
           </motion.h2>
-          <motion.p variants={fadeUpVariants} className="pf-type-caption text-slate-600 leading-relaxed max-w-[28.5rem] text-center lg:text-start px-2 sm:px-0">
-            اسحب الصورة البانورامية لاستكشاف التصميم والتشطيبات الفاخرة عن قرب.
+          <motion.p variants={fadeUpVariants} className="pf-type-caption text-slate-600 leading-relaxed max-w-[19rem] text-center lg:text-start px-2 sm:px-0 [text-wrap:balance]">
+            اسحب الصورة البانورامية لاستكشاف<br />
+            التصميم والتشطيبات الفاخرة عن قرب.
           </motion.p>
           <motion.div variants={fadeUpVariants} className="flex flex-wrap gap-4 pt-2">
             <button

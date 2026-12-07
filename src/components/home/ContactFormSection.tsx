@@ -193,7 +193,7 @@ export default function ContactFormSection() {
           transition={{ duration: shouldReduceMotion ? 0.05 : 1.1, ease: LUXURY_EASE }}
           className="w-full max-w-4xl mx-auto mt-8 sm:mt-12 z-10"
         >
-          <div className="relative bg-[#0B1A34]/80 backdrop-blur-2xl border border-white/20 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-[0_28px_68px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.2)]">
+          <div className="relative bg-[#071224]/92 backdrop-blur-2xl border border-gold-primary/35 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-[0_28px_68px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.14)]">
             <div className="absolute top-0 start-10 end-10 h-[1.5px] bg-gradient-to-r from-transparent via-gold-light/70 to-transparent pointer-events-none"></div>
 
             {submitSuccess ? (

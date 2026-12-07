@@ -63,7 +63,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
       whileInView={{ opacity: 1, y: 0 }}
       viewport={SECTION_VIEWPORT}
       transition={{ duration: 1.0, ease: LUXURY_EASE }}
-      className="group flex flex-col lg:flex-row bg-[#0F2342]/70 backdrop-blur-xl border border-border-gold/30 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:border-gold-primary/50"
+      className="group flex flex-col lg:flex-row bg-[#081427]/90 backdrop-blur-xl border border-gold-primary/35 rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300 hover:border-gold-primary/65"
     >
       {/* Image Block */}
       <div className="relative w-full lg:w-[35%] aspect-[16/10] lg:aspect-auto min-h-[15rem] overflow-hidden bg-bg-deep">
@@ -590,7 +590,7 @@ export default function PropertiesPage() {
 
             <Link
               href="/#projects-section"
-              className="w-full sm:w-auto h-11 px-3 sm:px-6 text-sm sm:text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-primary/50 rounded-full flex items-center justify-center gap-1 sm:gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center whitespace-nowrap"
+              className="w-full sm:w-auto h-11 px-3 sm:px-6 text-sm sm:text-base font-bold btn-premium-glass rounded-full flex items-center justify-center gap-1 sm:gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center whitespace-nowrap"
             >
               <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-gold-primary" />
               <span>تصفح المشاريع</span>
@@ -607,7 +607,7 @@ export default function PropertiesPage() {
       <div id="properties-listings-section" className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto py-20 relative z-10">
 
         {/* Filter panel card */}
-        <section className="bg-bg-navy/35 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl mb-8 transition-all duration-300">
+        <section className="bg-[#081427]/90 backdrop-blur-xl border border-gold-primary/35 rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] mb-8 transition-all duration-300">
           <div className="flex flex-col gap-6">
             
             {/* Primary filter row */}

@@ -12,7 +12,7 @@ import { useSectionPreload } from '@/hooks/useSectionPreload';
 
 function FeaturedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
   return (
-    <div className="group relative w-full bg-bg-navy/40 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/40 shadow-[0_16px_48px_rgba(0,0,0,0.4)] hover:border-gold-primary/75 transition-all duration-500 mb-12">
+    <div className="group relative w-full bg-[#081427]/88 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/45 shadow-[0_18px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-gold-primary/75 transition-all duration-500 mb-12">
       <div className="absolute top-0 start-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
@@ -124,7 +124,7 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
 
 function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
   return (
-    <div className="group relative flex flex-col h-full bg-bg-navy/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 transition-all duration-500 hover:border-border-gold/30 hover:bg-bg-navy/60 hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
+    <div className="group relative flex flex-col h-full bg-[#081427]/85 backdrop-blur-md rounded-2xl overflow-hidden border border-gold-primary/25 shadow-[0_12px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-500 hover:border-gold-primary/55 hover:bg-[#0B1B34]/90 hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
       <div className="absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
 
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-deep">

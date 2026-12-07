@@ -277,14 +277,21 @@
     transition: all 0.75s ease-out;
   }
 
-  /* Premium Glass/Secondary Button */
+  /* Premium Glass/Secondary Button — rich smoked midnight glass with crisp gold-tinted rim */
   .btn-premium-glass {
     position: relative;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.03);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: linear-gradient(
+      180deg,
+      rgba(10, 24, 48, 0.82) 0%,
+      rgba(6, 14, 28, 0.90) 100%
+    );
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+    border: 1.5px solid rgba(201, 169, 110, 0.42);
+    box-shadow:
+      0 8px 24px rgba(4, 10, 20, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
     color: var(--text-primary);
     font-weight: 700;
     border-radius: 9999px;
@@ -297,11 +304,17 @@
   }
 
   .btn-premium-glass:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: linear-gradient(
+      180deg,
+      rgba(16, 36, 70, 0.92) 0%,
+      rgba(9, 20, 40, 0.96) 100%
+    );
     transform: translateY(-2px) scale(1.02);
     border-color: var(--gold-light);
     color: var(--gold-light);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    box-shadow:
+      0 10px 30px rgba(4, 10, 20, 0.55),
+      inset 0 1px 0 rgba(232, 201, 138, 0.25);
   }
 
   .btn-premium-glass:active {
@@ -364,21 +377,21 @@
     text-shadow: 0 0 15px rgba(201, 169, 110, 0.35);
   }
 
-  /* Calm Smoked Liquid Glass Search Bar — matches the advanced filters card below */
+  /* Calm Smoked Liquid Glass Search Bar — rich dark glass with crisp defined border */
   .liquid-glass-search {
     position: relative;
     background: linear-gradient(
       180deg,
-      rgba(12, 26, 48, 0.72) 0%,
-      rgba(8, 21, 41, 0.78) 55%,
-      rgba(6, 15, 30, 0.84) 100%
+      rgba(10, 22, 42, 0.84) 0%,
+      rgba(7, 17, 34, 0.88) 55%,
+      rgba(5, 13, 26, 0.92) 100%
     );
     -webkit-backdrop-filter: blur(20px) saturate(125%);
     backdrop-filter: blur(20px) saturate(125%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(201, 169, 110, 0.28);
     box-shadow:
-      0 20px 48px rgba(6, 13, 26, 0.52),
-      inset 0 1px 1px rgba(255, 255, 255, 0.18),
+      0 20px 48px rgba(6, 13, 26, 0.58),
+      inset 0 1px 1px rgba(255, 255, 255, 0.16),
       inset 0 -1px 2px rgba(255, 255, 255, 0.05);
     transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   }

@@ -122,7 +122,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
     topFeatures.length === 1 ? 'grid-cols-1' : topFeatures.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
 
   return (
-    <div className="group relative w-full bg-bg-navy/40 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/40 shadow-[0_16px_48px_rgba(0,0,0,0.4)] hover:border-gold-primary/75 transition-all duration-500 mb-8 sm:mb-12">
+    <div className="group relative w-full bg-[#081427]/88 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/45 shadow-[0_18px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-gold-primary/75 transition-all duration-500 mb-8 sm:mb-12">
       <div className="absolute top-0 start-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
@@ -259,7 +259,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
 
 function SimplifiedPropertyCard({ property, preloadMedia }: { property: Property; preloadMedia: boolean }) {
   return (
-    <div className="group relative flex flex-col h-full bg-bg-navy/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 transition-colors duration-300 hover:border-border-gold/30 hover:bg-bg-navy/60 md:hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
+    <div className="group relative flex flex-col h-full bg-[#081427]/85 backdrop-blur-md rounded-2xl overflow-hidden border border-gold-primary/25 shadow-[0_12px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-300 hover:border-gold-primary/55 hover:bg-[#0B1B34]/90 md:hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
       <div className="absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
 
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-deep">
@@ -477,7 +477,7 @@ export default function PropertyListingsSection({
 
         {/* Local Filter Card */}
         <div id="property-local-filters" hidden={!showLocalFilters} className="w-full mb-8 relative z-30">
-          <div className="p-6 bg-white/10 backdrop-blur-xl border border-border-gold/30 rounded-2xl shadow-2xl flex flex-col gap-4">
+          <div className="p-6 bg-[#081427]/90 backdrop-blur-xl border border-gold-primary/35 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col gap-4">
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
               <div className="space-y-2 text-start">
                 <label htmlFor="local-filter-city" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">

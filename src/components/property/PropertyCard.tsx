@@ -94,7 +94,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       initial="hidden"
       whileInView="visible"
       viewport={SECTION_VIEWPORT}
-      className="group relative flex flex-col h-full bg-bg-navy/45 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/22 transition-all duration-500 shadow-[0_12px_36px_rgba(0,0,0,0.3)] hover:-translate-y-2 hover:border-white/35 hover:bg-bg-navy/60 hover:shadow-[0_24px_50px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.08)]"
+      className="group relative flex flex-col h-full bg-[#081427]/88 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/30 transition-all duration-500 shadow-[0_14px_38px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.1)] hover:-translate-y-2 hover:border-gold-primary/60 hover:bg-[#0B1B34]/92 hover:shadow-[0_24px_50px_rgba(0,0,0,0.6),0_0_20px_rgba(201,169,110,0.12)]"
     >
       {/* Top Gold Shimmer Bar */}
       <div className="absolute top-0 start-0 w-full h-[2.5px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>

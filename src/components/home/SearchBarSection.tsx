@@ -143,7 +143,7 @@ export default function SearchBarSection({
               }}
               className={`w-full mt-4 relative z-40 ${isFiltersOpenComplete ? 'overflow-visible' : 'overflow-hidden'}`}
             >
-              <div className="p-4 sm:p-6 bg-[#081529]/82 backdrop-blur-2xl border border-white/[0.14] rounded-2xl shadow-[0_24px_56px_rgba(6,13,26,0.68),inset_0_1px_1px_rgba(255,255,255,0.16)] flex flex-col gap-4">
+              <div className="p-4 sm:p-6 bg-[#071224]/92 backdrop-blur-2xl border border-gold-primary/30 rounded-2xl shadow-[0_24px_56px_rgba(6,13,26,0.72),inset_0_1px_1px_rgba(255,255,255,0.14)] flex flex-col gap-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
                   {/* City */}
                   <div className="space-y-2">

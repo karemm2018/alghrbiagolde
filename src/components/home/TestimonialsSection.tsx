@@ -120,7 +120,7 @@ export default function TestimonialsSection() {
           <motion.div
             whileHover={shouldReduceMotion ? {} : { scale: 1.01, y: -4 }}
             transition={{ type: "spring", stiffness: 400, damping: 22 }}
-            className="relative bg-bg-royal/45 backdrop-blur-2xl border border-gold-primary/30 rounded-2xl p-8 sm:p-12 md:p-16 shadow-[0_45px_90px_rgba(0,0,0,0.55)] hover:shadow-[0_55px_100px_rgba(201,169,110,0.15)] transition-all duration-500 overflow-hidden text-center min-h-[23.75rem] sm:min-h-[21.25rem] flex flex-col justify-between cursor-pointer"
+            className="relative bg-[#081427]/88 backdrop-blur-2xl border border-gold-primary/45 rounded-2xl p-8 sm:p-12 md:p-16 shadow-[0_32px_72px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] hover:shadow-[0_40px_84px_rgba(201,169,110,0.16)] transition-all duration-500 overflow-hidden text-center min-h-[23.75rem] sm:min-h-[21.25rem] flex flex-col justify-between cursor-pointer"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}

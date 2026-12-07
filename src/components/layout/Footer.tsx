@@ -129,38 +129,38 @@ export default function Footer() {
               نطوّر مجتمعات سكنية وفللاً فاخرة بمعايير معمارية راقية.
             </p>
 
-            {/* Sleek Smoked-Glass Official Accreditation Plaques */}
-            <div className="grid grid-cols-2 gap-3 pt-2 max-w-[22rem]">
-              <div className="flex flex-col justify-between gap-2 p-3 rounded-xl bg-white/[0.04] border border-gold-primary/25 shadow-sm">
-                <div className="inline-flex items-center justify-center bg-white rounded-lg px-2 py-1 w-fit">
+            {/* Sleek Smoked-Glass Official Accreditation Plaques — Equal Width & Height, Subtle Radius */}
+            <div className="grid grid-cols-2 gap-3 pt-2 w-full max-w-[24rem]">
+              <div className="min-h-[8.5rem] h-full flex flex-col justify-between gap-3 p-4 rounded-lg bg-[#081427]/92 border border-gold-primary/40 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)]">
+                <div className="w-full h-12 bg-white rounded-md px-3 py-2 flex items-center justify-center shadow-sm">
                   <Image
                     src="/fal.webp"
                     alt="ترخيص فال العقاري"
-                    width={38}
-                    height={24}
-                    className="object-contain h-5 w-auto"
+                    width={96}
+                    height={32}
+                    className="object-contain h-8 w-auto max-w-full"
                   />
                 </div>
-                <div className="min-w-0">
-                  <span className="block text-xs text-slate-300">الترخيص العقاري (فال)</span>
+                <div className="min-w-0 text-center">
+                  <span className="block text-xs text-slate-300 leading-snug">الترخيص العقاري (فال)</span>
                   <span className="block text-sm font-bold text-gold-light font-el-messiri tabular-nums mt-1">
                     1200021665
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between gap-2 p-3 rounded-xl bg-white/[0.04] border border-gold-primary/25 shadow-sm">
-                <div className="inline-flex items-center justify-center bg-white rounded-lg px-2 py-1 w-fit">
+              <div className="min-h-[8.5rem] h-full flex flex-col justify-between gap-3 p-4 rounded-lg bg-[#081427]/92 border border-gold-primary/40 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)]">
+                <div className="w-full h-12 bg-white rounded-md px-3 py-2 flex items-center justify-center shadow-sm">
                   <Image
                     src="/rega_logo.webp"
                     alt="الهيئة العامة للعقار"
-                    width={56}
-                    height={24}
-                    className="object-contain h-5 w-auto"
+                    width={112}
+                    height={32}
+                    className="object-contain h-8 w-auto max-w-full"
                   />
                 </div>
-                <div className="min-w-0">
-                  <span className="block text-xs text-slate-300">الهيئة العامة للعقار</span>
+                <div className="min-w-0 text-center">
+                  <span className="block text-xs text-slate-300 leading-snug">الهيئة العامة للعقار</span>
                   <span className="block text-sm font-bold text-gold-light font-el-messiri tabular-nums mt-1">
                     1100018593
                   </span>
@@ -227,9 +227,9 @@ export default function Footer() {
             <div className="space-y-2 text-base text-slate-200">
               <a
                 href={CONTACT_INFO.unifiedTelHref}
-                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold-primary/45 hover:bg-white/[0.08] transition-all duration-250 min-w-0"
+                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
-                <span className="w-8 h-8 rounded-lg bg-gold-primary/10 border border-gold-primary/25 flex items-center justify-center text-gold-primary shrink-0">
+                <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
                 <span className="font-normal text-white font-el-messiri min-w-0">
@@ -242,9 +242,9 @@ export default function Footer() {
 
               <a
                 href="tel:0558837846"
-                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold-primary/45 hover:bg-white/[0.08] transition-all duration-250 min-w-0"
+                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
-                <span className="w-8 h-8 rounded-lg bg-gold-primary/10 border border-gold-primary/25 flex items-center justify-center text-gold-primary shrink-0">
+                <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
                 <span className="font-normal text-white font-el-messiri tabular-nums" dir="ltr">
@@ -252,8 +252,8 @@ export default function Footer() {
                 </span>
               </a>
 
-              <div className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 min-w-0">
-                <span className="w-8 h-8 rounded-lg bg-gold-primary/10 border border-gold-primary/25 flex items-center justify-center text-gold-primary shrink-0">
+              <div className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0">
+                <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
                 <span className="text-slate-200 font-el-messiri leading-snug">
@@ -263,9 +263,9 @@ export default function Footer() {
 
               <a
                 href="mailto:info@alghrbia.sa"
-                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold-primary/45 hover:bg-white/[0.08] transition-all duration-250 min-w-0"
+                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
-                <span className="w-8 h-8 rounded-lg bg-gold-primary/10 border border-gold-primary/25 flex items-center justify-center text-gold-primary shrink-0">
+                <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
                 <span className="text-slate-200 font-el-messiri break-all" dir="ltr">
@@ -277,9 +277,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Legal & Social Strip — Concise, Zero Duplication, Full Mobile FAB Clearance */}
+      {/* Bottom Legal & Social Strip — Social icons ABOVE company copyright on mobile, side-by-side on desktop */}
       <div className="w-full relative z-10 border-t border-white/10 bg-[#040913] pt-6 pb-20 lg:pb-8">
-        <div className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-start">
+        <div className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-6 text-center md:text-start">
           <div className="space-y-1 font-el-messiri">
             <ul className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 text-base text-slate-200 list-none p-0 m-0">
               <li className="font-semibold text-white">شركة الغربية الذهبية للتطوير العقاري</li>
@@ -300,7 +300,7 @@ export default function Footer() {
                 href={href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
-                className="w-10 h-10 rounded-xl bg-white/[0.04] border border-gold-primary/25 flex items-center justify-center text-gold-primary hover:bg-gold-primary hover:border-gold-primary hover:text-bg-midnight transition-all duration-250"
+                className="w-10 h-10 rounded-xl bg-[#081427]/90 border border-gold-primary/35 flex items-center justify-center text-gold-primary hover:bg-gold-primary hover:border-gold-primary hover:text-bg-midnight transition-all duration-250 shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
                 aria-label={label}
               >
                 {icon}
