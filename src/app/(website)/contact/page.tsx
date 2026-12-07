@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
+import { CONTACT_INFO, buildWhatsAppUrl } from '@/lib/contact';
 import {
   MapPin,
   Building,
@@ -170,11 +171,11 @@ export default function ContactPage() {
                     <Phone className="w-3.5 h-3.5" />
                   </div>
                   <p className="text-sm lg:text-xs xl:text-sm 2xl:text-base text-text-secondary font-el-messiri tabular-nums truncate">
-                    <bdi dir="ltr">+966 12 600 0000</bdi>
+                    <bdi dir="ltr">{CONTACT_INFO.unifiedNumber}</bdi>
                   </p>
                 </div>
                 <a
-                  href="tel:+966126000000"
+                  href={CONTACT_INFO.unifiedTelHref}
                   className="w-full py-2 px-3 text-base font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 font-el-messiri cursor-pointer"
                 >
                   <span>اتصل الآن</span>
@@ -196,11 +197,11 @@ export default function ContactPage() {
                     <MessageCircle className="w-3.5 h-3.5" />
                   </div>
                   <p className="text-sm lg:text-xs xl:text-sm 2xl:text-base text-text-secondary font-el-messiri tabular-nums truncate">
-                    <bdi dir="ltr">+966 55 883 7846</bdi>
+                    <bdi dir="ltr">{CONTACT_INFO.unifiedNumber}</bdi>
                   </p>
                 </div>
                 <a
-                  href="https://wa.me/966558837846"
+                  href={buildWhatsAppUrl('السلام عليكم، أرغب في التواصل مع مستشار عقاري من الغربية الذهبية.')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2 px-3 text-base font-bold bg-status-available/20 hover:bg-status-available text-white border border-status-available/40 rounded-xl flex items-center justify-center gap-1.5 font-el-messiri transition-all cursor-pointer"
@@ -578,7 +579,7 @@ export default function ContactPage() {
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Phone className="w-4 h-4 text-gold-primary shrink-0" />
-                          <span className="font-el-messiri tabular-nums" dir="ltr">+966 12 600 0000</span>
+                          <span className="font-el-messiri tabular-nums" dir="ltr">{CONTACT_INFO.unifiedNumber}</span>
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Mail className="w-4 h-4 text-gold-primary shrink-0" />
@@ -592,13 +593,13 @@ export default function ContactPage() {
 
                       <motion.div variants={fadeUpVariants} className="pt-2 flex flex-wrap gap-3">
                         <a
-                          href="tel:+966126000000"
+                          href={CONTACT_INFO.unifiedTelHref}
                           className="py-2.5 px-5 btn-premium-gold text-base font-bold rounded-full flex items-center gap-2 transition-all shadow-sm"
                         >
                           <Phone className="w-4 h-4" /> اتصل بنا
                         </a>
                         <a
-                          href="https://wa.me/966558837846"
+                          href={buildWhatsAppUrl('السلام عليكم، أرغب في التواصل مع مكتب فرع جدة.')}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="py-2.5 px-5 border border-slate-200 hover:border-gold-primary bg-white hover:bg-gold-primary/10 text-slate-700 hover:text-gold-deep rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"
@@ -631,7 +632,7 @@ export default function ContactPage() {
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Phone className="w-4 h-4 text-gold-primary shrink-0" />
-                          <span className="font-el-messiri tabular-nums" dir="ltr">+966 11 400 0000</span>
+                          <span className="font-el-messiri tabular-nums" dir="ltr">{CONTACT_INFO.unifiedNumber}</span>
                         </motion.p>
                         <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
                           <Mail className="w-4 h-4 text-gold-primary shrink-0" />
@@ -645,13 +646,13 @@ export default function ContactPage() {
 
                       <motion.div variants={fadeUpVariants} className="pt-2 flex flex-wrap gap-3">
                         <a
-                          href="tel:+966114000000"
+                          href={CONTACT_INFO.unifiedTelHref}
                           className="py-2.5 px-5 btn-premium-gold text-base font-bold rounded-full flex items-center gap-2 transition-all shadow-sm"
                         >
                           <Phone className="w-4 h-4" /> اتصل بنا
                         </a>
                         <a
-                          href="https://wa.me/966558837846"
+                          href={buildWhatsAppUrl('السلام عليكم، أرغب في التواصل مع مكتب فرع الرياض.')}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="py-2.5 px-5 border border-slate-200 hover:border-gold-primary bg-white hover:bg-gold-primary/10 text-slate-700 hover:text-gold-deep rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"

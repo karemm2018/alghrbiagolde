@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { Property } from '@/lib/mockData';
 import { Percent, Calendar, Calculator } from 'lucide-react';
 import { PriceDisplay, SaudiRiyalIcon } from '@/components/ui/SaudiRiyal';
+import { buildWhatsAppUrl } from '@/lib/contact';
 
 interface MortgageCalculatorProps {
   selectedProperty?: Property | null;
@@ -211,7 +212,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
           {/* Apply Action Button */}
           <div className="mt-6">
             <a
-              href="https://api.whatsapp.com/send?phone=966558837846&text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B9%D9%84%D9%8A%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A5%D8%AA%D9%85%D8%A7%D9%85%20%D9%84%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%84%D9%8A%20%D8%A8%D8%B9%D8%AF%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%A7%D9%84%D9%82%D8%B3%D8%B7%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%20%D9%84%D9%84%D8%B9%D9%82%D8%A7%D8%B1."
+              href={buildWhatsAppUrl('مرحباً، أرغب في التقديم علي برنامج إتمام للتمويل بعد حساب القسط الشهري للعقار.')}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full block py-3 px-4 text-sm font-bold text-white bg-gold-primary hover:bg-gold-warm hover:shadow-lg rounded-xl transition-all duration-200 cursor-pointer"

@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { PROPERTIES } from '@/lib/mockData';
+import { buildWhatsAppUrl } from '@/lib/contact';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { getPropertyBySlug } from '@/app/actions/properties';
 import MediaGallery from '@/components/ui/MediaGallery';
@@ -119,9 +120,9 @@ export default async function PropertyDetailPage({ params }: PageProps) {
     }
   })();
 
-  const whatsappLink = `https://wa.me/966550085811?text=${encodeURIComponent(
+  const whatsappLink = buildWhatsAppUrl(
     `السلام عليكم، أرغب في الاستفسار عن تفاصيل: ${property.title} (${property.pricing.price} ر.س)`
-  )}`;
+  );
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-28 sm:pt-36 lg:pt-40 pb-20 relative overflow-x-clip text-start" dir="rtl" data-pf-full-bleed>

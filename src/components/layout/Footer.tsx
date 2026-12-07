@@ -2,6 +2,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { CONTACT_INFO, buildWhatsAppUrl } from '@/lib/contact';
 import {
   Phone,
   Mail,
@@ -183,12 +184,12 @@ export default function Footer() {
 
             <div className="space-y-3 text-base text-slate-300">
               <a
-                href="tel:920016581"
+                href={CONTACT_INFO.unifiedTelHref}
                 className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm min-w-0"
               >
                 <Phone className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
                 <span className="font-bold text-white font-el-messiri break-words min-w-0">
-                  الرقم الموحد: <bdi dir="ltr" className="font-el-messiri tabular-nums">920016581</bdi>
+                  الرقم الموحد: <bdi dir="ltr" className="font-el-messiri tabular-nums">{CONTACT_INFO.unifiedNumber}</bdi>
                 </span>
               </a>
 
@@ -225,7 +226,7 @@ export default function Footer() {
           {/* Social circle buttons (Centered above company info) */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
             <a
-              href="https://api.whatsapp.com/send?phone=966558837846"
+              href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="w-11 h-11 rounded-full bg-bg-royal/50 border border-gold-primary/35 flex items-center justify-center hover:bg-gold-primary hover:border-gold-primary text-gold-primary hover:text-bg-midnight transition-all duration-300 shadow-sm"

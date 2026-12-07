@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
 import { PROJECTS, Project } from '@/lib/mockData';
+import { buildWhatsAppUrl } from '@/lib/contact';
 import { getProjectsListAdmin } from '@/app/actions/properties';
 import { normalizeProject } from '@/lib/normalizers';
 import CustomSelect from '@/components/ui/CustomSelect';
@@ -55,7 +56,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
     return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(price) + ' ر.س';
   };
 
-  const whatsappLink = `https://wa.me/966550085811?text=${encodeURIComponent(`السلام عليكم، أرغب في الاستفسار عن تفاصيل ${project.name}`)}`;
+  const whatsappLink = buildWhatsAppUrl(`السلام عليكم، أرغب في الاستفسار عن تفاصيل ${project.name}`);
 
   return (
     <motion.div 

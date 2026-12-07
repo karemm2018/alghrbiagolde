@@ -94,12 +94,12 @@ export default function HeroSection() {
           variants={fadeUpVariants}
           whileHover={shouldReduceMotion ? {} : { scale: 1.015 }}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="font-el-messiri leading-[1.4] drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)] cursor-default select-none group"
+          className="font-el-messiri leading-[1.2] drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)] cursor-default select-none group"
         >
-          <span className="block text-[#F5E6C8] font-bold mb-3 sm:mb-6 [text-shadow:0_2px_20px_rgba(245,230,200,0.25)] transition-all duration-500 group-hover:text-white text-[clamp(2rem,1.25rem+3.2vw,4.25rem)]">
+          <span className="block text-[#F5E6C8] font-bold leading-[1.2] mb-1.5 sm:mb-2.5 [text-shadow:0_2px_20px_rgba(245,230,200,0.25)] transition-all duration-500 group-hover:text-white text-[clamp(2rem,1.25rem+3.2vw,4.25rem)]">
             نعتمد أحدث التقنيات
           </span>
-          <span className="block text-white font-semibold [text-shadow:0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-500 group-hover:text-gold-light text-[clamp(1.125rem,0.9rem+1.1vw,2.125rem)]">
+          <span className="block text-white font-semibold leading-[1.35] [text-shadow:0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-500 group-hover:text-gold-light text-[clamp(1.125rem,0.9rem+1.1vw,2.125rem)]">
             لنربطكم بأفضل الفرص السكنية والاستثمارية
           </span>
         </motion.h1>

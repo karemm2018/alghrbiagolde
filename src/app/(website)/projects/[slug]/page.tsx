@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { PROJECTS } from '@/lib/mockData';
+import { buildWhatsAppUrl } from '@/lib/contact';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { getProjectBySlug, getPropertiesByProjectSlug } from '@/app/actions/properties';
 import MediaGallery from '@/components/ui/MediaGallery';
@@ -90,9 +91,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     }
   })();
 
-  const whatsappLink = `https://wa.me/966550085811?text=${encodeURIComponent(
+  const whatsappLink = buildWhatsAppUrl(
     `السلام عليكم، أرغب في الاستفسار عن تفاصيل مشروع: ${project.name}`
-  )}`;
+  );
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-36 sm:pt-40 lg:pt-40 pb-20 relative overflow-x-clip text-start" dir="rtl" data-pf-full-bleed>

@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
 import { PROPERTIES, Property } from '@/lib/mockData';
+import { CONTACT_INFO, buildWhatsAppUrl } from '@/lib/contact';
 import { getPropertiesListAdmin } from '@/app/actions/properties';
 import { normalizeProperty } from '@/lib/normalizers';
 import PropertyCard from '@/components/property/PropertyCard';
@@ -174,7 +175,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
           </button>
           
           <a 
-            href={`https://wa.me/9665xxxxxxxx?text=${encodeURIComponent(`السلام عليكم، أريد الاستفسار عن الوحدة العقارية: ${property.title}`)}`}
+            href={buildWhatsAppUrl(`السلام عليكم، أريد الاستفسار عن الوحدة العقارية: ${property.title}`)}
             target="_blank"
             rel="noopener noreferrer"
             className="py-2.5 px-4 text-sm font-bold bg-gold-primary/10 text-gold-light border border-gold-primary/25 rounded-xl hover:bg-gold-primary hover:text-bg-midnight transition-all duration-300 flex items-center justify-center gap-1.5 font-el-messiri"
@@ -184,7 +185,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
           </a>
 
           <a 
-            href="tel:+9665xxxxxxxx"
+            href={CONTACT_INFO.unifiedTelHref}
             className="py-2.5 px-4 text-sm font-bold bg-white/[0.04] text-text-secondary border border-white/10 rounded-xl hover:bg-white/[0.08] hover:text-white transition-all duration-300 flex items-center justify-center gap-1.5 font-el-messiri"
           >
             <Phone className="w-4 h-4" />
