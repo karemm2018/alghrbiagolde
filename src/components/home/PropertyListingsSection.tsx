@@ -178,7 +178,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
               {property.title}
             </h3>
 
-            <p className="pf-type-caption text-text-secondary leading-relaxed mb-4 sm:mb-6 max-w-[24rem] line-clamp-3 text-start">
+            <p className="pf-type-caption text-text-secondary leading-relaxed mb-4 sm:mb-6 max-w-[29.375rem] line-clamp-3 text-start">
               {property.description}
             </p>
 

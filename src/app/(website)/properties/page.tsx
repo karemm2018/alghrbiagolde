@@ -115,7 +115,7 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
           </div>
 
           {/* Description */}
-          <p className="pf-type-caption text-text-secondary leading-relaxed mb-6 max-w-[24rem] line-clamp-2 text-start">
+          <p className="pf-type-caption text-text-secondary leading-relaxed mb-6 max-w-[27rem] line-clamp-2 text-start">
             {property.description}
           </p>
 

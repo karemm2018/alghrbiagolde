@@ -181,7 +181,7 @@ export default function ContactFormSection() {
             <div className="h-[2px] w-12 bg-gold-primary"></div>
           </div>
           <h2 className="pf-type-h2 font-bold text-white leading-tight font-el-messiri">أبق على اتصال</h2>
-          <p className="pf-type-caption text-text-secondary leading-relaxed max-w-[24rem] mx-auto font-el-messiri">
+          <p className="pf-type-caption text-text-secondary leading-relaxed max-w-[25.5rem] mx-auto font-el-messiri">
             تمتلك شركتنا العقارية عدداً من القوائم الفاخرة والحصرية المثالية للعملاء الراغبين في التملك أو الاستثمار.
           </p>
         </div>
@@ -200,7 +200,7 @@ export default function ContactFormSection() {
               <div className="py-12 px-4 text-center space-y-4">
                 <CheckCircle className="w-16 h-16 text-emerald-300 mx-auto" />
                 <h3 className="pf-type-h3 font-bold text-white font-el-messiri">تم إرسال طلبك بنجاح!</h3>
-                <p className="pf-type-caption text-text-secondary max-w-[24rem] mx-auto">
+                <p className="pf-type-caption text-text-secondary max-w-[25.5rem] mx-auto">
                   شكراً لتواصلك معنا. سيقوم مستشارنا العقاري بالاتصال بك في أقرب وقت.
                 </p>
                 <button

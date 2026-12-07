@@ -41,7 +41,7 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
           <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-bg-midnight liquid-gold-heading">
             جولة افتراضية تفاعلية 360°
           </motion.h2>
-          <motion.p variants={fadeUpVariants} className="pf-type-caption text-slate-600 leading-relaxed max-w-[24rem] text-center lg:text-start px-2 sm:px-0">
+          <motion.p variants={fadeUpVariants} className="pf-type-caption text-slate-600 leading-relaxed max-w-[28.5rem] text-center lg:text-start px-2 sm:px-0">
             عش تجربة التواجد الفعلي داخل أرقى مشاريعنا السكنية. اسحب الصورة البانورامية للمشاهدة حولك واكتشف التفاصيل الهندسية والتشطيبات الفاخرة للغرف المزدوجة والصالات الواسعة.
           </motion.p>
           <motion.div variants={fadeUpVariants} className="flex flex-wrap gap-4 pt-2">

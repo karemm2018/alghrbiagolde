@@ -109,7 +109,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
             </div>
           </div>
 
-          <p className="pf-type-caption text-text-secondary leading-relaxed mb-6 max-w-[24rem] text-start">
+          <p className="pf-type-caption text-text-secondary leading-relaxed mb-6 max-w-[27rem] text-start">
             {project.description}
           </p>
 

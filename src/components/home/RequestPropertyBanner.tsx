@@ -64,7 +64,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             </span>
           </motion.div>
 
-          <motion.p variants={fadeUpVariants} className="pf-type-caption text-slate-600 max-w-[24rem] leading-relaxed mt-2 text-center md:text-start px-2 sm:px-0">
+          <motion.p variants={fadeUpVariants} className="pf-type-caption text-slate-600 max-w-[28.5rem] leading-relaxed mt-2 text-center md:text-start px-2 sm:px-0">
             لا داعي للبحث الطويل والمجهد. حدد مواصفات منزلك أو استثمارك العقاري وسيقوم مستشارونا الماليون والعقاريون بتوفير أفضل الفرص المتوافقة مع تطلعاتك.
           </motion.p>
 
