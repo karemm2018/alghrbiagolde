@@ -14,6 +14,7 @@ import PropertyCard from '@/components/property/PropertyCard';
 import CustomSelect from '@/components/ui/CustomSelect';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import { useInquiryStore } from '@/store/useInquiryStore';
+import CompareToggleButton from '@/components/compare/CompareToggleButton';
 import {
   Search,
   MapPin,
@@ -173,6 +174,17 @@ const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; o
           >
             <span>طلب معاينة خاصة</span>
           </button>
+          <CompareToggleButton
+            type="properties"
+            variant="pill"
+            item={{
+              slug: property.slug,
+              title: property.title,
+              thumbnail: property.media.thumbnail || '/properties/apartment.webp',
+              subtitle: property.location.district,
+            }}
+            className="h-11 px-4 rounded-xl"
+          />
           
           <a 
             href={buildWhatsAppUrl(`السلام عليكم، أريد الاستفسار عن الوحدة العقارية: ${property.title}`)}

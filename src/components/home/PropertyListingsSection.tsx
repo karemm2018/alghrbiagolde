@@ -10,6 +10,7 @@ import CustomSelect from '@/components/ui/CustomSelect';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
 import { useSectionPreload } from '@/hooks/useSectionPreload';
+import CompareToggleButton from '@/components/compare/CompareToggleButton';
 
 const CITY_OPTIONS = [
   { value: 'all', label: 'كل المدن' },
@@ -243,13 +244,25 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
               )}
             </div>
 
-            <Link
-              href={`/property/${property.slug}`}
-              className="py-2 px-6 sm:px-8 h-9 sm:h-10 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 group/btn cursor-pointer font-el-messiri shrink-0 whitespace-nowrap rounded-full shadow-md"
-            >
-              <span>عرض كامل التفاصيل</span>
-              <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover/btn:-translate-x-1 shrink-0" />
-            </Link>
+            <div className="flex items-center gap-2 shrink-0">
+              <CompareToggleButton
+                type="properties"
+                variant="pill"
+                item={{
+                  slug: property.slug,
+                  title: property.title,
+                  thumbnail: property.media.thumbnail || getPropertyImage(property.type),
+                  subtitle: property.location.district,
+                }}
+              />
+              <Link
+                href={`/property/${property.slug}`}
+                className="py-2 px-6 sm:px-8 h-9 sm:h-10 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 group/btn cursor-pointer font-el-messiri shrink-0 whitespace-nowrap rounded-full shadow-md"
+              >
+                <span>عرض كامل التفاصيل</span>
+                <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover/btn:-translate-x-1 shrink-0" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -317,13 +330,26 @@ function SimplifiedPropertyCard({ property, preloadMedia }: { property: Property
             </p>
           </div>
 
-          <Link
-            href={`/property/${property.slug}`}
-            className="py-2 px-6 min-w-[6.75rem] h-9 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri whitespace-nowrap"
-          >
-            <span>عرض</span>
-            <ArrowLeft className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex items-center gap-2 shrink-0">
+            <CompareToggleButton
+              type="properties"
+              variant="icon"
+              item={{
+                slug: property.slug,
+                title: property.title,
+                thumbnail: property.media.thumbnail || getPropertyImage(property.type),
+                subtitle: property.location.district,
+              }}
+              className="w-9 h-9 rounded-full"
+            />
+            <Link
+              href={`/property/${property.slug}`}
+              className="py-2 px-6 min-w-[6.75rem] h-9 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri whitespace-nowrap"
+            >
+              <span>عرض</span>
+              <ArrowLeft className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

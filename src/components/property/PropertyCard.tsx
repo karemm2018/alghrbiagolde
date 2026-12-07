@@ -9,6 +9,7 @@ import { Property } from '@/lib/mockData';
 import { Bed, Bath, Ruler, MapPin, ArrowLeft, Building2 } from 'lucide-react';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
+import CompareToggleButton from '@/components/compare/CompareToggleButton';
 
 interface PropertyCardProps {
   property: Property;
@@ -114,10 +115,23 @@ export default function PropertyCard({ property }: PropertyCardProps) {
             {renderStatusBadge(property.status)}
           </div>
 
-          <div className="flex items-center justify-start">
+          <div className="flex items-center justify-between gap-2">
             <span className="px-3 py-1 text-xs font-bold text-white bg-slate-900/85 backdrop-blur-md border border-white/10 rounded-md uppercase">
               {property.type === 'annex' ? 'ملحق روف' : property.type === 'villa' ? 'فيلا مستقلة' : property.type === 'penthouse' ? 'بنتهاوس' : 'شقة سكنية'}
             </span>
+            <div className="pointer-events-auto">
+              <CompareToggleButton
+                type="properties"
+                variant="icon"
+                item={{
+                  slug: property.slug,
+                  title: property.title,
+                  thumbnail: property.media.thumbnail || getPropertyImage(property.type),
+                  subtitle: property.location.district,
+                }}
+                className="w-9 h-9 rounded-lg"
+              />
+            </div>
           </div>
         </div>
 

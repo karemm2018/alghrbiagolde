@@ -175,12 +175,12 @@ export default function Footer() {
               <span className="w-1.5 h-4 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
               <span>روابط سريعة</span>
             </h3>
-            <ul className="space-y-2 text-base">
+            <ul className="space-y-3 text-base">
               {QUICK_LINKS.map(({ href, label, Icon }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="group inline-flex items-center gap-2 py-1 text-slate-300 hover:text-gold-light transition-colors duration-200 font-el-messiri max-w-full"
+                    className="group inline-flex items-center gap-2 text-slate-300 hover:text-gold-light transition-colors duration-200 font-el-messiri max-w-full"
                   >
                     <Icon
                       className="w-4 h-4 text-gold-primary/80 group-hover:text-gold-light transition-colors shrink-0"
@@ -199,12 +199,12 @@ export default function Footer() {
               <span className="w-1.5 h-4 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
               <span>مشاريعنا الفاخرة</span>
             </h3>
-            <ul className="space-y-2 text-base">
+            <ul className="space-y-3 text-base">
               {FEATURED_PROJECTS.map(({ href, label }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="group inline-flex items-center gap-2 py-1 text-slate-300 hover:text-gold-light transition-colors duration-200 font-el-messiri max-w-full"
+                    className="group inline-flex items-center gap-2 text-slate-300 hover:text-gold-light transition-colors duration-200 font-el-messiri max-w-full"
                   >
                     <Building2
                       className="w-4 h-4 text-gold-primary/80 group-hover:text-gold-light transition-colors shrink-0"
@@ -227,12 +227,12 @@ export default function Footer() {
             <div className="space-y-2 text-base text-slate-200">
               <a
                 href={CONTACT_INFO.unifiedTelHref}
-                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
+                className="flex items-center gap-3 h-12 pf-control rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span className="font-normal text-white font-el-messiri min-w-0">
+                <span className="font-normal text-white font-el-messiri min-w-0 truncate">
                   الرقم الموحد:{' '}
                   <bdi dir="ltr" className="font-semibold tabular-nums text-gold-light">
                     {CONTACT_INFO.unifiedNumber}
@@ -242,17 +242,17 @@ export default function Footer() {
 
               <a
                 href="tel:0558837846"
-                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
+                className="flex items-center gap-3 h-12 pf-control rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span className="font-normal text-white font-el-messiri tabular-nums" dir="ltr">
+                <span className="font-normal text-white font-el-messiri tabular-nums truncate" dir="ltr">
                   0558837846
                 </span>
               </a>
 
-              <div className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0">
+              <div className="flex items-center gap-3 px-4 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0">
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
@@ -263,12 +263,12 @@ export default function Footer() {
 
               <a
                 href="mailto:info@alghrbia.sa"
-                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
+                className="flex items-center gap-3 h-12 pf-control rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span className="text-slate-200 font-el-messiri break-all" dir="ltr">
+                <span className="text-slate-200 font-el-messiri truncate" dir="ltr">
                   info@alghrbia.sa
                 </span>
               </a>
@@ -300,7 +300,7 @@ export default function Footer() {
                 href={href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
-                className="w-10 h-10 rounded-xl bg-[#081427]/90 border border-gold-primary/35 flex items-center justify-center text-gold-primary hover:bg-gold-primary hover:border-gold-primary hover:text-bg-midnight transition-all duration-250 shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
+                className="w-11 h-11 rounded-xl bg-[#081427]/90 border border-gold-primary/35 flex items-center justify-center text-gold-primary hover:bg-gold-primary hover:border-gold-primary hover:text-bg-midnight transition-all duration-250 shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
                 aria-label={label}
               >
                 {icon}

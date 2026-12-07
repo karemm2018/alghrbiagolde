@@ -684,6 +684,11 @@ html { font-size: 100%; }
   .sr-only {
     margin: 0;
   }
+  /* Fluid control box (v2.6.0 — 44px minimum target + viewport-fluid inline padding) */
+  .pf-control {
+    min-height: 2.75rem;
+    padding-inline: clamp(0.75rem, 1.2vw + 0.4rem, 1.5rem);
+  }
 }
 
 /* Width ladder (--pf-scale-w) for layout-only scaling on computer screens (>= 1024px) */

@@ -13,6 +13,7 @@ import { normalizeProject } from '@/lib/normalizers';
 import CustomSelect from '@/components/ui/CustomSelect';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import { useInquiryStore } from '@/store/useInquiryStore';
+import CompareToggleButton from '@/components/compare/CompareToggleButton';
 import {
   Search,
   MapPin,
@@ -136,6 +137,17 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-white/5 pt-6">
+          <CompareToggleButton
+            type="projects"
+            variant="pill"
+            item={{
+              slug: project.slug,
+              title: project.name,
+              thumbnail: project.media.hero || '/projects/amal-stars-showcase.webp',
+              subtitle: project.location.district,
+            }}
+            className="w-full sm:w-auto h-11 px-4 rounded-xl"
+          />
           <Link
             href={`/properties?project=${project.slug}`}
             className="w-full sm:w-auto py-3 px-6 text-sm font-bold bg-[#0B1930]/90 hover:bg-[#102444] text-white border border-gold-primary/35 hover:border-gold-primary/70 rounded-xl flex items-center justify-center gap-2 transition-all text-center shadow-md"
@@ -265,6 +277,17 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
             </div>
             
             <div className="flex items-center gap-2 shrink-0">
+              <CompareToggleButton
+                type="projects"
+                variant="icon"
+                item={{
+                  slug: project.slug,
+                  title: project.name,
+                  thumbnail: project.media.hero || '/projects/amal-stars-showcase.webp',
+                  subtitle: project.location.district,
+                }}
+                className="w-9 h-9 rounded-full"
+              />
               <a
                 href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
                 target={project.brochureUrl ? "_blank" : undefined}

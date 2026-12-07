@@ -9,6 +9,7 @@ import { Project } from '@/lib/mockData';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
 import { useSectionPreload } from '@/hooks/useSectionPreload';
+import CompareToggleButton from '@/components/compare/CompareToggleButton';
 
 function FeaturedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
   return (
@@ -97,24 +98,35 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 w-full">
+          <div className="flex flex-wrap items-center gap-3 pt-2 w-full">
             <a
               href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
               target={project.brochureUrl ? "_blank" : undefined}
               rel={project.brochureUrl ? "noopener noreferrer" : undefined}
               download={!project.brochureUrl}
-              className="w-full py-2 px-4 h-10 text-sm font-bold btn-premium-gold flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full"
+              className="flex-1 min-w-[9rem] py-2 px-4 h-10 text-sm font-bold btn-premium-gold flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full"
             >
               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>تحميل البروفايل (PDF)</span>
             </a>
             <Link
               href={`/projects/${project.slug}`}
-              className="w-full py-2 px-4 h-10 text-sm font-bold btn-premium-glass flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full"
+              className="flex-1 min-w-[9rem] py-2 px-4 h-10 text-sm font-bold btn-premium-glass flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full"
             >
               <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>استعرض المشروع</span>
             </Link>
+            <CompareToggleButton
+              type="projects"
+              variant="icon"
+              item={{
+                slug: project.slug,
+                title: project.name,
+                thumbnail: project.media.hero || '/projects/amal-stars-showcase.webp',
+                subtitle: project.location.district,
+              }}
+              className="rounded-full"
+            />
           </div>
         </div>
       </div>
@@ -179,6 +191,17 @@ function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; pr
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <CompareToggleButton
+              type="projects"
+              variant="icon"
+              item={{
+                slug: project.slug,
+                title: project.name,
+                thumbnail: project.media.hero || '/projects/amal-stars-showcase.webp',
+                subtitle: project.location.district,
+              }}
+              className="w-9 h-9 rounded-full"
+            />
             <a
               href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
               target={project.brochureUrl ? "_blank" : undefined}

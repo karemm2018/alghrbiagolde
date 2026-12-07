@@ -14,6 +14,7 @@ import { getPropertyBySlug } from '@/app/actions/properties';
 import MediaGallery from '@/components/ui/MediaGallery';
 import FloorPlansSection from '@/components/property/FloorPlansSection';
 import { PropertyFavoriteShare, PropertySidebarInquiry } from '@/components/property/PropertyActions';
+import CompareToggleButton from '@/components/compare/CompareToggleButton';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import {
   Bed,
@@ -177,7 +178,19 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
               <span className="leading-snug">{property.location.address}</span>
             </div>
-            <PropertyFavoriteShare title={property.title} />
+            <div className="flex items-center gap-2 shrink-0">
+              <CompareToggleButton
+                type="properties"
+                variant="icon"
+                item={{
+                  slug: property.slug,
+                  title: property.title,
+                  thumbnail: property.media.thumbnail || '/properties/apartment.webp',
+                  subtitle: property.location.district,
+                }}
+              />
+              <PropertyFavoriteShare title={property.title} />
+            </div>
           </div>
         </section>
 

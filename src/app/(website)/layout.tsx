@@ -4,6 +4,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import InquiryModal from '@/components/layout/InquiryModal';
 import FloatingContact from '@/components/layout/FloatingContact';
+import CompareFloatingDock from '@/components/compare/CompareFloatingDock';
 
 export default function WebsiteLayout({
   children,
@@ -17,6 +18,7 @@ export default function WebsiteLayout({
       <Footer />
       <InquiryModal />
       <FloatingContact />
+      <CompareFloatingDock />
     </>
   );
 }

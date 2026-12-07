@@ -13,6 +13,7 @@ import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { getProjectBySlug, getPropertiesByProjectSlug } from '@/app/actions/properties';
 import MediaGallery from '@/components/ui/MediaGallery';
 import { ProjectSidebarInquiry } from '@/components/property/ProjectActions';
+import CompareToggleButton from '@/components/compare/CompareToggleButton';
 import UnitsCarousel from '@/components/property/UnitsCarousel';
 import FloorPlansSection from '@/components/property/FloorPlansSection';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
@@ -141,7 +142,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <CompareToggleButton
+              type="projects"
+              variant="pill"
+              item={{
+                slug: project.slug,
+                title: project.name,
+                thumbnail: project.media.hero || '/projects/amal-stars-showcase.webp',
+                subtitle: project.location.district,
+              }}
+              className="h-11 px-4"
+            />
             <a
               href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
               target={project.brochureUrl ? "_blank" : undefined}
