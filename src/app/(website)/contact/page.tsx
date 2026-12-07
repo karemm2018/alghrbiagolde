@@ -118,9 +118,9 @@ export default function ContactPage() {
           className="object-cover object-center"
           priority
         />
-        {/* Dark Luxury Gradient Overlay + 12vh top midnight scrim for header brand consistency */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#060D1A]/20 via-[#060D1A]/55 to-[#060D1A] z-10" />
-        <div className="absolute top-0 inset-x-0 h-[12vh] min-h-[5.5rem] bg-gradient-to-b from-[#060D1A]/85 via-[#060D1A]/45 to-transparent z-10 pointer-events-none" aria-hidden="true" />
+        {/* Dark Luxury Gradient Overlay + rich top midnight scrim so mobile & desktop header copy stays crisp */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#060D1A]/75 via-[#060D1A]/65 to-[#060D1A] z-10 pointer-events-none" />
+        <div className="absolute top-0 inset-x-0 h-[28vh] min-h-[14rem] bg-gradient-to-b from-[#060D1A]/90 via-[#060D1A]/55 to-transparent z-10 pointer-events-none" aria-hidden="true" />
 
         {/* Content on Top - Centered Header + 4 Direct Contact Cards */}
         <div className="relative z-20 w-full pt-8 sm:pt-12 lg:pt-8 flex flex-col items-center justify-center">
@@ -318,23 +318,23 @@ export default function ContactPage() {
                       variants={fadeUpVariants}
                       className="pf-type-caption text-slate-600 mb-6 max-w-[25.5rem] leading-relaxed text-start"
                     >
-                      أرسل بياناتك وسيتواصل معك مستشارنا خلال 24 ساعة.
+                      أرسل بياناتك وسنتواصل معك خلال 24س.
                     </motion.p>
 
                     <form onSubmit={handleContactSubmit} className="space-y-4">
-                      {/* Resident / Citizen Selection */}
+                      {/* Resident / Citizen Selection — Single row on mobile and desktop */}
                       <motion.div variants={fadeUpVariants} className="text-start">
-                        <span className="block text-base font-semibold text-slate-700 mb-2">
+                        <span className="block text-base font-semibold text-slate-800 mb-2">
                           الصفة
                         </span>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1 bg-slate-200/40 border border-slate-200/60 rounded-xl">
+                        <div className="grid grid-cols-2 gap-2 p-1 bg-slate-200/80 border border-slate-300/90 rounded-xl">
                           <button
                             type="button"
                             onClick={() => setResidentType('citizen')}
-                            className={`py-2 rounded-lg text-base font-bold transition-all duration-300 font-el-messiri cursor-pointer text-center ${
+                            className={`py-2 rounded-lg text-sm sm:text-base font-bold transition-all duration-300 font-el-messiri cursor-pointer text-center ${
  residentType === 'citizen'
- ? 'bg-white text-gold-deep border border-slate-200/30 shadow-sm font-bold'
- : 'text-slate-600 hover:text-slate-800 bg-transparent'
+ ? 'bg-white text-gold-deep border border-gold-primary/45 shadow-sm font-bold'
+ : 'text-slate-700 hover:text-[#060D1A] bg-transparent'
  }`}
                           >
                             مواطن
@@ -342,10 +342,10 @@ export default function ContactPage() {
                           <button
                             type="button"
                             onClick={() => setResidentType('resident')}
-                            className={`py-2 rounded-lg text-base font-bold transition-all duration-300 font-el-messiri cursor-pointer text-center ${
+                            className={`py-2 rounded-lg text-sm sm:text-base font-bold transition-all duration-300 font-el-messiri cursor-pointer text-center ${
  residentType === 'resident'
- ? 'bg-white text-gold-deep border border-slate-200/30 shadow-sm font-bold'
- : 'text-slate-600 hover:text-slate-800 bg-transparent'
+ ? 'bg-white text-gold-deep border border-gold-primary/45 shadow-sm font-bold'
+ : 'text-slate-700 hover:text-[#060D1A] bg-transparent'
  }`}
                           >
                             مقيم
@@ -355,10 +355,10 @@ export default function ContactPage() {
 
                       {/* Name input */}
                       <motion.div variants={fadeUpVariants} className="text-start">
-                        <label htmlFor="contact-name" className="block text-base font-semibold text-slate-700 mb-2">
+                        <label htmlFor="contact-name" className="block text-base font-semibold text-slate-800 mb-2">
                           الاسم بالكامل
                         </label>
-                        <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
+                        <div className="relative text-slate-500 focus-within:text-gold-deep transition-colors duration-300">
                           <User className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
                           <input
                             id="contact-name"
@@ -366,7 +366,7 @@ export default function ContactPage() {
                             required
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300"
+                            className="w-full bg-white border border-slate-300 hover:border-gold-primary/70 focus:border-gold-deep rounded-xl ps-12 pe-4 py-3 text-base text-[#060D1A] placeholder:text-slate-500 shadow-[inset_0_1px_2px_rgba(6,13,26,0.05)] focus:outline-none focus:ring-2 focus:ring-gold-primary/30 transition-all duration-300"
                             placeholder="الاسم الثلاثي للمستثمر"
                           />
                         </div>
@@ -375,10 +375,10 @@ export default function ContactPage() {
                       {/* Grid: Phone & Email */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <motion.div variants={fadeUpVariants} className="text-start">
-                          <label htmlFor="contact-phone" className="block text-base font-semibold text-slate-700 mb-2">
+                          <label htmlFor="contact-phone" className="block text-base font-semibold text-slate-800 mb-2">
                             رقم الجوال
                           </label>
-                          <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
+                          <div className="relative text-slate-500 focus-within:text-gold-deep transition-colors duration-300">
                             <Phone className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
                             <input
                               id="contact-phone"
@@ -387,24 +387,24 @@ export default function ContactPage() {
                               pattern="^(05|009665|\+9665)\d{8}$"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
-                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-el-messiri tabular-nums"
+                              className="w-full bg-white border border-slate-300 hover:border-gold-primary/70 focus:border-gold-deep rounded-xl ps-12 pe-4 py-3 text-base text-[#060D1A] placeholder:text-slate-500 shadow-[inset_0_1px_2px_rgba(6,13,26,0.05)] focus:outline-none focus:ring-2 focus:ring-gold-primary/30 transition-all duration-300 text-left font-el-messiri tabular-nums"
                               placeholder="05xxxxxxxx"
                             />
                           </div>
                         </motion.div>
 
                         <motion.div variants={fadeUpVariants} className="text-start">
-                          <label htmlFor="contact-email" className="block text-base font-semibold text-slate-700 mb-2">
+                          <label htmlFor="contact-email" className="block text-base font-semibold text-slate-800 mb-2">
                             البريد الإلكتروني (اختياري)
                           </label>
-                          <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
+                          <div className="relative text-slate-500 focus-within:text-gold-deep transition-colors duration-300">
                             <Mail className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
                             <input
                               id="contact-email"
                               type="email"
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
-                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-el-messiri tabular-nums"
+                              className="w-full bg-white border border-slate-300 hover:border-gold-primary/70 focus:border-gold-deep rounded-xl ps-12 pe-4 py-3 text-base text-[#060D1A] placeholder:text-slate-500 shadow-[inset_0_1px_2px_rgba(6,13,26,0.05)] focus:outline-none focus:ring-2 focus:ring-gold-primary/30 transition-all duration-300 text-left font-el-messiri tabular-nums"
                               placeholder="username@domain.com"
                             />
                           </div>
@@ -413,10 +413,10 @@ export default function ContactPage() {
 
                       {/* Dropdown / Subject */}
                       <motion.div variants={fadeUpVariants} className="text-start">
-                        <label htmlFor="contact-subject" className="block text-base font-semibold text-slate-700 mb-2">
+                        <label htmlFor="contact-subject" className="block text-base font-semibold text-slate-800 mb-2">
                           موضوع الاستفسار
                         </label>
-                        <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
+                        <div className="relative text-slate-500 focus-within:text-gold-deep transition-colors duration-300">
                           <HelpCircle className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none z-10" />
                           <CustomSelect
                             id="contact-subject"
@@ -424,17 +424,17 @@ export default function ContactPage() {
                             options={SUBJECT_OPTIONS}
                             value={subject}
                             onChange={setSubject}
-                            buttonClassName="w-full flex items-center justify-between gap-2 bg-white border border-slate-200/80 hover:border-gold-primary focus:border-gold-primary rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 cursor-pointer font-el-messiri"
+                            buttonClassName="w-full flex items-center justify-between gap-2 bg-white border border-slate-300 hover:border-gold-primary/70 focus:border-gold-deep rounded-xl ps-12 pe-4 py-3 text-base text-[#060D1A] shadow-[inset_0_1px_2px_rgba(6,13,26,0.05)] focus:outline-none focus:ring-2 focus:ring-gold-primary/30 transition-all duration-300 cursor-pointer font-el-messiri"
                           />
                         </div>
                       </motion.div>
 
                       {/* Message body */}
                       <motion.div variants={fadeUpVariants} className="text-start">
-                        <label htmlFor="contact-message" className="block text-base font-semibold text-slate-700 mb-2">
+                        <label htmlFor="contact-message" className="block text-base font-semibold text-slate-800 mb-2">
                           تفاصيل الرسالة الاستثمارية
                         </label>
-                        <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
+                        <div className="relative text-slate-500 focus-within:text-gold-deep transition-colors duration-300">
                           <MessageCircle className="absolute start-3.5 top-3.5 w-4 h-4 pointer-events-none" />
                           <textarea
                             id="contact-message"
@@ -442,7 +442,7 @@ export default function ContactPage() {
                             rows={3}
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
-                            className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 resize-none"
+                            className="w-full bg-white border border-slate-300 hover:border-gold-primary/70 focus:border-gold-deep rounded-xl ps-12 pe-4 py-3 text-base text-[#060D1A] placeholder:text-slate-500 shadow-[inset_0_1px_2px_rgba(6,13,26,0.05)] focus:outline-none focus:ring-2 focus:ring-gold-primary/30 transition-all duration-300 resize-none"
                             placeholder="اكتب استفسارك بالتفصيل للمشروع أو المواصفات..."
                           />
                         </div>
@@ -602,9 +602,12 @@ export default function ContactPage() {
                           href={buildWhatsAppUrl('السلام عليكم، أرغب في التواصل مع مكتب فرع جدة.')}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="py-3 px-6 border border-slate-200 hover:border-gold-primary bg-white hover:bg-gold-primary/10 text-slate-700 hover:text-gold-deep rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"
+                          className="py-3 px-6 bg-[#137347] hover:bg-[#0F5D39] border border-emerald-600/30 text-white rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"
                         >
-                          <MessageCircle className="w-4 h-4" /> مراسلة فورية
+                          <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.454 5.709 1.455h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                          </svg>
+                          <span>مراسلة فورية</span>
                         </a>
                       </motion.div>
                     </motion.div>
@@ -655,9 +658,12 @@ export default function ContactPage() {
                           href={buildWhatsAppUrl('السلام عليكم، أرغب في التواصل مع مكتب فرع الرياض.')}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="py-3 px-6 border border-slate-200 hover:border-gold-primary bg-white hover:bg-gold-primary/10 text-slate-700 hover:text-gold-deep rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"
+                          className="py-3 px-6 bg-[#137347] hover:bg-[#0F5D39] border border-emerald-600/30 text-white rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"
                         >
-                          <MessageCircle className="w-4 h-4" /> مراسلة فورية
+                          <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.454 5.709 1.455h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                          </svg>
+                          <span>مراسلة فورية</span>
                         </a>
                       </motion.div>
                     </motion.div>
@@ -746,9 +752,9 @@ export default function ContactPage() {
                 <Instagram className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">إنستغرام</h4>
-              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1" dir="ltr">@alghrbiagolden</span>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1 text-start"><bdi dir="ltr">@alghrbiagolden</bdi></span>
               <p className="pf-type-caption text-slate-600 leading-relaxed mt-3 mb-6 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
-                تغطياتنا الميدانية وجولاتنا الحية لمشاريعنا الفاخرة.
+                جولات يومية ولقطات حصرية من قلب مشاريعنا السكنية.
               </p>
             </div>
             <a
@@ -775,9 +781,9 @@ export default function ContactPage() {
                 <Youtube className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">يوتيوب</h4>
-              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1" dir="ltr">Golden Western</span>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1 text-start"><bdi dir="ltr">Golden Western</bdi></span>
               <p className="pf-type-caption text-slate-600 leading-relaxed mt-3 mb-6 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
-                عروض سينمائية وجولات فيديو عالية الدقة لوحداتنا.
+                أفلام معمارية وجولات مرئية فاخرة بتفاصيل عالية الدقة.
               </p>
             </div>
             <a
@@ -804,9 +810,9 @@ export default function ContactPage() {
                 <Linkedin className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">لينكد إن</h4>
-              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1" dir="ltr">company/alghrbiagolden</span>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1 text-start"><bdi dir="ltr">company/alghrbiagolden</bdi></span>
               <p className="pf-type-caption text-slate-600 leading-relaxed mt-3 mb-6 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
-                تواصل معنا للمشاركات المهنية والشراكات الاستراتيجية.
+                أخبارنا المؤسسية وشراكاتنا الاستراتيجية وفرص التعاون.
               </p>
             </div>
             <a
@@ -835,9 +841,9 @@ export default function ContactPage() {
                 </svg>
               </div>
               <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">منصة إكس</h4>
-              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1" dir="ltr">@alghrbiagolden</span>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1 text-start"><bdi dir="ltr">@alghrbiagolden</bdi></span>
               <p className="pf-type-caption text-slate-600 leading-relaxed mt-3 mb-6 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
-                آخر أخبار التطوير العقاري وتحديثات مشاريعنا الجارية.
+                تحديثات فورية عن الطروحات الجديدة وأبرز أخبار السوق.
               </p>
             </div>
             <a

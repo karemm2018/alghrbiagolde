@@ -26,14 +26,14 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
 
   return (
     <section ref={preloadRef} className="relative w-full overflow-hidden py-20 bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50 shadow-inner" data-pf-full-bleed>
-      <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Info Details */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={SECTION_VIEWPORT}
           variants={createStaggerContainer(0.16, 0.08)}
-          className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-start space-y-4 lg:space-y-6 z-10"
+          className="lg:col-span-5 xl:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-start space-y-4 lg:space-y-6 z-10"
         >
           <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
             تجربة غامرة فريدة
@@ -56,8 +56,8 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
           </motion.div>
         </motion.div>
 
-        {/* Interactive Panorama Canvas — deferred until lookahead zone so WebGL & 360 texture never contend with Hero */}
-        <div className="lg:col-span-6 w-full z-10 rounded-2xl overflow-hidden border border-gold-primary/30 shadow-[0_25px_60px_rgba(0,0,0,0.5)] bg-bg-royal/20 p-1 hover:border-gold-primary/50 transition-all duration-500">
+        {/* Interactive Panorama Canvas — wider 7/12 (8/12 xl) architectural frame closing empty gap */}
+        <div className="lg:col-span-7 xl:col-span-8 w-full z-10 rounded-2xl overflow-hidden border border-gold-primary/40 shadow-[0_25px_60px_rgba(0,0,0,0.5)] bg-bg-royal/20 p-1 hover:border-gold-primary/65 transition-all duration-500">
           {preloadViewer ? (
             <PanoramaViewer
               imageSrc="/projects/panorama-penthouse.webp"

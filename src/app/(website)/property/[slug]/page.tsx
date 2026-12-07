@@ -150,37 +150,35 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           </ol>
         </nav>
 
-        {/* 2. Title & Action Row */}
-        <section className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-6">
-          <div>
-            <div className="flex flex-wrap items-center gap-3 mb-3">
-              <span className="px-4 py-1 text-xs font-bold border rounded-full bg-gold-primary/10 text-gold-light border-gold-primary/20 font-el-messiri">
-                {propertyTypeLabel}
-              </span>
-              <span className={`px-4 py-1 text-xs font-bold border rounded-full font-el-messiri ${statusColorClass}`}>
-                {propertyStatusLabel}
-              </span>
-              {property.project.slug !== 'independent' && property.project.slug && (
-                <Link
-                  href={`/projects/${property.project.slug}`}
-                  className="inline-flex items-center gap-2 px-4 py-1 text-sm font-bold border rounded-full bg-brand-primary/10 text-brand-light border-brand-primary/20 hover:border-gold-primary/40 hover:text-gold-light transition-all font-el-messiri"
-                >
-                  <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                  <span>{property.project.name}</span>
-                </Link>
-              )}
-            </div>
-            <h1 className="pf-type-h1 font-bold text-white font-el-messiri">
-              {property.title}
-            </h1>
-            <div className="flex items-center gap-2 mt-2 text-base text-text-muted">
-              <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
-              <span>{property.location.address}</span>
-            </div>
+        {/* 2. Title & Inline Share Row */}
+        <section className="border-b border-white/10 pb-6">
+          <div className="flex flex-wrap items-center gap-3 mb-3">
+            <span className="px-4 py-1 text-xs font-bold border rounded-full bg-gold-primary/10 text-gold-light border-gold-primary/20 font-el-messiri">
+              {propertyTypeLabel}
+            </span>
+            <span className={`px-4 py-1 text-xs font-bold border rounded-full font-el-messiri ${statusColorClass}`}>
+              {propertyStatusLabel}
+            </span>
+            {property.project.slug !== 'independent' && property.project.slug && (
+              <Link
+                href={`/projects/${property.project.slug}`}
+                className="inline-flex items-center gap-2 px-4 py-1 text-sm font-bold border rounded-full bg-brand-primary/10 text-brand-light border-brand-primary/20 hover:border-gold-primary/40 hover:text-gold-light transition-all font-el-messiri"
+              >
+                <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+                <span>{property.project.name}</span>
+              </Link>
+            )}
           </div>
-
-          {/* Share & Favorite Component (Client Side) */}
-          <PropertyFavoriteShare title={property.title} />
+          <h1 className="pf-type-h1 font-bold text-white font-el-messiri">
+            {property.title}
+          </h1>
+          <div className="flex items-center justify-between gap-4 mt-3">
+            <div className="flex items-center gap-2 text-base text-text-muted min-w-0">
+              <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
+              <span className="leading-snug">{property.location.address}</span>
+            </div>
+            <PropertyFavoriteShare title={property.title} />
+          </div>
         </section>
 
         {/* 3. Reusable Client Photo Gallery & Video Player (Full Width) */}
@@ -195,7 +193,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           <div className="flex flex-col gap-6 justify-between h-full">
             
             {/* Pricing Card */}
-            <section className="bg-[#0E203D]/60 backdrop-blur-xl border border-gold-primary/45 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden flex-1 flex flex-col justify-center">
+            <section className="bg-[#081427]/90 backdrop-blur-xl border border-gold-primary/45 rounded-2xl p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.1)] relative overflow-hidden flex-1 flex flex-col justify-center">
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep"></div>
               
               <span className="text-xs text-text-muted block mb-1">قيمة العقار الإجمالية</span>
@@ -203,17 +201,17 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <PriceDisplay amount={property.pricing.price} />
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 border-t border-white/10 pt-6 text-xs text-text-secondary">
-                <div className="min-w-0">
+              <div className="grid grid-cols-2 items-center border-t border-white/10 pt-6">
+                <div className="min-w-0 text-center pe-3">
                   <span className="text-xs text-text-muted block mb-1">سعر المتر المربع</span>
-                  <span className="font-bold text-white font-el-messiri text-xs sm:text-sm inline-flex items-center gap-1">
+                  <span className="font-bold text-white font-el-messiri text-sm sm:text-base inline-flex items-center justify-center gap-1 whitespace-nowrap">
                     <PriceDisplay amount={property.pricing.pricePerMeter} />
                     <span>/ م²</span>
                   </span>
                 </div>
-                <div className="min-w-0 border-s border-white/5 ps-3">
+                <div className="min-w-0 text-center border-s border-gold-primary/25 ps-3">
                   <span className="text-xs text-text-muted block mb-1">قابلية التفاوض</span>
-                  <span className={`font-bold text-xs sm:text-sm ${property.pricing.isNegotiable ? 'text-emerald-300' : 'text-text-muted'}`}>
+                  <span className="font-bold text-white font-el-messiri text-sm sm:text-base block">
                     {property.pricing.isNegotiable ? 'قابل للتفاوض' : 'السعر نهائي'}
                   </span>
                 </div>
@@ -221,7 +219,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             </section>
 
             {/* Inquiry Card */}
-            <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex-1 flex flex-col justify-center">
+            <section className="bg-[#081427]/88 backdrop-blur-xl border border-gold-primary/35 rounded-2xl p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] flex-1 flex flex-col justify-center">
               <h3 className="text-sm sm:text-base font-bold text-white mb-4 font-el-messiri">استفسر عن العقار</h3>
               <PropertySidebarInquiry whatsappLink={whatsappLink} />
             </section>
@@ -229,7 +227,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           </div>
 
           {/* Left side: Map Stretching to match height of stacked cards */}
-          <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between h-full min-h-[21.875rem]">
+          <section className="bg-[#081427]/88 backdrop-blur-xl border border-gold-primary/35 rounded-2xl p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between h-full min-h-[21.875rem]">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div>
                 <h2 className="pf-type-h3 font-bold text-white font-el-messiri flex items-center gap-2">
@@ -261,7 +259,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         </div>
 
         {/* 5. Specifications Grid Panel (Full Width) */}
-        <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <section className="bg-[#081427]/88 backdrop-blur-xl border border-gold-primary/35 rounded-2xl p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)]">
           <h2 className="pf-type-h3 font-bold text-white mb-6 font-el-messiri flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-gold-primary" />
             <span>مواصفات وتفاصيل الوحدة</span>

@@ -58,7 +58,7 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
               <span>{project.location.district}، {project.location.city}</span>
             </div>
 
-            <p className="pf-type-caption text-text-secondary leading-relaxed mb-6 max-w-[27rem] line-clamp-4 text-start">
+            <p className="pf-type-caption text-text-secondary leading-relaxed mb-6 max-w-[27rem] line-clamp-2 text-start">
               {project.description}
             </p>
 

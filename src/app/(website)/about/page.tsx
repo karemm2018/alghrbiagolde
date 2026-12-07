@@ -347,12 +347,17 @@ export default function AboutPage() {
                     <div className="absolute inset-0 bg-slate-900/10 group-hover/img2:opacity-0 transition-opacity duration-300" />
                   </motion.div>
 
-                  {/* Static Luxury Crest Badge (contained cleanly inside collage corner at all font-zoom levels) */}
+                  {/* Architectural Experience Plaque — Anchored cleanly in top-start corner with dark midnight glass */}
                   <div
-                    className="absolute top-3 end-3 sm:top-4 sm:end-4 w-[clamp(6.5rem,30%,7.5rem)] aspect-square bg-gold-light bg-gradient-to-br from-[#9A7A40] via-gold-primary to-gold-light border border-gold-light/45 rounded-full p-3 z-25 flex flex-col items-center justify-center text-center shadow-lg pointer-events-none"
+                    className="absolute top-4 start-4 bg-[#060D1A] border border-gold-primary/50 rounded-2xl px-4 py-3 z-25 flex items-center gap-3 shadow-[0_14px_36px_rgba(6,13,26,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] pointer-events-none"
                   >
-                    <span className="block text-sm font-bold text-bg-midnight leading-tight font-el-messiri">15 عامًا من</span>
-                    <span className="block text-xs font-bold text-bg-midnight font-el-messiri mt-1">الحرفية</span>
+                    <span className="pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none" dir="ltr">
+                      15+
+                    </span>
+                    <div className="border-s border-gold-primary/35 ps-3 text-start">
+                      <span className="block text-sm font-bold text-white leading-tight font-el-messiri">عاماً من</span>
+                      <span className="block text-xs font-semibold text-gold-light font-el-messiri mt-1">الحرفية والريادة</span>
+                    </div>
                   </div>
                 </motion.div>
               </div>

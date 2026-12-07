@@ -289,7 +289,7 @@ export default function Footer() {
               </li>
             </ul>
             <p className="text-xs text-slate-400">
-              &copy; {new Date().getFullYear()} الغربية الذهبية (GOLDEN WESTERN). جميع الحقوق محفوظة.
+              &copy; {new Date().getFullYear()} الغربية الذهبية. جميع الحقوق محفوظة.
             </p>
           </div>
 

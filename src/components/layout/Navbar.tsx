@@ -132,9 +132,9 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="lg:hidden absolute top-full left-0 right-0 w-full mt-3 z-40 max-h-[75dvh] overflow-y-auto rounded-[2rem]"
+            className="lg:hidden absolute top-full left-0 right-0 w-full mt-3 z-40 max-h-[75dvh] overflow-y-auto rounded-2xl"
           >
-            <div className="p-6 bg-[#08172D]/82 backdrop-blur-2xl border border-white/25 rounded-[2rem] shadow-[0_24px_60px_rgba(0,0,0,0.75),inset_0_1.5px_1px_rgba(255,255,255,0.28)] flex flex-col gap-3">
+            <div className="p-6 bg-[#071326]/92 backdrop-blur-2xl border border-gold-primary/30 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.82),inset_0_1px_1px_rgba(255,255,255,0.18)] flex flex-col gap-3">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 const Icon = link.icon;
