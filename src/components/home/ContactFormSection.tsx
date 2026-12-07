@@ -173,8 +173,8 @@ export default function ContactFormSection() {
     <section id="contact-section" className="relative w-full py-16 sm:py-24 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 z-10 overflow-x-clip" data-pf-full-bleed>
       <div className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[37.5rem] h-[37.5rem] bg-gradient-to-r from-gold-primary/10 via-brand-primary/10 to-gold-primary/10 rounded-full blur-3xl z-0 pointer-events-none opacity-80"></div>
 
-      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 text-center">
-        <div className="space-y-3 sm:space-y-4 max-w-3xl mx-auto">
+      <div className="relative w-full px-5 sm:px-7 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 text-center">
+        <div className="space-y-3 sm:space-y-4 max-w-3xl mx-auto px-2 sm:px-0">
           <div className="flex items-center justify-center gap-3">
             <div className="h-[2px] w-12 bg-gold-primary"></div>
             <span className="text-xs sm:text-sm font-bold text-gold-primary font-el-messiri">اتصل بنا</span>

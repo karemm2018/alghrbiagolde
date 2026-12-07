@@ -88,7 +88,7 @@ export default function HeroSection() {
         variants={{
           visible: { transition: { staggerChildren: 0.25 } }
         }}
-        className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center z-20 flex flex-col items-center justify-center pb-16 sm:pb-24 pt-12"
+        className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center z-20 flex flex-col items-center justify-center pb-16 sm:pb-24 pt-12"
       >
         <motion.h1
           variants={fadeUpVariants}

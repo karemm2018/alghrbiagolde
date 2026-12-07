@@ -45,7 +45,7 @@ export default function WhyUsSection() {
       <div className="absolute top-0 start-1/4 w-[25rem] h-[25rem] bg-gradient-to-br from-gold-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-0 end-1/4 w-[25rem] h-[25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none" />
 
-      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
+      <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"

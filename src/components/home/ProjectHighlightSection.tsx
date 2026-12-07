@@ -247,7 +247,7 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
 
   return (
     <section ref={preloadRef} id="projects-section" data-pf-full-bleed className="bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 py-20 sm:py-24">
-      <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
+      <div className="w-full px-5 sm:px-7 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"

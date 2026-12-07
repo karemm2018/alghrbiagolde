@@ -100,7 +100,7 @@ export default function TestimonialsSection() {
       <div className="absolute top-0 end-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-gold-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
       <div className="absolute bottom-0 start-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
-      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
+      <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -116,7 +116,7 @@ export default function TestimonialsSection() {
           </motion.h2>
         </motion.div>
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-12">
+        <div className="relative max-w-4xl mx-auto px-0 sm:px-10">
           <motion.div
             whileHover={shouldReduceMotion ? {} : { scale: 1.01, y: -4 }}
             transition={{ type: "spring", stiffness: 400, damping: 22 }}

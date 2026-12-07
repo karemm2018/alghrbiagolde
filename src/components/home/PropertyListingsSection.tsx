@@ -384,7 +384,7 @@ export default function PropertyListingsSection({
   return (
     <div ref={preloadRef} className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-b border-border-gold/15 pb-16" data-pf-full-bleed>
       {/* Category Tabs */}
-      <section className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto pb-6 pt-4 sm:pb-10 sm:pt-8">
+      <section className="w-full px-5 sm:px-7 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto pb-6 pt-4 sm:pb-10 sm:pt-8">
         <div role="group" aria-label="تصفية حسب نوع العقار" className="grid w-full grid-cols-6 gap-2 rounded-2xl border border-border-gold/15 bg-bg-royal/20 p-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
           {[
             { id: 'all', label: 'الكل' },
@@ -412,7 +412,7 @@ export default function PropertyListingsSection({
       </section>
 
       {/* Main Listings Section */}
-      <section id="listings-section" className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto scroll-mt-28">
+      <section id="listings-section" className="w-full px-5 sm:px-7 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto scroll-mt-28">
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-5 mb-6 sm:mb-10">
           <div className="w-full md:w-auto text-center md:text-start">
             <span className="block text-xs font-semibold text-gold-primary uppercase">قائمتنا المحدثة</span>

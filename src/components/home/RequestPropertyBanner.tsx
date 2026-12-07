@@ -20,7 +20,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
       {/* Light Background Divider */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] -skew-y-2 origin-top-right border-y border-border-gold/25 z-0 shadow-inner"></div>
 
-      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-8 lg:gap-10">
+      <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-8 lg:gap-10">
 
         {/* Text Column */}
         <motion.div
@@ -64,7 +64,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             </span>
           </motion.div>
 
-          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 max-w-lg leading-relaxed mt-2 text-center md:text-start">
+          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 max-w-lg leading-relaxed mt-2 text-center md:text-start px-2 sm:px-0">
             لا داعي للبحث الطويل والمجهد. حدد مواصفات منزلك أو استثمارك العقاري وسيقوم مستشارونا الماليون والعقاريون بتوفير أفضل الفرص المتوافقة مع تطلعاتك.
           </motion.p>
 

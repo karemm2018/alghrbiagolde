@@ -28,7 +28,7 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
     <section ref={preloadRef} className="relative w-full overflow-hidden py-20 sm:py-24 bg-bg-deep" data-pf-full-bleed>
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50 z-0 shadow-inner"></div>
 
-      <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Info Details */}
         <motion.div
           initial="hidden"
@@ -43,7 +43,7 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
           <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-2xl xl:text-3xl font-bold text-bg-midnight liquid-gold-heading lg:whitespace-nowrap">
             جولة افتراضية تفاعلية 360°
           </motion.h2>
-          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 leading-relaxed max-w-md text-start">
+          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 leading-relaxed max-w-md text-center lg:text-start px-2 sm:px-0">
             عش تجربة التواجد الفعلي داخل أرقى مشاريعنا السكنية. اسحب الصورة البانورامية للمشاهدة حولك واكتشف التفاصيل الهندسية والتشطيبات الفاخرة للغرف المزدوجة والصالات الواسعة.
           </motion.p>
           <motion.div variants={fadeUpVariants} className="flex flex-wrap gap-4 pt-2">

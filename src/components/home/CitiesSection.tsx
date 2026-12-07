@@ -52,7 +52,7 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
 
   return (
     <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-t border-border-gold/15 pt-20 sm:pt-24 lg:pt-28 pb-16" data-pf-full-bleed>
-      <section className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
+      <section className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"

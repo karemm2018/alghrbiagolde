@@ -33,7 +33,7 @@ export default function PartnersMarquee() {
           whileInView="visible"
           viewport={SECTION_VIEWPORT}
           variants={createStaggerContainer(0.16, 0.06)}
-          className="flex flex-col items-center text-center mb-16 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto"
+          className="flex flex-col items-center text-center mb-16 w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto"
         >
           <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3.5">
             شركاء النجاح
