@@ -106,8 +106,8 @@ export default function PropertyCard({ property }: PropertyCardProps) {
         
         {/* Unified Image Overlay Badges (Flex-col justify-between prevents top/bottom overlap at 200% zoom) */}
         <div className="absolute inset-0 p-3 z-20 flex flex-col justify-between gap-2 pointer-events-none">
-          <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <div className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-white bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-full shadow-md max-w-[65%] min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1 px-3 py-1 text-sm font-semibold text-white bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-full shadow-md max-w-[65%] min-w-0">
               <MapPin className="w-3 h-3 text-gold-primary shrink-0" />
               <span className="truncate">{property.location.district}، {property.location.city}</span>
             </div>
@@ -115,7 +115,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           </div>
 
           <div className="flex items-center justify-start">
-            <span className="px-2.5 py-1 text-xs font-bold text-white bg-slate-900/85 backdrop-blur-md border border-white/10 rounded-md uppercase">
+            <span className="px-3 py-1 text-xs font-bold text-white bg-slate-900/85 backdrop-blur-md border border-white/10 rounded-md uppercase">
               {property.type === 'annex' ? 'ملحق روف' : property.type === 'villa' ? 'فيلا مستقلة' : property.type === 'penthouse' ? 'بنتهاوس' : 'شقة سكنية'}
             </span>
           </div>
@@ -132,56 +132,56 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-col flex-1 p-3.5 sm:p-4 text-start justify-between min-w-0">
+      <div className="flex flex-col flex-1 p-4 text-start justify-between min-w-0">
         <div>
           {/* Project Name */}
-          <motion.div variants={itemVariants} className="flex items-center gap-1.5 mb-1.5 text-base font-semibold text-text-muted">
+          <motion.div variants={itemVariants} className="flex items-center gap-2 mb-2 text-base font-semibold text-text-muted">
             <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span className="line-clamp-1">{property.project.name}</span>
           </motion.div>
 
           {/* Title */}
-          <motion.h3 variants={itemVariants} className="text-base font-bold text-text-primary mb-2.5 line-clamp-1 leading-snug group-hover:text-gold-light transition-colors">
+          <motion.h3 variants={itemVariants} className="text-base font-bold text-text-primary mb-3 line-clamp-1 leading-snug group-hover:text-gold-light transition-colors">
             {property.title}
           </motion.h3>
 
           {/* Key Specs Icons (Always 3 columns in a single compact row) */}
-          <motion.div variants={itemVariants} className="grid grid-cols-3 gap-1 py-1.5 px-1 sm:px-2 rounded-xl bg-white/[0.04] border border-white/10 mb-3 text-xs text-text-secondary">
-            <div className="flex flex-col items-center justify-center gap-0.5 text-center min-w-0">
+          <motion.div variants={itemVariants} className="grid grid-cols-3 gap-1 py-2 px-1 sm:px-2 rounded-xl bg-white/[0.04] border border-white/10 mb-3 text-sm text-text-secondary">
+            <div className="flex flex-col items-center justify-center gap-1 text-center min-w-0">
               <span className="text-xs text-text-muted uppercase">الغرف</span>
               <div className="flex items-center gap-1">
                 <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs">{property.specs.bedrooms}</span>
+                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{property.specs.bedrooms}</span>
               </div>
             </div>
-            <div className="flex flex-col items-center justify-center gap-0.5 text-center border-x border-white/10 min-w-0">
+            <div className="flex flex-col items-center justify-center gap-1 text-center border-x border-white/10 min-w-0">
               <span className="text-xs text-text-muted uppercase">الحمامات</span>
               <div className="flex items-center gap-1">
                 <Bath className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs">{property.specs.bathrooms}</span>
+                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{property.specs.bathrooms}</span>
               </div>
             </div>
-            <div className="flex flex-col items-center justify-center gap-0.5 text-center min-w-0">
+            <div className="flex flex-col items-center justify-center gap-1 text-center min-w-0">
               <span className="text-xs text-text-muted uppercase">المساحة</span>
               <div className="flex items-center gap-1">
                 <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs">{formatArea(property.specs.area)}</span>
+                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{formatArea(property.specs.area)}</span>
               </div>
             </div>
           </motion.div>
         </div>
 
         {/* Bottom Row: Price and Button (Wraps cleanly on ultra-narrow screens) */}
-        <motion.div variants={itemVariants} className="border-t border-white/10 pt-2.5 mt-auto flex flex-wrap items-center justify-between gap-2 min-w-0">
+        <motion.div variants={itemVariants} className="border-t border-white/10 pt-3 mt-auto flex flex-wrap items-center justify-between gap-2 min-w-0">
           <div className="text-start min-w-0">
-            <span className="text-xs text-text-muted block leading-none mb-1">السعر الإجمالي</span>
-            <span className="text-xs sm:text-sm lg:text-base font-bold text-gold-primary font-el-messiri whitespace-nowrap leading-none block">
+            <span className="text-sm text-text-muted block leading-none mb-1">السعر الإجمالي</span>
+            <span className="text-base font-bold text-gold-primary font-el-messiri whitespace-nowrap leading-none block">
               <PriceDisplay amount={property.pricing.price} />
             </span>
           </div>
           <Link
             href={`/property/${property.slug}`}
-            className="shrink-0 flex items-center justify-center gap-1.5 py-1.5 px-5 sm:px-6 h-9 text-sm font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md whitespace-nowrap"
+            className="shrink-0 flex items-center justify-center gap-2 py-2 px-6 h-9 text-base font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md whitespace-nowrap"
           >
             <span>عرض التفاصيل</span>
             <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300" />

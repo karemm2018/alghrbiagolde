@@ -51,22 +51,22 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
   ];
 
   return (
-    <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-t border-border-gold/15 pt-20 sm:pt-24 lg:pt-28 pb-16" data-pf-full-bleed>
-      <section className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
+    <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-t border-border-gold/15 pt-20 pb-16" data-pf-full-bleed>
+      <section className="w-full px-6 sm:px-8 lg:px-0 lg:pt-8 lg:w-[var(--pf-framed-width)] mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={SECTION_VIEWPORT}
           variants={createStaggerContainer(0.16, 0.06)}
-          className="flex flex-col items-center text-center mb-10 sm:mb-14"
+          className="flex flex-col items-center text-center mb-8 sm:mb-12"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs sm:text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3.5">
+          <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-xs sm:text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-4">
             وجهاتنا الرئيسية
           </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-bold text-text-primary mb-3 liquid-gold-heading">
+          <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-text-primary mb-3 liquid-gold-heading">
             اختر وجهتك المفضلة في المملكة
           </motion.h2>
-          <motion.p variants={fadeUpVariants} className="text-base text-text-secondary max-w-xl mx-auto">
+          <motion.p variants={fadeUpVariants} className="pf-type-caption text-text-secondary max-w-[24rem] mx-auto">
             نساعدك على امتلاك منزل أحلامك في أرقى أحياء المدن الرئيسية
           </motion.p>
         </motion.div>
@@ -93,7 +93,7 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
               >
                 {/* Selection Indicator Badge */}
                 {isSelected && (
-                  <span className="absolute top-3 end-3 z-30 bg-gold-primary text-bg-midnight p-1.5 rounded-full shadow-lg border border-gold-light/20 flex items-center justify-center">
+                  <span className="absolute top-3 end-3 z-30 bg-gold-primary text-bg-midnight p-2 rounded-full shadow-lg border border-gold-light/20 flex items-center justify-center">
                     <svg className="w-3.5 h-3.5 text-bg-midnight stroke-[3.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
@@ -116,9 +116,9 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
                 </div>
 
                 <div className="absolute bottom-4 start-4 sm:bottom-6 sm:start-6 z-20 text-start">
-                  <h3 className="text-lg md:text-xl font-bold text-white mb-1 font-el-messiri">{city.name}</h3>
+                  <h3 className="pf-type-h3 font-bold text-white mb-1 font-el-messiri">{city.name}</h3>
                   <p className="text-base text-gold-light font-semibold">{city.subtitle}</p>
-                  <p className="text-sm text-white/95 font-medium mt-1.5 font-el-messiri tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+                  <p className="text-sm text-white/95 font-medium mt-2 font-el-messiri tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
                     <span className="text-gold-pale font-bold">{city.count}</span> عقار متاح
                   </p>
                 </div>

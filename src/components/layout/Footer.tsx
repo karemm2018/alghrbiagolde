@@ -49,9 +49,9 @@ export default function Footer() {
 
       <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
         {/* Main 4-Column Architectural Grid (Strict 4 columns on desktop >= 1024px) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6 mb-14 text-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 mb-12 text-start">
           {/* Column 1: Brand Identity & Official Licenses */}
-          <div className="flex flex-col space-y-5 min-w-0">
+          <div className="flex flex-col space-y-6 min-w-0">
             <div className="inline-flex items-center gap-3 w-fit group">
               <Link
                 href="/"
@@ -69,26 +69,26 @@ export default function Footer() {
               <div>
                 <Link
                   href="/"
-                  className="block text-xl font-bold text-white group-hover:text-gold-light transition-colors leading-tight font-el-messiri"
+                  className="block pf-type-h3 font-bold text-white group-hover:text-gold-light transition-colors leading-tight font-el-messiri"
                 >
                   الغربية الذهبية
                 </Link>
-                <p className="text-xs text-gold-primary/85 tracking-[0.22em] font-serif uppercase font-medium mt-0.5">
+                <p className="text-xs text-gold-primary/85 tracking-[0.22em] font-serif uppercase font-medium mt-1">
                   GOLDEN WESTERN
                 </p>
               </div>
             </div>
 
             <p className="text-base text-slate-300 leading-relaxed font-el-messiri text-start">
-              نطوّر مجمعات سكنية وفللاً فاخرة في المملكة بمعايير معمارية راقية تليق بتطلعاتكم.
+              نطوّر مجمعات سكنية وفللاً فاخرة بمعايير معمارية راقية.
             </p>
 
             {/* Official Accreditation Plaques */}
-            <div className="space-y-2.5 pt-1 max-w-[18.5rem]">
-              <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.96] border border-gold-primary/30 shadow-sm">
+            <div className="space-y-3 pt-1 max-w-[18.5rem]">
+              <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/[0.96] border border-gold-primary/30 shadow-sm">
                 <div className="text-start min-w-0">
                   <span className="block text-xs text-slate-500 font-medium">الترخيص العقاري (فال)</span>
-                  <span className="block text-sm font-bold text-slate-900 font-el-messiri tabular-nums mt-0.5">1200021665</span>
+                  <span className="block text-sm font-bold text-slate-900 font-el-messiri tabular-nums mt-1">1200021665</span>
                 </div>
                 <div className="relative w-11 h-9 flex items-center justify-center shrink-0">
                   <Image
@@ -101,10 +101,10 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.96] border border-gold-primary/30 shadow-sm">
+              <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/[0.96] border border-gold-primary/30 shadow-sm">
                 <div className="text-start min-w-0">
                   <span className="block text-xs text-slate-500 font-medium">الهيئة العامة للعقار</span>
-                  <span className="block text-sm font-bold text-slate-900 font-el-messiri tabular-nums mt-0.5">1100018593</span>
+                  <span className="block text-sm font-bold text-slate-900 font-el-messiri tabular-nums mt-1">1100018593</span>
                 </div>
                 <div className="relative w-16 h-9 flex items-center justify-center shrink-0">
                   <Image
@@ -120,8 +120,8 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links — Clean Text + Icon + Arrow (No Cards, No Underlines) */}
-          <div className="flex flex-col space-y-5 min-w-0">
-            <h3 className="text-lg font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">
+          <div className="flex flex-col space-y-6 min-w-0">
+            <h3 className="pf-type-h3 font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">
               روابط سريعة
             </h3>
             <ul className="space-y-3 text-base">
@@ -129,7 +129,7 @@ export default function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="group inline-flex items-center gap-2 py-0.5 text-slate-200 hover:text-gold-light transition-colors duration-250 font-el-messiri max-w-full"
+                    className="group inline-flex items-center gap-2 py-1 text-slate-200 hover:text-gold-light transition-colors duration-250 font-el-messiri max-w-full"
                   >
                     <Icon
                       className="w-4 h-4 text-gold-primary/85 group-hover:text-gold-light transition-colors shrink-0"
@@ -147,8 +147,8 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Featured Projects — Clean Text + Icon + Arrow */}
-          <div className="flex flex-col space-y-5 min-w-0">
-            <h3 className="text-lg font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">
+          <div className="flex flex-col space-y-6 min-w-0">
+            <h3 className="pf-type-h3 font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">
               مشاريعنا الفاخرة
             </h3>
             <ul className="space-y-3 text-base">
@@ -156,7 +156,7 @@ export default function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="group inline-flex items-center gap-2 py-0.5 text-slate-200 hover:text-gold-light transition-colors duration-250 font-el-messiri max-w-full"
+                    className="group inline-flex items-center gap-2 py-1 text-slate-200 hover:text-gold-light transition-colors duration-250 font-el-messiri max-w-full"
                   >
                     <Building2
                       className="w-4 h-4 text-gold-primary/85 group-hover:text-gold-light transition-colors shrink-0"
@@ -174,18 +174,18 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Real-Estate Consultations — Contact Cards Preserved */}
-          <div className="flex flex-col space-y-5 min-w-0">
-            <h3 className="text-lg font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">
+          <div className="flex flex-col space-y-6 min-w-0">
+            <h3 className="pf-type-h3 font-bold text-white border-s-2 border-gold-primary ps-3 leading-none font-el-messiri">
               الاستشارات العقارية
             </h3>
             <p className="text-base text-slate-300 leading-relaxed font-el-messiri text-start">
-              تواصل مباشر مع مستشارك العقاري لحجز جولات معاينة خاصة ومناقشة تفاصيل الحجز.
+              تواصل مع مستشارك العقاري لحجز جولة ومعاينة خاصة.
             </p>
 
             <div className="space-y-3 text-base text-slate-300">
               <a
                 href={CONTACT_INFO.unifiedTelHref}
-                className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm min-w-0"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm min-w-0"
               >
                 <Phone className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
                 <span className="font-bold text-white font-el-messiri break-words min-w-0">
@@ -195,7 +195,7 @@ export default function Footer() {
 
               <a
                 href="tel:0558837846"
-                className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm min-w-0"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm min-w-0"
               >
                 <Phone className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
                 <span className="font-bold text-white font-el-messiri tabular-nums break-all" dir="ltr">
@@ -203,14 +203,14 @@ export default function Footer() {
                 </span>
               </a>
 
-              <div className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-white/5 border border-white/10 shadow-sm hover:border-gold-primary/30 transition-all duration-300 min-w-0">
+              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/10 shadow-sm hover:border-gold-primary/30 transition-all duration-300 min-w-0">
                 <MapPin className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
                 <span className="font-bold text-white font-el-messiri">جدة ، حي الصفا</span>
               </div>
 
               <a
                 href="mailto:info@alghrbia.sa"
-                className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm min-w-0"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-primary/40 hover:bg-white/10 transition-all duration-300 shadow-sm min-w-0"
               >
                 <Mail className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
                 <span className="font-el-messiri text-white break-all" dir="ltr">
@@ -222,9 +222,9 @@ export default function Footer() {
         </div>
 
         {/* Centered Social Row ABOVE Centered Single-Line Corporate Details */}
-        <div className="pt-8 pb-10 flex flex-col items-center text-center gap-5 border-t border-gold-primary/15 relative z-10">
+        <div className="pt-8 pb-12 flex flex-col items-center text-center gap-6 border-t border-gold-primary/15 relative z-10">
           {/* Social circle buttons (Centered above company info) */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <a
               href={buildWhatsAppUrl()}
               target="_blank"
@@ -284,27 +284,36 @@ export default function Footer() {
           </div>
 
           {/* Centered Corporate Details (Naturally single-line on desktop, wraps cleanly under 200% zoom) */}
-          <div className="text-center text-base text-slate-300 leading-relaxed font-el-messiri space-y-1.5 max-w-full">
-            <p className="font-semibold text-slate-100">
-              شركة الغربية الذهبية للتطوير العقاري | سجل تجاري: <bdi dir="ltr" className="font-el-messiri tabular-nums">4030489953</bdi> | الرقم الموحد: <bdi dir="ltr" className="font-el-messiri tabular-nums">920016581</bdi>
-            </p>
-            <p className="text-slate-400">
-              جدة، حي السلامة، طريق الأمير سلطان | <bdi dir="ltr">info@alghrbia.sa</bdi> | <bdi dir="ltr">Golden Western Real Estate Development</bdi>
-            </p>
+          <div className="text-center text-base text-slate-300 leading-relaxed font-el-messiri space-y-2 max-w-full">
+            <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-semibold text-slate-100 list-none p-0 m-0">
+              <li>شركة الغربية الذهبية للتطوير العقاري</li>
+              <li aria-hidden="true" className="text-gold-primary/60">|</li>
+              <li>سجل تجاري: <bdi dir="ltr" className="font-el-messiri tabular-nums">4030489953</bdi></li>
+              <li aria-hidden="true" className="text-gold-primary/60">|</li>
+              <li>الرقم الموحد: <bdi dir="ltr" className="font-el-messiri tabular-nums">920016581</bdi></li>
+            </ul>
+            <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-slate-400 list-none p-0 m-0">
+              <li>جدة، حي السلامة، طريق الأمير سلطان</li>
+              <li aria-hidden="true" className="text-gold-primary/60">|</li>
+              <li><bdi dir="ltr">info@alghrbia.sa</bdi></li>
+              <li aria-hidden="true" className="text-gold-primary/60">|</li>
+              <li><bdi dir="ltr">Golden Western Real Estate Development</bdi></li>
+            </ul>
           </div>
         </div>
       </div>
 
-      {/* Footer Bottom Copyright Bar — clears elevated mobile/tablet FloatingContact FABs (5.75rem–9rem) */}
-      <div className="w-full relative z-10 border-t border-white/[0.06] bg-[#040913]/95 backdrop-blur-md pt-7 pb-[9.5rem] sm:pb-[10rem] lg:pb-[clamp(4.5rem,8dvh,6rem)]">
+      {/* Footer Bottom Copyright Bar — clears elevated mobile/tablet FloatingContact FABs cleanly on spacing ladder */}
+      <div className="w-full relative z-10 border-t border-white/[0.06] bg-[#040913]/95 backdrop-blur-md pt-8 pb-20">
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center text-slate-300 text-base">
           <p className="font-el-messiri tabular-nums" dir="ltr">
             &copy; {new Date().getFullYear()} GOLDEN WESTERN. All Rights Reserved.
           </p>
-          <p className="text-slate-400 font-el-messiri mt-1.5">
+          <p className="text-slate-400 font-el-messiri mt-2">
             صُمم بالفخامة الرقمية لتلبية تطلعات الكود السعودي للبناء.
           </p>
         </div>
+        <div className="h-20 lg:hidden" aria-hidden="true" />
       </div>
     </footer>
   );

@@ -72,12 +72,12 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-border-white/10">
         <div className="flex items-center gap-2">
           <Calculator className="w-6 h-6 text-gold-primary" />
-          <h3 className="text-lg font-bold text-text-primary">برنامج إتمام للحلول التمويلية | حاسبة الدعم</h3>
+          <h3 className="pf-type-h3 font-bold text-text-primary">برنامج إتمام للحلول التمويلية | حاسبة الدعم</h3>
         </div>
         {onClose && (
           <button 
             type="button"
-            className="text-sm text-text-muted hover:text-white px-3 py-1.5 rounded-lg bg-bg-royal border border-border-white/10 cursor-pointer"
+            className="text-sm text-text-muted hover:text-white px-3 py-2 rounded-lg bg-bg-royal border border-border-white/10 cursor-pointer"
             onClick={onClose}
           >
             إغلاق
@@ -90,7 +90,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
         <div className="space-y-6">
           {/* Property Price Input */}
           <div>
-            <label htmlFor="mortgage-price" className="flex items-center gap-1.5 text-sm font-semibold text-text-secondary mb-2">
+            <label htmlFor="mortgage-price" className="flex items-center gap-2 text-sm font-semibold text-text-secondary mb-2">
               <span>سعر العقار</span>
               <SaudiRiyalIcon className="inline-block h-[1em] w-auto text-gold-primary" />
             </label>
@@ -181,7 +181,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
             <h4 className="text-xs font-bold text-text-muted uppercase mb-1">
               القسط الشهري المتوقع
             </h4>
-             <p className="text-3xl md:text-4xl font-bold text-gold-primary font-el-messiri my-2">
+             <p className="pf-type-h2 font-bold text-gold-primary font-el-messiri my-2">
               <PriceDisplay amount={monthlyInstallment} />
             </p>
             <p className="text-xs text-text-subtle">
@@ -201,7 +201,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
             </div>
             <div className="mt-2">
               <p className="text-xs text-text-muted mb-1">إجمالي الفوائد المتراكمة</p>
-              <p className="text-sm font-semibold text-status-reserved">{formatCurrency(totalInterest)}</p>
+              <p className="text-sm font-semibold text-amber-300">{formatCurrency(totalInterest)}</p>
             </div>
             <div className="mt-2">
               <p className="text-xs text-text-muted mb-1">إجمالي ما سيتم سداده</p>
@@ -215,7 +215,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
               href={buildWhatsAppUrl('مرحباً، أرغب في التقديم علي برنامج إتمام للتمويل بعد حساب القسط الشهري للعقار.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full block py-3 px-4 text-sm font-bold text-white bg-gold-primary hover:bg-gold-warm hover:shadow-lg rounded-xl transition-all duration-200 cursor-pointer"
+              className="w-full block py-3 px-4 text-sm font-bold btn-premium-gold rounded-xl transition-all duration-200 cursor-pointer"
             >
               قدم طلب التمويل الآن عبر الواتساب
             </a>

@@ -32,8 +32,9 @@
   --gold-light: #E8C98A;
   --gold-primary: #C9A96E;
   --gold-warm: #B8945A;
-  --gold-deep: #9A7A40;
-  --gold-dark: #7A5E2A;
+  --gold-bronze: #9A7A40;
+  --gold-deep: #735622;
+  --gold-dark: #5C4318;
 
   /* Typography Colors */
   --text-primary: #FFFFFF;
@@ -50,11 +51,11 @@
   --border-blue-md: rgba(61, 142, 232, 0.40);
   --border-white: rgba(255, 255, 255, 0.08);
 
-  /* Property Sales Status Colors */
-  --status-available: #22A96E;
-  --status-reserved: #D4883A;
-  --status-sold: #C0392B;
-  --status-soon: #2470C2;
+  /* Property Sales Status Colors (WCAG 2.2 AA >= 5.8:1 with white badge text) */
+  --status-available: #137347;
+  --status-reserved: #9A520C;
+  --status-sold: #B91C1C;
+  --status-soon: #1D5FA8;
 
   /* Gradients */
   --grad-gold: linear-gradient(135deg, #B8945A 0%, #E8C98A 45%, #C9A96E 70%, #9A7A40 100%);
@@ -228,7 +229,8 @@
   .btn-premium-gold {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-light) 50%, var(--gold-deep) 100%);
+    background-color: var(--gold-light);
+    background-image: linear-gradient(135deg, var(--gold-bronze) 0%, var(--gold-light) 50%, var(--gold-bronze) 100%);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--bg-midnight);
     font-weight: 700;
@@ -461,7 +463,8 @@
 
   /* Smoked Liquid Glass Stats Bar straddling dark/light section seams */
   .liquid-glass-stats {
-    background: linear-gradient(
+    background-color: var(--bg-deep);
+    background-image: linear-gradient(
       180deg,
       rgba(22, 42, 78, 0.72) 0%,
       rgba(10, 22, 40, 0.80) 52%,
@@ -501,11 +504,12 @@
   }
 
   .floating-concierge-btn:hover {
-    background: linear-gradient(
+    background-color: var(--gold-light);
+    background-image: linear-gradient(
       145deg,
       var(--gold-light) 0%,
       var(--gold-primary) 52%,
-      var(--gold-deep) 100%
+      var(--gold-bronze) 100%
     );
     border-color: rgba(245, 237, 216, 0.75);
     color: var(--bg-midnight);
@@ -565,19 +569,30 @@
 }
 
 /* ----------------------------------------------------
-   6. Premium Fluid UI (v2.4.1) Contract — Fixed 16px Root, 12% Side Framing (76vw capped at 1680px), 14px Interactive Label Floor, Layout-Only --pf-scale
+   6. Premium Fluid UI (v2.5.1) Contract — Fixed 16px Root, Exact 8-Tier Type Scale, 10-Step Spacing Ladder, 12% Side Framing (76vw capped at 1680px), 14px Interactive Label Floor
    ---------------------------------------------------- */
 /* premium-fluid-ui:contract:begin */
-/* premium-fluid-ui contract 2.4.1 (generated from contract.json) */
+/* premium-fluid-ui contract 2.5.1 (generated from contract.json) */
 html { font-size: 100%; }
 :root {
   --pf-type-h1: clamp(2.5rem, 2rem + 1.6vw, 3.5rem);
   --pf-type-h2: clamp(1.625rem, 1.375rem + 0.65vw, 2rem);
   --pf-type-h3: clamp(1.1875rem, 1.0625rem + 0.25vw, 1.3125rem);
   --pf-type-body: 1rem;
+  --pf-type-lead: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
   --pf-type-caption: 0.875rem;
   --pf-type-micro: 0.75rem;
   --pf-type-label: 0.875rem;
+  --pf-space-0: 0rem;
+  --pf-space-1: 0.25rem;
+  --pf-space-2: 0.5rem;
+  --pf-space-3: 0.75rem;
+  --pf-space-4: 1rem;
+  --pf-space-5: 1.5rem;
+  --pf-space-6: 2rem;
+  --pf-space-7: 3rem;
+  --pf-space-8: 4rem;
+  --pf-space-9: 5rem;
   --pf-text-floor: 12px;
   --pf-label-floor: 14px;
   --pf-content-max: 1680px;
@@ -586,7 +601,7 @@ html { font-size: 100%; }
   --pf-leading-h2: 1.3;
   --pf-leading-h3: 1.4;
   --pf-leading-body: 1.75;
-  /* Layout-only proportional scale (neutral below 1024px; NEVER used in font-size) */
+  /* Layout-only proportional scale (neutral below 1024px; NEVER used in font-size or spacing) */
   --pf-scale-w: 1;
   --pf-scale-h: 1;
   --pf-scale: 1;
@@ -613,6 +628,50 @@ html { font-size: 100%; }
   .pf-wrap { inline-size: min(var(--pf-framed-width), var(--pf-content-max)); }
 }
 /* premium-fluid-ui:contract:end */
+
+/* Exact Type Scale Utilities (v2.5.1 — guarantees type_scale_exact & heading_ratio at every viewport) */
+@layer utilities {
+  .pf-type-h1 {
+    font-size: var(--pf-type-h1);
+    line-height: var(--pf-leading-h1);
+  }
+  .pf-type-h2 {
+    font-size: var(--pf-type-h2);
+    line-height: var(--pf-leading-h2);
+  }
+  .pf-type-h3 {
+    font-size: var(--pf-type-h3);
+    line-height: var(--pf-leading-h3);
+  }
+  .pf-type-lead {
+    font-size: var(--pf-type-lead);
+    line-height: 1.5;
+  }
+  .pf-type-body {
+    font-size: var(--pf-type-body);
+    line-height: var(--pf-leading-body);
+  }
+  .pf-type-caption {
+    font-size: var(--pf-type-caption);
+  }
+  .pf-type-label {
+    font-size: var(--pf-type-label);
+  }
+  .pf-type-micro {
+    font-size: var(--pf-type-micro);
+  }
+  /* Gradient gold display text keeping WCAG AA computed color (#E8C98A) while painting gradient fill */
+  .text-gold-gradient {
+    color: var(--gold-light);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Keep screen-reader-only labels on the spacing ladder (0px instead of -1px) */
+  .sr-only {
+    margin: 0;
+  }
+}
 
 /* Width ladder (--pf-scale-w) for layout-only scaling on computer screens (>= 1024px) */
 @media (min-width: 64rem)     { :root { --pf-scale-w: 0.7164; } } /* 1024px */

@@ -99,7 +99,7 @@ export default function CustomSelect({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute z-50 w-full top-full mt-1.5 left-0"
+            className="absolute z-50 w-full top-full mt-2 left-0"
           >
             <ul
               ref={listRef}

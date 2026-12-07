@@ -21,7 +21,7 @@ export default function PartnersMarquee() {
   const MARQUEE_ITEMS = [...PARTNERS, ...PARTNERS, ...PARTNERS, ...PARTNERS];
 
   return (
-    <section ref={preloadRef} data-pf-full-bleed className="relative w-full overflow-hidden py-24 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F7F3EB] border-b border-slate-200/40 z-10">
+    <section ref={preloadRef} data-pf-full-bleed className="relative w-full overflow-hidden py-20 bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F7F3EB] border-b border-slate-200/40 z-10">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(201,169,110,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,0.02)_1px,transparent_1px)] bg-[size:45px_45px] pointer-events-none -z-10 opacity-70" />
 
       <div className="absolute top-0 start-[10%] w-[25rem] h-[25rem] bg-gradient-to-br from-gold-primary/6 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
@@ -35,14 +35,14 @@ export default function PartnersMarquee() {
           variants={createStaggerContainer(0.16, 0.06)}
           className="flex flex-col items-center text-center mb-16 w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3.5">
+          <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-xs font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-4">
             شركاء النجاح
           </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-bold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri">
+          <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri">
             نعتز بثقتهم لبناء مستقبل واعد
           </motion.h2>
 
-          <motion.div variants={fadeUpVariants} className="mt-5 flex items-center justify-center gap-2">
+          <motion.div variants={fadeUpVariants} className="mt-6 flex items-center justify-center gap-2">
             <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-gold-primary/60"></div>
             <div className="w-2.5 h-2.5 rotate-45 border border-gold-primary/70 bg-[#FAF8F5] shadow-sm"></div>
             <div className="w-16 h-[1px] bg-gradient-to-l from-transparent to-gold-primary/60"></div>

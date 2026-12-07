@@ -96,7 +96,7 @@ export default function TestimonialsSection() {
   const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
 
   return (
-    <section className="relative w-full overflow-hidden py-20 sm:py-24 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 z-10" data-pf-full-bleed>
+    <section className="relative w-full overflow-hidden py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 z-10" data-pf-full-bleed>
       <div className="absolute top-0 end-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-gold-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
       <div className="absolute bottom-0 start-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
@@ -108,15 +108,15 @@ export default function TestimonialsSection() {
           variants={createStaggerContainer(0.16, 0.06)}
           className="flex flex-col items-center text-center mb-12 sm:mb-16"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-xs font-bold text-gold-primary bg-bg-royal/60 border border-border-gold/20 rounded-full uppercase mb-3.5">
+          <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-xs font-bold text-gold-primary bg-bg-royal/60 border border-border-gold/20 rounded-full uppercase mb-4">
             آراء عملائنا
           </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-bold text-text-primary liquid-gold-heading leading-tight font-el-messiri">
+          <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-text-primary liquid-gold-heading leading-tight font-el-messiri">
             تجارب حقيقية لشركاء النجاح
           </motion.h2>
         </motion.div>
 
-        <div className="relative max-w-4xl mx-auto px-0 sm:px-10">
+        <div className="relative max-w-4xl mx-auto px-0 sm:px-12">
           <motion.div
             whileHover={shouldReduceMotion ? {} : { scale: 1.01, y: -4 }}
             transition={{ type: "spring", stiffness: 400, damping: 22 }}
@@ -148,7 +148,7 @@ export default function TestimonialsSection() {
                   ))}
                 </div>
 
-                <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-relaxed font-bold mb-8 max-w-2xl px-2">
+                <p className="pf-type-body text-slate-100 leading-relaxed font-medium mb-8 max-w-[28rem] px-2">
                   "{TESTIMONIALS[currentTestimonialIndex].quote}"
                 </p>
 
@@ -163,7 +163,7 @@ export default function TestimonialsSection() {
                     <h3 className="text-sm sm:text-base font-bold text-white">
                       {TESTIMONIALS[currentTestimonialIndex].author}
                     </h3>
-                    <p className="text-base text-text-muted font-medium mt-1">
+                    <p className="pf-type-caption text-text-muted font-normal mt-1">
                       {TESTIMONIALS[currentTestimonialIndex].project}
                     </p>
                   </div>
@@ -194,7 +194,7 @@ export default function TestimonialsSection() {
           </div>
 
           {/* Compact slide indicators */}
-          <div className="flex justify-center mt-3 sm:mt-5">
+          <div className="flex justify-center mt-3 sm:mt-6">
             <div role="group" aria-label="اختيار تقييم العميل" className="inline-flex items-center rounded-full border border-border-gold/20 bg-bg-royal/40 px-1">
               {TESTIMONIALS.map((_, idx) => (
                 <button

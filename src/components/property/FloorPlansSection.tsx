@@ -12,11 +12,11 @@ export default function FloorPlansSection({ plans, title, name }: Props) {
 
   return (
     <section className="rounded-3xl border border-gold-primary/35 bg-[#0E203D]/50 p-4 shadow-2xl sm:p-8">
-      <h2 className="mb-5 flex items-center gap-2 font-el-messiri text-base font-bold text-white sm:text-lg">
+      <h2 className="mb-6 flex items-center gap-2 font-el-messiri pf-type-h3 font-bold text-white">
         <Layers className="h-5 w-5 shrink-0 text-gold-primary" aria-hidden="true" />
         {title}
       </h2>
-      <div className={`grid gap-5 ${plans.length > 1 ? 'sm:grid-cols-2 xl:grid-cols-3' : 'mx-auto max-w-3xl'}`}>
+      <div className={`grid gap-6 ${plans.length > 1 ? 'sm:grid-cols-2 xl:grid-cols-3' : 'mx-auto max-w-3xl'}`}>
         {plans.map((url, index) => (
           <figure key={`${url}-${index}`} className="overflow-hidden rounded-2xl border border-white/10">
             <a href={url} target="_blank" rel="noopener noreferrer" className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-primary" aria-label={`عرض مخطط ${name} ${index + 1} بحجمه الكامل (يفتح في نافذة جديدة)`}>

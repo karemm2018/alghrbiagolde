@@ -100,10 +100,10 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
   const statusColorClass = (() => {
     switch (property.status) {
-      case 'available': return 'bg-status-available/10 text-status-available border-status-available/30';
-      case 'reserved': return 'bg-status-reserved/10 text-status-reserved border-status-reserved/30';
-      case 'sold': return 'bg-status-sold/10 text-status-sold border-status-sold/30';
-      case 'coming_soon': return 'bg-status-soon/10 text-status-soon border-status-soon/30';
+      case 'available': return 'bg-status-available/20 text-emerald-300 border-emerald-400/35';
+      case 'reserved': return 'bg-status-reserved/20 text-amber-300 border-amber-400/35';
+      case 'sold': return 'bg-status-sold/20 text-rose-300 border-rose-400/35';
+      case 'coming_soon': return 'bg-status-soon/20 text-sky-300 border-sky-400/35';
       default: return 'bg-white/10 text-white';
     }
   })();
@@ -125,17 +125,17 @@ export default async function PropertyDetailPage({ params }: PageProps) {
   );
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-28 sm:pt-36 lg:pt-40 pb-20 relative overflow-x-clip text-start" dir="rtl" data-pf-full-bleed>
+    <main className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-20 pb-20 relative overflow-x-clip text-start" dir="rtl" data-pf-full-bleed>
       {/* Background Ambience */}
       <div className="absolute top-[-5%] start-[-10%] w-[50vw] h-[50vw] bg-gradient-to-br from-gold-primary/20 via-[#102A4E]/30 to-transparent rounded-full blur-[140px] pointer-events-none -z-10 opacity-90" />
       <div className="absolute top-[20%] end-[-10%] w-[45vw] h-[45vw] bg-gradient-to-tl from-gold-primary/12 via-[#102A4E]/25 to-transparent rounded-full blur-[130px] pointer-events-none -z-10 opacity-80" />
       <div className="absolute bottom-[10%] start-[10%] w-[40vw] h-[40vw] bg-gradient-to-tr from-[#0F2342]/40 via-gold-primary/5 to-transparent rounded-full blur-[150px] pointer-events-none -z-10 opacity-70" />
 
-      <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto space-y-10">
+      <div className="w-full px-4 sm:px-6 lg:px-0 pt-8 sm:pt-16 lg:pt-20 lg:w-[var(--pf-framed-width)] mx-auto space-y-8">
         
         {/* 1. Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="min-w-0">
-          <ol className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-sm text-text-muted justify-start">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-text-muted justify-start">
             <li className="shrink-0">
               <Link href="/" className="hover:text-gold-primary transition-colors">الرئيسية</Link>
             </li>
@@ -154,26 +154,26 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         <section className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-6">
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-3">
-              <span className="px-3.5 py-1 text-xs font-bold border rounded-full bg-gold-primary/10 text-gold-light border-gold-primary/20 font-el-messiri">
+              <span className="px-4 py-1 text-xs font-bold border rounded-full bg-gold-primary/10 text-gold-light border-gold-primary/20 font-el-messiri">
                 {propertyTypeLabel}
               </span>
-              <span className={`px-3.5 py-1 text-xs font-bold border rounded-full font-el-messiri ${statusColorClass}`}>
+              <span className={`px-4 py-1 text-xs font-bold border rounded-full font-el-messiri ${statusColorClass}`}>
                 {propertyStatusLabel}
               </span>
               {property.project.slug !== 'independent' && property.project.slug && (
                 <Link
                   href={`/projects/${property.project.slug}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1 text-sm font-bold border rounded-full bg-brand-primary/10 text-brand-light border-brand-primary/20 hover:border-gold-primary/40 hover:text-gold-light transition-all font-el-messiri"
+                  className="inline-flex items-center gap-2 px-4 py-1 text-sm font-bold border rounded-full bg-brand-primary/10 text-brand-light border-brand-primary/20 hover:border-gold-primary/40 hover:text-gold-light transition-all font-el-messiri"
                 >
                   <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
                   <span>{property.project.name}</span>
                 </Link>
               )}
             </div>
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white font-el-messiri leading-tight">
+            <h1 className="pf-type-h1 font-bold text-white font-el-messiri">
               {property.title}
             </h1>
-            <div className="flex items-center gap-1.5 mt-2 text-base text-text-muted">
+            <div className="flex items-center gap-2 mt-2 text-base text-text-muted">
               <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
               <span>{property.location.address}</span>
             </div>
@@ -199,11 +199,11 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep"></div>
               
               <span className="text-xs text-text-muted block mb-1">قيمة العقار الإجمالية</span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gold-primary font-el-messiri leading-none mb-6">
+              <h2 className="pf-type-h2 font-bold text-gold-primary font-el-messiri leading-none mb-6">
                 <PriceDisplay amount={property.pricing.price} />
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 border-t border-white/10 pt-5 text-xs text-text-secondary">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 border-t border-white/10 pt-6 text-xs text-text-secondary">
                 <div className="min-w-0">
                   <span className="text-xs text-text-muted block mb-1">سعر المتر المربع</span>
                   <span className="font-bold text-white font-el-messiri text-xs sm:text-sm inline-flex items-center gap-1">
@@ -213,7 +213,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 </div>
                 <div className="min-w-0 border-s border-white/5 ps-3">
                   <span className="text-xs text-text-muted block mb-1">قابلية التفاوض</span>
-                  <span className={`font-bold text-xs sm:text-sm ${property.pricing.isNegotiable ? 'text-status-available' : 'text-text-muted'}`}>
+                  <span className={`font-bold text-xs sm:text-sm ${property.pricing.isNegotiable ? 'text-emerald-300' : 'text-text-muted'}`}>
                     {property.pricing.isNegotiable ? 'قابل للتفاوض' : 'السعر نهائي'}
                   </span>
                 </div>
@@ -232,7 +232,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between h-full min-h-[21.875rem]">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-white font-el-messiri flex items-center gap-2">
+                <h2 className="pf-type-h3 font-bold text-white font-el-messiri flex items-center gap-2">
                   <Map className="w-5 h-5 text-gold-primary" />
                   <span>الموقع الجغرافي</span>
                 </h2>
@@ -251,7 +251,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               ></iframe>
               
               {/* Overlay Badge */}
-              <div className="absolute bottom-3 end-3 bg-bg-midnight/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15 text-xs text-gold-light flex items-center gap-1.5 pointer-events-none group-hover/map:border-gold-primary/45 transition-colors duration-300">
+              <div className="absolute bottom-3 end-3 bg-bg-midnight/90 backdrop-blur-md px-3 py-2 rounded-lg border border-white/15 text-xs text-gold-light flex items-center gap-2 pointer-events-none group-hover/map:border-gold-primary/45 transition-colors duration-300">
                 <ShieldCheck className="w-3.5 h-3.5 text-gold-primary" />
                 <span className="font-bold">متوافق مع الكود السعودي للبناء</span>
               </div>
@@ -262,7 +262,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
         {/* 5. Specifications Grid Panel (Full Width) */}
         <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl">
-          <h2 className="text-base sm:text-lg font-bold text-white mb-6 font-el-messiri flex items-center gap-2">
+          <h2 className="pf-type-h3 font-bold text-white mb-6 font-el-messiri flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-gold-primary" />
             <span>مواصفات وتفاصيل الوحدة</span>
           </h2>
@@ -274,7 +274,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Maximize2 className="w-5 h-5" />
               </div>
-              <span className="text-xs text-text-muted mb-0.5">المساحة الإجمالية</span>
+              <span className="text-xs text-text-muted mb-1">المساحة الإجمالية</span>
               <span className="text-sm font-bold text-white font-el-messiri">{property.specs.area} م²</span>
             </div>
 
@@ -283,7 +283,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Bed className="w-5 h-5" />
               </div>
-              <span className="text-xs text-text-muted mb-0.5">غرف النوم</span>
+              <span className="text-xs text-text-muted mb-1">غرف النوم</span>
               <span className="text-sm font-bold text-white">{property.specs.bedrooms} غرف</span>
             </div>
 
@@ -292,7 +292,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Bath className="w-5 h-5" />
               </div>
-              <span className="text-xs text-text-muted mb-0.5">دورات المياه</span>
+              <span className="text-xs text-text-muted mb-1">دورات المياه</span>
               <span className="text-sm font-bold text-white">{property.specs.bathrooms} حمامات</span>
             </div>
 
@@ -301,7 +301,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Car className="w-5 h-5" />
               </div>
-              <span className="text-xs text-text-muted mb-0.5">موقف سيارات</span>
+              <span className="text-xs text-text-muted mb-1">موقف سيارات</span>
               <span className="text-sm font-bold text-white">
                 {property.specs.parking ? `${property.specs.parking} موقف` : 'غير متاح'}
               </span>
@@ -313,7 +313,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                   <Layers className="w-5 h-5" />
                 </div>
-                <span className="text-xs text-text-muted mb-0.5">الطابق / الدور</span>
+                <span className="text-xs text-text-muted mb-1">الطابق / الدور</span>
                 <span className="text-sm font-bold text-white">
                   {property.specs.floor === 0 ? 'الأرضي' : `${property.specs.floor}`}
                 </span>
@@ -325,7 +325,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Compass className="w-5 h-5" />
               </div>
-              <span className="text-xs text-text-muted mb-0.5">اتجاه الواجهة</span>
+              <span className="text-xs text-text-muted mb-1">اتجاه الواجهة</span>
               <span className="text-sm font-bold text-white">{directionLabel}</span>
             </div>
 
@@ -335,7 +335,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                   <Eye className="w-5 h-5" />
                 </div>
-                <span className="text-xs text-text-muted mb-0.5">الإطلالة</span>
+                <span className="text-xs text-text-muted mb-1">الإطلالة</span>
                 <span className="text-sm font-bold text-white truncate max-w-[6.875rem]">{property.specs.view}</span>
               </div>
             )}
@@ -345,7 +345,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Building2 className="w-5 h-5" />
               </div>
-              <span className="text-xs text-text-muted mb-0.5">المطبخ</span>
+              <span className="text-xs text-text-muted mb-1">المطبخ</span>
               <span className="text-sm font-bold text-white">{property.specs.kitchen ? 'مستقل وجاهز' : 'غير مجهز'}</span>
             </div>
 
@@ -355,8 +355,8 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         {/* 6. Description (Full Width) */}
         <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 start-0 w-24 h-24 bg-gold-primary/5 rounded-full blur-2xl pointer-events-none" />
-          <h2 className="text-lg font-bold text-white mb-4 font-el-messiri">الوصف التفصيلي</h2>
-          <p className="text-base text-text-secondary leading-relaxed font-el-messiri text-start whitespace-pre-line">
+          <h2 className="pf-type-h3 font-bold text-white mb-4 font-el-messiri">الوصف التفصيلي</h2>
+          <p className="text-base text-text-secondary leading-relaxed max-w-[28rem] font-el-messiri text-start whitespace-pre-line">
             {property.description}
           </p>
         </section>
@@ -371,7 +371,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           {property.specs.features && property.specs.features.length > 0 && (
             <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-white mb-6 font-el-messiri flex items-center gap-2">
+                <h2 className="pf-type-h3 font-bold text-white mb-6 font-el-messiri flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-gold-primary" />
                   <span>الضمانات والتجهيزات</span>
                 </h2>
@@ -398,14 +398,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 </div>
                 
                 <div>
-                  <h4 className="text-lg font-bold text-white font-el-messiri">{property.project.name}</h4>
-                  <p className="text-base text-text-muted mt-1.5 leading-relaxed text-start">تنتمي هذه الشقة لمجمعنا السكني المكتمل الخدمات بحي السلامة والروضة بجدة.</p>
+                  <h4 className="pf-type-h3 font-bold text-white font-el-messiri">{property.project.name}</h4>
+                  <p className="text-base text-text-muted mt-2 leading-relaxed text-start">ضمن مجمعنا السكني المكتمل الخدمات بجدة.</p>
                 </div>
               </div>
 
               <Link
                 href={`/projects/${property.project.slug}`}
-                className="w-full mt-6 py-2.5 text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-gold-primary/30 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
+                className="w-full mt-6 py-3 text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-gold-primary/30 rounded-xl flex items-center justify-center gap-2 transition-all text-center"
               >
                 <span>عرض تفاصيل المشروع الكامل</span>
                 <ChevronLeft className="w-4 h-4" />
@@ -416,11 +416,11 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           {/* Safety & Warranties summary Card */}
           <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 shadow-2xl flex flex-col justify-between">
             <div>
-              <h3 className="text-base font-bold text-white font-el-messiri flex items-center gap-1.5 mb-5">
+              <h3 className="text-base font-bold text-white font-el-messiri flex items-center gap-2 mb-6">
                 <ShieldCheck className="w-5 h-5 text-gold-primary shrink-0" />
                 <span>ضمانات الغربية الذهبية</span>
               </h3>
-              <ul className="space-y-3.5 text-base text-text-secondary list-disc list-inside ps-2 leading-relaxed">
+              <ul className="space-y-4 text-base text-text-secondary list-disc list-inside ps-2 leading-relaxed">
                 <li>ضمان 15 سنة على الهيكل الإنشائي والخرسانات.</li>
                 <li>ضمان 5 سنوات على أعمال السباكة والكهرباء والدهانات.</li>
                 <li>ضمان 2 سنتين على الأنظمة الذكية والمصاعد والمضخات.</li>

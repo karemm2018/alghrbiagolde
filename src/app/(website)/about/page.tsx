@@ -41,22 +41,22 @@ export default function AboutPage() {
     {
       icon: Award,
       title: 'الجودة الفائقة',
-      description: 'لا نساوم أبداً في اختيار المواد ومقاييس البناء. نلتزم بأعلى المعايير الهندسية لضمان استدامة عقاراتنا وفخامتها المطلقة.'
+      description: 'أعلى المعايير الهندسية والمواد لضمان فخامة مستدامة.'
     },
     {
       icon: ShieldCheck,
       title: 'الشفافية المطلقة',
-      description: 'نبني جسوراً من الثقة المتينة مع شركائنا ومستثمرينا عبر الصدق والوضوح التام في كافة مراحل التطوير والتعاقد.'
+      description: 'صدق ووضوح تام في كافة مراحل التطوير والتعاقد.'
     },
     {
       icon: Landmark,
       title: 'الابتكار المستدام',
-      description: 'ندمج أحدث التقنيات الذكية ومفاهيم الهندسة الصديقة للبيئة لتقديم مجتمعات سكنية عصرية تضمن توفير الطاقة والراحة.'
+      description: 'تقنيات ذكية وهندسة صديقة للبيئة لمجتمعات عصرية مريحة.'
     },
     {
       icon: Heart,
       title: 'التركيز على العميل',
-      description: 'نضع احتياجات العميل وتطلعاته الاستثمارية في مقدمة أولوياتنا قبل وخلال ومرحلة ما بعد تسليم الوحدات السكنية.'
+      description: 'تطلعات العميل أولويتنا قبل وخلال وما بعد التسليم.'
     }
   ];
 
@@ -65,25 +65,25 @@ export default function AboutPage() {
     {
       year: 2012,
       title: 'التأسيس والإنطلاقة الأولى',
-      description: 'تأسست الشركة بمقرها الرئيسي واضعة التميز الهندسي ومصداقية التنفيذ نصب عينيها لبدء مشاريع عمرانية فريدة بالمنطقة الغربية.',
+      description: 'تأسيس المقر الرئيسي وانطلاق مشاريعنا بالمنطقة الغربية.',
       badge: 'الخطوة الأولى'
     },
     {
       year: 2017,
       title: 'برنامج أمل ستارز والريادة السكنية',
-      description: 'إطلاق وتسليم سلسلة مشاريع "أمل ستارز" بأرقى أحياء جدة، مسجلين تسليم أكثر من 250 وحدة سكنية متكاملة لعملائنا.',
+      description: 'إطلاق وتسليم مشاريع أمل ستارز بأكثر من 250 وحدة سكنية.',
       badge: 'إنجازات فارقة'
     },
     {
       year: 2021,
       title: 'التوسع الجغرافي والشراكات الكبرى',
-      description: 'دخول سوق التطوير العقاري في الرياض بمشاريع نوعية، واعتماد مشاريعنا لدى البنوك والجهات التمويلية الوطنية الكبرى.',
+      description: 'التوسع في الرياض واعتماد مشاريعنا لدى البنوك الوطنية.',
       badge: 'آفاق جديدة'
     },
     {
       year: 2026,
       title: 'الاستدامة والحلول السكنية الذكية',
-      description: 'تبني حلول البناء المستدام الصديق للبيئة وتطوير مشاريع ذكية بالكامل تواكب أسلوب الحياة العصري وتطلعات رؤية 2030.',
+      description: 'تطوير مجتمعات ذكية ومستدامة تواكب تطلعات رؤية 2030.',
       badge: 'الريادة المستقبلية'
     }
   ];
@@ -122,12 +122,12 @@ export default function AboutPage() {
         <div className="absolute top-[8%] right-[8%] w-[37.5rem] h-[37.5rem] bg-gradient-to-br from-gold-primary/15 via-transparent to-transparent rounded-full blur-[140px] pointer-events-none -z-10" />
 
         {/* Hero Content Area - Optically Centered Vertically and Horizontally */}
-        <div className="relative z-20 text-center w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col items-center justify-center pt-20 sm:pt-24 pb-8">
+        <div className="relative z-20 text-center w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col items-center justify-center pt-20 pb-8">
           <motion.div
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2 py-1.5 px-5 text-xs sm:text-sm font-semibold text-gold-pale bg-white/[0.08] backdrop-blur-md border border-gold-primary/40 rounded-full mb-6 font-el-messiri shadow-[0_6px_20px_rgba(6,13,26,0.35),inset_0_1px_1px_rgba(255,255,255,0.22)] whitespace-nowrap"
+            className="inline-flex items-center gap-2 py-2 px-6 text-xs sm:text-sm font-semibold text-gold-pale bg-white/[0.08] backdrop-blur-md border border-gold-primary/40 rounded-full mb-6 font-el-messiri shadow-[0_6px_20px_rgba(6,13,26,0.35),inset_0_1px_1px_rgba(255,255,255,0.22)] whitespace-nowrap"
           >
             <span>منذ 2012</span>
             <span className="w-1 h-1 rounded-full bg-gold-primary" aria-hidden="true" />
@@ -139,10 +139,10 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[clamp(2rem,1.3rem+2.6vw,3.75rem)] font-bold text-white leading-[1.35] font-el-messiri drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] max-w-4xl mx-auto"
+            className="pf-type-h1 font-bold text-white font-el-messiri drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] max-w-4xl mx-auto"
           >
-            <span className="block text-white/95 mb-1.5">نصوغ معالم الفخامة برؤية</span>
-            <span className="block bg-gradient-to-r from-[#F5EDD8] via-[#E8C98A] to-[#C9A96E] bg-clip-text text-transparent pb-1">
+            <span className="block text-white/95 mb-2">نصوغ معالم الفخامة برؤية</span>
+            <span className="block bg-gradient-to-r from-[#F5EDD8] via-[#E8C98A] to-[#C9A96E] text-gold-gradient pb-1">
               الغربية الذهبية
             </span>
           </motion.h1>
@@ -152,7 +152,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto leading-[1.85] mt-5 font-el-messiri font-normal [text-shadow:0_2px_12px_rgba(6,13,26,0.75)]"
+            className="pf-type-body text-white/90 max-w-[28rem] mx-auto leading-[1.85] mt-6 font-el-messiri font-normal [text-shadow:0_2px_12px_rgba(6,13,26,0.75)]"
           >
             نطوّر مجتمعاتٍ سكنية وفرصاً استثمارية راقية في المملكة، تجمع بين الأصالة المعمارية وجودة التنفيذ المستدامة وفق تطلعات رؤية 2030.
           </motion.p>
@@ -162,7 +162,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 sm:mt-9 w-full max-w-[26rem] sm:max-w-[28rem] grid grid-cols-2 gap-2.5 sm:gap-4 items-center z-30"
+            className="mt-8 w-full max-w-[26rem] sm:max-w-[28rem] grid grid-cols-2 gap-3 sm:gap-4 items-center z-30"
           >
             <Link
               href="/properties"
@@ -189,10 +189,10 @@ export default function AboutPage() {
       {/* ----------------------------------------------------
          2. Legacy & Identity Section (Our Story) with Scroll-Revealed Glass Statistics Card straddling seam
          ---------------------------------------------------- */}
-      <div className="bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50 relative z-10">
+      <div className="bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50 relative z-10">
         
         {/* 1.5. Floating Liquid Glass Statistics Card — straddles 50/50 across Dark & Light seam, reveals on scroll */}
-        <div ref={statsRef} className="relative z-30 w-[calc(100%-2rem)] lg:w-[var(--pf-framed-width)] mx-auto -mt-[5.25rem] sm:-mt-[4.75rem] lg:-mt-[4.5rem] mb-4">
+        <div ref={statsRef} className="relative z-30 w-[calc(100%-2rem)] lg:w-[var(--pf-framed-width)] mx-auto -mt-20 mb-4">
           <motion.div
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
             animate={statsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
@@ -205,8 +205,8 @@ export default function AboutPage() {
             {/* Crisp Glass Grid with Visible Dividers on Mobile (2x2) and Desktop (4 cols) */}
             <div className="grid grid-cols-2 lg:grid-cols-4 relative z-10">
               {/* Stat 1 */}
-              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-5 border-b border-e border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
-                <span className="block text-3xl sm:text-4xl md:text-5xl font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
+              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-b border-e border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
+                <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
                   {statsInView ? <CountUp end={15} duration={3.2} /> : 0}+
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
@@ -215,8 +215,8 @@ export default function AboutPage() {
               </div>
 
               {/* Stat 2 */}
-              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-5 border-b border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
-                <span className="block text-3xl sm:text-4xl md:text-5xl font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
+              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-b border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
+                <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
                   {statsInView ? <CountUp end={5} duration={3.2} /> : 0}K+
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
@@ -225,8 +225,8 @@ export default function AboutPage() {
               </div>
 
               {/* Stat 3 */}
-              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-5 border-e border-white/15 lg:border-e lg:border-gold-primary/25">
-                <span className="block text-3xl sm:text-4xl md:text-5xl font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
+              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-e border-white/15 lg:border-e lg:border-gold-primary/25">
+                <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
                   {statsInView ? <CountUp end={2.5} decimals={1} duration={3.2} /> : '0.0'}B+
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
@@ -235,8 +235,8 @@ export default function AboutPage() {
               </div>
 
               {/* Stat 4 */}
-              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-5">
-                <span className="block text-3xl sm:text-4xl md:text-5xl font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
+              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6">
+                <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
                   {statsInView ? <CountUp end={98} duration={3.2} /> : 0}%
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
@@ -248,7 +248,7 @@ export default function AboutPage() {
         </div>
 
         {/* Our Story section */}
-        <section className="relative w-full overflow-hidden pt-12 pb-24" data-pf-full-bleed>
+        <section className="relative w-full overflow-hidden pt-12 pb-20" data-pf-full-bleed>
           {/* Soft Gold glows to enhance light theme luxury */}
           <div className="absolute top-10 left-1/4 w-[21.875rem] h-[21.875rem] bg-gold-primary/5 rounded-full blur-3xl -z-10 pointer-events-none" />
           
@@ -258,14 +258,14 @@ export default function AboutPage() {
               whileInView="visible"
               viewport={SECTION_VIEWPORT}
               variants={containerVariants}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
             >
               {/* Right Column: Identity Content */}
               <div className="min-w-0 space-y-6 text-start order-2 lg:order-1">
                 <div className="block">
                   <motion.span
                     variants={fadeUpVariants}
-                    className="inline-block py-1.5 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-lg font-el-messiri whitespace-nowrap"
+                    className="inline-block py-2 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-lg font-el-messiri whitespace-nowrap"
                   >
                     قصتنا وإرثنا العقاري
                   </motion.span>
@@ -273,7 +273,7 @@ export default function AboutPage() {
                 
                 <motion.h2
                   variants={fadeUpVariants}
-                  className="text-2xl sm:text-4xl font-bold text-[#060D1A] leading-tight font-el-messiri liquid-gold-heading"
+                  className="pf-type-h2 font-bold text-[#060D1A] leading-tight font-el-messiri liquid-gold-heading"
                 >
                   مفهوم ريادي للتطوير العقاري <br />
                   <span className="text-gold-deep font-bold">يصنع فارقاً مستداماً</span>
@@ -281,14 +281,14 @@ export default function AboutPage() {
                 
                 <motion.p
                   variants={fadeUpVariants}
-                  className="text-base text-slate-600 leading-relaxed font-el-messiri text-start transition-colors duration-300 hover:text-slate-900"
+                  className="text-base text-slate-600 leading-relaxed max-w-[28rem] font-el-messiri text-start transition-colors duration-300 hover:text-slate-900"
                 >
                   تأسست شركة الغربية الذهبية للتطوير العقاري لتكون نموذجاً وطنياً رائداً في صياغة البيئات والمجتمعات العمرانية الفاخرة بالمملكة العربية السعودية. نحن لا نبني مجرد جدران خرسانية صامتة، بل نصمم بيئات متكاملة تنبض بالحياة والرقي، مستعينين بأفضل الخبرات الهندسية وأرقى التصاميم المعمارية العالمية التي تتناسب مع هوية وثقافة مجتمعنا السعودي وتواكب تطلعات رؤية المملكة 2030.
                 </motion.p>
 
                 <motion.p
                   variants={fadeUpVariants}
-                  className="text-base text-slate-600 leading-relaxed font-el-messiri text-start transition-colors duration-300 hover:text-slate-900"
+                  className="text-base text-slate-600 leading-relaxed max-w-[28rem] font-el-messiri text-start transition-colors duration-300 hover:text-slate-900"
                 >
                   نحن نؤمن بأن شراكتنا مع عملائنا تبدأ من الخطوة الأولى للتصميم وتستمر كإرث عقاري مستدام، ملتزمين بمبادئ التسليم المنضبط والشفافية التامة، مما جعلنا الاختيار الأول لنخبة المستثمرين والباحثين عن مسكن يجمع بين الخصوصية والرفاهية المطلقة في جدة والرياض ومكة المكرمة.
                 </motion.p>
@@ -296,11 +296,11 @@ export default function AboutPage() {
                 {/* Quote Card updated for Light background */}
                 <motion.div
                   variants={fadeUpVariants}
-                  className="p-6 sm:p-8 bg-white border border-slate-200/80 border-s-4 border-s-gold-primary rounded-2xl relative overflow-hidden my-6 shadow-lg group/quote cursor-default"
+                  className="p-6 bg-white border border-slate-200/80 border-s-4 border-s-gold-primary rounded-2xl relative overflow-hidden my-6 shadow-lg group/quote cursor-default"
                 >
                   <div className="absolute top-0 right-0 w-24 h-24 bg-gold-primary/5 blur-xl pointer-events-none rounded-full" />
                   <Quote className="absolute top-4 left-6 w-14 h-14 text-gold-primary/10 select-none pointer-events-none group-hover/quote:scale-110 transition-transform duration-500" />
-                  <p className="text-base text-slate-700 italic leading-relaxed font-el-messiri text-start transition-colors duration-300 group-hover/quote:text-slate-900">
+                  <p className="text-base text-slate-700 italic leading-relaxed max-w-[28rem] font-el-messiri text-start transition-colors duration-300 group-hover/quote:text-slate-900">
                     "رؤيتنا الاستثمارية ترتكز على تقديم منتجات عقارية لا تفقد قيمتها بمرور الزمن، بل تنمو كأصول عقارية مستدامة تضمن الرفاهية الكاملة وتلبي تطلعات الأجيال القادمة."
                   </p>
                   <span className="block text-sm font-bold text-gold-deep mt-4 font-el-messiri transition-all duration-300 group-hover/quote:translate-x-[-4px]">
@@ -349,7 +349,7 @@ export default function AboutPage() {
 
                   {/* Static Luxury Crest Badge (contained cleanly inside collage corner at all font-zoom levels) */}
                   <div
-                    className="absolute top-3 end-3 sm:top-4 sm:end-4 w-[clamp(6.5rem,30%,7.5rem)] aspect-square bg-gradient-to-br from-gold-deep via-gold-primary to-gold-warm border border-gold-light/45 rounded-full p-2.5 z-25 flex flex-col items-center justify-center text-center shadow-lg pointer-events-none"
+                    className="absolute top-3 end-3 sm:top-4 sm:end-4 w-[clamp(6.5rem,30%,7.5rem)] aspect-square bg-gold-light bg-gradient-to-br from-[#9A7A40] via-gold-primary to-gold-light border border-gold-light/45 rounded-full p-3 z-25 flex flex-col items-center justify-center text-center shadow-lg pointer-events-none"
                   >
                     <span className="block text-sm font-bold text-bg-midnight leading-tight font-el-messiri">15 عامًا من</span>
                     <span className="block text-xs font-bold text-bg-midnight font-el-messiri mt-1">الحرفية</span>
@@ -364,7 +364,7 @@ export default function AboutPage() {
       {/* ----------------------------------------------------
          3. Vision & Mission Section - Dark Theme
          ---------------------------------------------------- */}
-      <section className="py-24 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 relative z-10" data-pf-full-bleed>
+      <section className="py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 relative z-10" data-pf-full-bleed>
         {/* Glow leaks */}
         <div className="absolute top-[20%] left-[10%] w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-brand-royal/8 via-transparent to-transparent rounded-full blur-[140px] pointer-events-none -z-10" />
 
@@ -380,7 +380,7 @@ export default function AboutPage() {
             <motion.div
               variants={fadeUpVariants}
               whileHover={{ y: -8, scale: 1.015 }}
-              className="p-8 sm:p-12 bg-[#FAF8F5] border border-gold-primary/45 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
+              className="p-6 bg-[#FAF8F5] border border-gold-primary/45 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
             >
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
@@ -389,10 +389,10 @@ export default function AboutPage() {
                 <div className="w-14 h-14 rounded-full bg-gold-primary/10 border border-gold-primary/35 flex items-center justify-center text-gold-deep shadow-inner mb-6 transition-all duration-500 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:scale-105">
                   <Eye className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-bold text-[#060D1A] font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">
+                <h3 className="pf-type-h3 font-bold text-[#060D1A] font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">
                   رؤيتنا الاستراتيجية
                 </h3>
-                <p className="text-base text-slate-600 leading-relaxed font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
+                <p className="text-base text-slate-600 leading-relaxed max-w-[28rem] font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
                   أن نتبوأ الصدارة كأكثر المطورين العقاريين ثقة وتفضيلاً في المملكة العربية السعودية، عبر صياغة مفاهيم سكنية مبتكرة ترتقي بجودة الحياة وتخلق قيمة استثمارية مستدامة تتجاوز توقعات عملائنا الأوفياء وتساهم في إعمار مستقبل حضري مشرف يخدم تطلعات رؤية 2030.
                 </p>
               </div>
@@ -407,7 +407,7 @@ export default function AboutPage() {
             <motion.div
               variants={fadeUpVariants}
               whileHover={{ y: -8, scale: 1.015 }}
-              className="p-8 sm:p-12 bg-[#FAF8F5] border border-gold-primary/45 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
+              className="p-6 bg-[#FAF8F5] border border-gold-primary/45 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
             >
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
@@ -416,10 +416,10 @@ export default function AboutPage() {
                 <div className="w-14 h-14 rounded-full bg-gold-primary/10 border border-gold-primary/35 flex items-center justify-center text-gold-deep shadow-inner mb-6 transition-all duration-500 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:scale-105">
                   <Target className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-bold text-[#060D1A] font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">
+                <h3 className="pf-type-h3 font-bold text-[#060D1A] font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">
                   رسالتنا التشغيلية
                 </h3>
-                <p className="text-base text-slate-600 leading-relaxed font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
+                <p className="text-base text-slate-600 leading-relaxed max-w-[28rem] font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
                   الالتزام الصارم بأعلى مستويات الجودة الهندسية والمصداقية التشغيلية، وتهيئة بيئات سكنية واستثمارية فائقة الأمان والاستدامة، تلبي أسلوب الحياة العصري للنخبة وتسهم إيجاباً في تنمية القطاع العقاري والاقتصادي للوطن.
                 </p>
               </div>
@@ -436,24 +436,24 @@ export default function AboutPage() {
       {/* ----------------------------------------------------
          4. Dynamic Interactive Legacy Timeline - Light Theme
          ---------------------------------------------------- */}
-      <section className="py-24 relative z-10 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50" data-pf-full-bleed>
+      <section className="py-20 relative z-10 bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50" data-pf-full-bleed>
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
           
           {/* Section Header */}
           <div className="flex flex-col items-center text-center mb-16">
-            <span className="inline-block py-1.5 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-lg mb-3.5 font-el-messiri whitespace-nowrap">
+            <span className="inline-block py-2 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-lg mb-4 font-el-messiri whitespace-nowrap">
               رحلة التطوير العقاري
             </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#060D1A] leading-tight font-el-messiri liquid-gold-heading">
+            <h2 className="pf-type-h2 font-bold text-[#060D1A] leading-tight font-el-messiri liquid-gold-heading">
               مسيرة مكللة بالإنجازات والنمو
             </h2>
-            <p className="text-base text-slate-600 mt-3 max-w-2xl mx-auto font-el-messiri leading-relaxed">
+            <p className="text-base text-slate-600 mt-3 max-w-[28rem] mx-auto font-el-messiri leading-relaxed">
               تصفح المراحل التاريخية التي صنعت فارقًا حقيقيًا في تاريخ التطوير السكني والاستثماري بالمملكة
             </p>
           </div>
 
           {/* Interactive Timeline Body */}
-          <div className="relative mt-10">
+          <div className="relative mt-12">
             
             {/* Continuous Horizontal Connecting Line on Desktop — starts cleanly at 2012 center and ends at 2026 center */}
             <div className="hidden lg:block absolute top-[4.125rem] start-[12.5%] end-[12.5%] h-[2px] bg-gradient-to-l from-gold-primary/70 via-gold-primary/40 to-gold-primary/70 z-0 pointer-events-none" aria-hidden="true" />
@@ -462,7 +462,7 @@ export default function AboutPage() {
             <div className="lg:hidden absolute top-[4.125rem] bottom-8 left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-gold-primary/65 via-gold-primary/35 to-gold-primary/65 z-0 pointer-events-none" aria-hidden="true" />
 
             {/* Events Grid layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-10 lg:gap-8 relative z-10 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 relative z-10 items-stretch">
               {timelineEvents.map((evt, idx) => {
                 const isActive = activeTimelineYear === evt.year;
                 return (
@@ -478,8 +478,8 @@ export default function AboutPage() {
                   >
                     
                     {/* Top Badge & Year Circle (in normal flex flow with generous breathing room) */}
-                    <div className="relative z-10 mb-5 flex flex-col items-center">
-                      <span className="inline-block px-3.5 py-1 text-xs font-bold bg-[#FBF6EC] border border-gold-primary/35 text-gold-deep rounded-full mb-3 whitespace-nowrap shadow-xs transition-colors duration-300 group-hover:border-gold-primary/70">
+                    <div className="relative z-10 mb-6 flex flex-col items-center">
+                      <span className="inline-block px-4 py-1 text-xs font-bold bg-[#FBF6EC] border border-gold-primary/35 text-gold-deep rounded-full mb-3 whitespace-nowrap shadow-xs transition-colors duration-300 group-hover:border-gold-primary/70">
                         {evt.badge}
                       </span>
                       
@@ -506,12 +506,12 @@ export default function AboutPage() {
                       }`}
                     >
                       <div>
-                        <h3 className={`text-base sm:text-lg font-bold font-el-messiri transition-colors duration-300 mb-2.5 ${
+                        <h3 className={`text-base font-bold font-el-messiri transition-colors duration-300 mb-3 ${
                           isActive ? 'text-white' : 'text-[#060D1A] group-hover:text-gold-deep'
                         }`}>
                           {evt.title}
                         </h3>
-                        <p className={`text-base leading-relaxed font-el-messiri text-center transition-colors duration-300 ${
+                        <p className={`pf-type-caption leading-relaxed font-el-messiri text-center transition-colors duration-300 ${
                           isActive ? 'text-slate-300' : 'text-slate-600 group-hover:text-slate-800'
                         }`}>
                           {evt.description}
@@ -524,7 +524,7 @@ export default function AboutPage() {
                           isActive ? 'text-gold-light' : 'text-slate-500'
                         }`} />
                         <span className={`text-xs font-bold font-el-messiri tracking-wider ${
-                          isActive ? 'text-gold-light' : 'text-slate-400'
+                          isActive ? 'text-gold-light' : 'text-slate-600'
                         }`}>
                           GOLDEN WESTERN LEGACY
                         </span>
@@ -541,7 +541,7 @@ export default function AboutPage() {
       {/* ----------------------------------------------------
          5. Core Values Section - Dark Theme
          ---------------------------------------------------- */}
-      <section className="py-24 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 relative z-10" data-pf-full-bleed>
+      <section className="py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 relative z-10" data-pf-full-bleed>
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
           
           {/* Section Header */}
@@ -552,10 +552,10 @@ export default function AboutPage() {
             variants={containerVariants}
             className="flex flex-col items-center text-center mb-16"
           >
-            <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-lg mb-3 font-el-messiri whitespace-nowrap">
+            <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-lg mb-3 font-el-messiri whitespace-nowrap">
               مبادئنا وقيمنا الراسخة
             </motion.span>
-            <h2 className="text-xl sm:text-3xl font-bold text-white leading-tight font-el-messiri liquid-gold-heading">
+            <h2 className="pf-type-h2 font-bold text-white leading-tight font-el-messiri liquid-gold-heading">
               الركائز الأساسية التي تقود مسيرتنا اليومية
             </h2>
             <div className="mt-4 flex items-center justify-center gap-2">
@@ -581,7 +581,7 @@ export default function AboutPage() {
                   variants={fadeUpVariants}
                   whileHover={{ y: -10, scale: 1.03 }}
                   transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                  className="group relative p-8 bg-gradient-to-br from-bg-navy/80 to-bg-deep/95 border border-gold-primary/30 hover:border-gold-primary/75 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col justify-between h-full cursor-pointer overflow-hidden text-center"
+                  className="group relative p-6 bg-gradient-to-br from-bg-navy/80 to-bg-deep/95 border border-gold-primary/30 hover:border-gold-primary/75 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col justify-between h-full cursor-pointer overflow-hidden text-center"
                 >
                   {/* Card top gold line */}
                   <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent rounded-t-full opacity-100"></div>
@@ -595,10 +595,10 @@ export default function AboutPage() {
                       <Icon className="w-7 h-7 drop-shadow-[0_2px_4px_rgba(201,169,110,0.3)]" />
                     </div>
 
-                    <h3 className="text-lg font-bold text-gold-primary mb-3 transition-colors duration-200 group-hover:text-white font-el-messiri">
+                    <h3 className="pf-type-h3 font-bold text-gold-primary mb-3 transition-colors duration-200 group-hover:text-white font-el-messiri">
                       {item.title}
                     </h3>
-                    <p className="text-base text-slate-300 leading-relaxed font-el-messiri text-center group-hover:text-white transition-colors duration-300">
+                    <p className="pf-type-caption text-slate-300 leading-relaxed font-el-messiri text-center group-hover:text-white transition-colors duration-300">
                       {item.description}
                     </p>
                   </div>
@@ -614,26 +614,26 @@ export default function AboutPage() {
       {/* ----------------------------------------------------
          7. Operational System & Partners Section - Light Theme
          ---------------------------------------------------- */}
-      <section className="py-24 relative z-10 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F7F3EB] border-b border-slate-200/40" data-pf-full-bleed>
+      <section className="py-20 relative z-10 bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F7F3EB] border-b border-slate-200/40" data-pf-full-bleed>
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={SECTION_VIEWPORT}
             variants={containerVariants}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
           >
             {/* Right Column: Text Information */}
             <div className="min-w-0 space-y-6 text-start order-2 lg:order-1">
               <div className="block">
-                <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-lg font-el-messiri whitespace-nowrap">
+                <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-lg font-el-messiri whitespace-nowrap">
                   منظومة العمل المتكاملة
                 </motion.span>
               </div>
               
               <motion.h2
                 variants={fadeUpVariants}
-                className="text-xl sm:text-3xl font-bold text-[#060D1A] leading-snug font-el-messiri liquid-gold-heading"
+                className="pf-type-h2 font-bold text-[#060D1A] leading-snug font-el-messiri liquid-gold-heading"
               >
                 التميز الإداري والبناء الممنهج <br />
                 <span className="text-gold-deep font-bold">لضمان دقة وموثوقية التنفيذ</span>
@@ -641,14 +641,14 @@ export default function AboutPage() {
               
               <motion.p
                 variants={fadeUpVariants}
-                className="text-base text-slate-600 leading-relaxed font-el-messiri text-start transition-colors duration-300 hover:text-slate-900"
+                className="text-base text-slate-600 leading-relaxed max-w-[28rem] font-el-messiri text-start transition-colors duration-300 hover:text-slate-900"
               >
                 في شركة الغربية الذهبية، نتبع منهجية تشغيلية صارمة تبدأ من اختيار المواقع الاستراتيجية في كبرى مدن المملكة، مروراً بدراسات الجدوى المالية وتصاميم النمذجة المتقدمة، ووصولاً للتشييد والرقابة الميدانية اليومية. هذا الترتيب الممنهج يضمن بقاء مشاريعنا متوافقة تماماً مع الجداول الزمنية ومطابقة لأرقى متطلبات الجودة.
               </motion.p>
 
               <motion.p
                 variants={fadeUpVariants}
-                className="text-base text-slate-600 leading-relaxed font-el-messiri text-start transition-colors duration-300 hover:text-slate-900"
+                className="text-base text-slate-600 leading-relaxed max-w-[28rem] font-el-messiri text-start transition-colors duration-300 hover:text-slate-900"
               >
                 تعتمد مسيرتنا أيضاً على شراكات استراتيجية مع كبرى الجهات والمنظومات الوطنية المعنية بالتطوير الإسكاني والتنظيمي، مما يضمن موثوقية كاملة لكافة صكوكنا العقارية ومنتجاتنا التمويلية المعتمدة لدى جميع البنوك السعودية.
               </motion.p>
@@ -670,15 +670,15 @@ export default function AboutPage() {
             <div className="min-w-0 space-y-6 order-1 lg:order-2">
               <motion.div
                 variants={scaleUpVariants}
-                className="p-6 sm:p-10 bg-white border border-slate-200 shadow-md rounded-[2.5rem] text-start relative overflow-hidden group cursor-default"
+                className="p-6 bg-white border border-slate-200 shadow-md rounded-[2.5rem] text-start relative overflow-hidden group cursor-default"
               >
                 <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
                 
-                <h3 className="font-bold text-[#060D1A] text-lg sm:text-xl font-el-messiri mb-3">
+                <h3 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri mb-3">
                   الجهات التمويلية والتنظيمية الشريكة
                 </h3>
                 
-                <p className="text-base text-slate-600 leading-relaxed font-el-messiri text-start mb-8">
+                <p className="text-base text-slate-600 leading-relaxed max-w-[28rem] font-el-messiri text-start mb-8">
                   نعتز بشراكتنا واعتماد مشاريعنا لدى كبرى الجهات العقارية والمالية في المملكة لتوفير الحلول التمويلية الميسرة لكافة المستثمرين والمواطنين.
                 </p>
 
@@ -686,19 +686,19 @@ export default function AboutPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="min-w-0 p-4 bg-[#FAF8F5] border border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
                     <span className="block text-base font-bold text-slate-800 font-el-messiri transition-colors duration-300 group-hover/part:text-gold-deep">وزارة الإسكان</span>
-                    <span className="block text-xs text-slate-400 font-el-messiri tracking-wider mt-1 break-words">MINISTRY OF HOUSING</span>
+                    <span className="block text-xs text-slate-600 font-el-messiri tracking-wider mt-1 break-words">MINISTRY OF HOUSING</span>
                   </div>
                   <div className="min-w-0 p-4 bg-[#FAF8F5] border border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
                     <span className="block text-base font-bold text-slate-800 font-el-messiri transition-colors duration-300 group-hover/part:text-gold-deep">الهيئة العامة للعقار</span>
-                    <span className="block text-xs text-slate-400 font-el-messiri tracking-wider mt-1 break-words">REAL ESTATE AUTHORITY</span>
+                    <span className="block text-xs text-slate-600 font-el-messiri tracking-wider mt-1 break-words">REAL ESTATE AUTHORITY</span>
                   </div>
                   <div className="min-w-0 p-4 bg-[#FAF8F5] border border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
                     <span className="block text-base font-bold text-slate-800 font-el-messiri transition-colors duration-300 group-hover/part:text-gold-deep">برنامج وافي</span>
-                    <span className="block text-xs text-slate-400 font-el-messiri tracking-wider mt-1 break-words">WAFI APPROVED</span>
+                    <span className="block text-xs text-slate-600 font-el-messiri tracking-wider mt-1 break-words">WAFI APPROVED</span>
                   </div>
                   <div className="min-w-0 p-4 bg-[#FAF8F5] border border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
                     <span className="block text-base font-bold text-slate-800 font-el-messiri transition-colors duration-300 group-hover/part:text-gold-deep">سكني</span>
-                    <span className="block text-xs text-slate-400 font-el-messiri tracking-wider mt-1 break-words">SAKANI COMPATIBLE</span>
+                    <span className="block text-xs text-slate-600 font-el-messiri tracking-wider mt-1 break-words">SAKANI COMPATIBLE</span>
                   </div>
                 </div>
               </motion.div>

@@ -77,7 +77,7 @@ export default function InquiryModal() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-3xl max-h-[85dvh] overflow-y-auto bg-white/95 backdrop-blur-3xl border border-gold-primary/30 shadow-[0_40px_80px_rgba(201,169,110,0.15)] rounded-3xl p-6 sm:p-10 text-start transform transition-all duration-500"
+            className="relative w-full max-w-3xl max-h-[85dvh] overflow-y-auto bg-white/95 backdrop-blur-3xl border border-gold-primary/30 shadow-[0_40px_80px_rgba(201,169,110,0.15)] rounded-3xl p-6 sm:p-8 text-start transform transition-all duration-500"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Ambient Background Glows */}
@@ -87,7 +87,7 @@ export default function InquiryModal() {
             {/* Close Button */}
             <button
               type="button"
-              className="absolute top-6 end-6 p-2.5 text-slate-500 hover:text-gold-primary bg-slate-100 hover:bg-slate-200/80 rounded-xl border border-slate-200/60 transition-all duration-300 cursor-pointer"
+              className="absolute top-6 end-6 p-3 text-slate-500 hover:text-gold-primary bg-slate-100 hover:bg-slate-200/80 rounded-xl border border-slate-200/60 transition-all duration-300 cursor-pointer"
               onClick={close}
               aria-label="إغلاق"
               title="إغلاق نافذة الحجز"
@@ -97,17 +97,17 @@ export default function InquiryModal() {
 
             {/* Header */}
             <div className="mb-6 pb-4 border-b border-slate-200/60 pe-12">
-              <span className="text-xs font-bold text-gold-deep tracking-widest block mb-1.5 font-serif uppercase">
+              <span className="text-xs font-bold text-gold-deep tracking-widest block mb-2 font-serif uppercase">
                 PRIVATE RESERVATION
               </span>
-              <h4 id="inquiry-modal-title" className="text-xl sm:text-2xl font-bold text-[#060D1A] leading-tight font-el-messiri">
-                حجز جولتك الخاصة / <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm bg-clip-text text-transparent">طلب معاينة عقارية فاخرة</span>
+              <h4 id="inquiry-modal-title" className="pf-type-h2 font-bold text-[#060D1A] leading-tight font-el-messiri">
+                حجز جولتك الخاصة / <span className="text-gold-deep">طلب معاينة عقارية فاخرة</span>
               </h4>
             </div>
 
             {/* Form */}
-            <form onSubmit={handleInquirySubmit} className="space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <form onSubmit={handleInquirySubmit} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                 <div>
                   <label htmlFor="inquiry-name" className="block text-base font-semibold text-slate-700 mb-2">الاسم بالكامل</label>
                   <input
@@ -164,7 +164,7 @@ export default function InquiryModal() {
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="w-full py-3.5 px-6 rounded-xl text-base font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 font-el-messiri disabled:opacity-50 min-h-[2.75rem]"
+                  className="w-full py-4 px-6 rounded-xl text-base font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 font-el-messiri disabled:opacity-50 min-h-[2.75rem]"
                 >
                   {isSending ? (
                     <>
@@ -188,12 +188,12 @@ export default function InquiryModal() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 bg-white rounded-3xl p-10 flex flex-col items-center justify-center text-center space-y-4"
+                  className="absolute inset-0 bg-white rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-4"
                 >
                   <div className="w-16 h-16 rounded-full bg-gold-primary/10 border border-gold-primary flex items-center justify-center">
                     <CheckCircle className="w-8 h-8 text-gold-primary" />
                   </div>
-                  <h4 className="text-xl font-bold text-[#060D1A] font-el-messiri">تم إرسال طلب المعاينة الفاخرة بنجاح</h4>
+                  <h4 className="pf-type-h3 font-bold text-[#060D1A] font-el-messiri">تم إرسال طلب المعاينة الفاخرة بنجاح</h4>
                   <p className="text-base text-slate-500 max-w-sm">سيتم الاتصال بك لتنسيق موعد الجولة الحية والخاصة مع مستشار مبيعات الغربية الذهبية.</p>
                 </motion.div>
               )}

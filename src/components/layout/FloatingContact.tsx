@@ -24,7 +24,7 @@ export default function FloatingContact() {
         <Phone className="relative z-10 w-[1.15rem] h-[1.15rem] sm:w-5 sm:h-5 stroke-[1.85] transition-transform duration-300 group-hover:scale-105" aria-hidden="true" />
         <span
           aria-hidden="true"
-          className="hidden lg:inline-flex items-center invisible group-hover:visible opacity-0 group-hover:opacity-100 translate-x-1.5 group-hover:translate-x-0 pointer-events-none absolute start-full ms-2.5 px-3.5 py-1.5 rounded-xl bg-[#081529]/92 backdrop-blur-xl border border-gold-primary/30 text-sm font-medium text-gold-pale font-el-messiri whitespace-nowrap shadow-[0_12px_28px_rgba(4,9,19,0.55)] transition-all duration-300"
+          className="hidden lg:inline-flex items-center invisible group-hover:visible opacity-0 group-hover:opacity-100 translate-x-1.5 group-hover:translate-x-0 pointer-events-none absolute start-full ms-3 px-4 py-2 rounded-xl bg-[#081529]/92 backdrop-blur-xl border border-gold-primary/30 text-sm font-medium text-gold-pale font-el-messiri whitespace-nowrap shadow-[0_12px_28px_rgba(4,9,19,0.55)] transition-all duration-300"
         >
           اتصال مباشر
         </span>
@@ -51,7 +51,7 @@ export default function FloatingContact() {
         </svg>
         <span
           aria-hidden="true"
-          className="hidden lg:inline-flex items-center invisible group-hover:visible opacity-0 group-hover:opacity-100 -translate-x-1.5 group-hover:translate-x-0 pointer-events-none absolute end-full me-2.5 px-3.5 py-1.5 rounded-xl bg-[#081529]/92 backdrop-blur-xl border border-gold-primary/30 text-sm font-medium text-gold-pale font-el-messiri whitespace-nowrap shadow-[0_12px_28px_rgba(4,9,19,0.55)] transition-all duration-300"
+          className="hidden lg:inline-flex items-center invisible group-hover:visible opacity-0 group-hover:opacity-100 -translate-x-1.5 group-hover:translate-x-0 pointer-events-none absolute end-full me-3 px-4 py-2 rounded-xl bg-[#081529]/92 backdrop-blur-xl border border-gold-primary/30 text-sm font-medium text-gold-pale font-el-messiri whitespace-nowrap shadow-[0_12px_28px_rgba(4,9,19,0.55)] transition-all duration-300"
         >
           واتساب فوري
         </span>

@@ -16,11 +16,10 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
   const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
 
   return (
-    <section ref={preloadRef} data-pf-full-bleed className="relative w-full overflow-hidden py-14 sm:py-16 md:py-20 bg-bg-deep flex items-center">
-      {/* Light Background Divider */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] -skew-y-2 origin-top-right border-y border-border-gold/25 z-0 shadow-inner"></div>
-
-      <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-8 lg:gap-10">
+    <section ref={preloadRef} data-pf-full-bleed className="relative w-full overflow-hidden py-8 bg-bg-deep flex items-center">
+      {/* Light Background Ribbon — ancestor paints solid #FAF8F5 for WCAG AA contrast resolution */}
+      <div className="relative w-full bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] -skew-y-2 origin-top-right border-y border-border-gold/25 shadow-inner py-16 md:py-20">
+        <div className="skew-y-2 relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-8">
 
         {/* Text Column */}
         <motion.div
@@ -28,17 +27,18 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
           whileInView="visible"
           viewport={SECTION_VIEWPORT}
           variants={createStaggerContainer(0.16, 0.08)}
-          className="md:col-span-6 w-full text-center md:text-start space-y-5 z-10 flex flex-col items-center md:items-start"
+          className="md:col-span-6 w-full text-center md:text-start space-y-6 z-10 flex flex-col items-center md:items-start"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
+          <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
             خدمة اطلب عقارك المتميزة
           </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="text-2xl sm:text-3xl md:text-4xl font-bold text-bg-midnight mb-2 liquid-gold-heading">
+          <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-bg-midnight mb-2 liquid-gold-heading">
             اطلب عقارك
           </motion.h2>
 
-          {/* Calligraphy Brush stroke style text */}
+          {/* Calligraphy Brush stroke style decorative artwork */}
           <motion.div
+            data-pf-decorative
             initial={{ scale: shouldReduceMotion ? 1 : 1.08, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={SECTION_VIEWPORT}
@@ -64,7 +64,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             </span>
           </motion.div>
 
-          <motion.p variants={fadeUpVariants} className="text-base text-slate-600 max-w-lg leading-relaxed mt-2 text-center md:text-start px-2 sm:px-0">
+          <motion.p variants={fadeUpVariants} className="pf-type-caption text-slate-600 max-w-[24rem] leading-relaxed mt-2 text-center md:text-start px-2 sm:px-0">
             لا داعي للبحث الطويل والمجهد. حدد مواصفات منزلك أو استثمارك العقاري وسيقوم مستشارونا الماليون والعقاريون بتوفير أفضل الفرص المتوافقة مع تطلعاتك.
           </motion.p>
 
@@ -72,7 +72,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="py-2.5 px-12 h-11 text-sm sm:text-base font-bold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 inline-flex items-center justify-center"
+              className="py-3 px-12 h-11 text-sm sm:text-base font-bold bg-bg-midnight hover:bg-gold-primary text-white hover:text-bg-midnight border border-border-gold/30 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md hover:shadow-xl shadow-bg-midnight/10 inline-flex items-center justify-center"
             >
               اطلب الآن
             </button>
@@ -103,6 +103,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
               />
             )}
           </motion.div>
+        </div>
         </div>
       </div>
     </section>

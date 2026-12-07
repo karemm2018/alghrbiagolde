@@ -88,20 +88,20 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
         <div>
           <div className="flex flex-wrap justify-between items-start gap-4 mb-3">
             <div>
-              <div className="flex items-center gap-1.5 mb-1.5 text-xs text-text-muted">
+              <div className="flex items-center gap-2 mb-2 text-sm text-text-muted">
                 <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" />
                 <span>{project.location.city} • {project.location.district}</span>
               </div>
-              <Link href={`/projects/${project.slug}`} className="flex items-center gap-1.5 group/title">
+              <Link href={`/projects/${project.slug}`} className="flex items-center gap-2 group/title">
                 <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-                <h3 className="text-base sm:text-lg font-bold text-white leading-tight font-el-messiri group-hover:text-gold-primary transition-colors">
+                <h3 className="pf-type-h3 font-bold text-white leading-tight font-el-messiri group-hover:text-gold-primary transition-colors">
                   {project.name}
                 </h3>
               </Link>
             </div>
             <div className="text-start lg:text-left">
-              <span className="text-xs text-text-muted block mb-0.5">نطاق الأسعار</span>
-              <span className="text-lg sm:text-xl font-bold text-gold-primary font-el-messiri inline-flex items-center gap-1.5 flex-wrap">
+              <span className="text-sm text-text-muted block mb-1">نطاق الأسعار</span>
+              <span className="pf-type-lead font-bold text-gold-primary font-el-messiri inline-flex items-center gap-2 flex-wrap">
                 <PriceDisplay amount={project.priceRange.min} />
                 <span>-</span>
                 <PriceDisplay amount={project.priceRange.max} />
@@ -109,36 +109,36 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
             </div>
           </div>
 
-          <p className="text-base text-text-secondary leading-relaxed mb-5 text-start">
+          <p className="pf-type-caption text-text-secondary leading-relaxed mb-6 max-w-[24rem] text-start">
             {project.description}
           </p>
 
           {/* Specifications Grid (2x2 on narrow mobile, 4 columns on sm+) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-2xl bg-white/[0.03] border border-white/5 mb-5 sm:mb-6 text-xs text-text-secondary text-center">
-            <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 min-w-0">
-              <span className="text-xs text-text-muted">المنطقة</span>
-              <span className="font-bold text-white text-xs truncate">{project.location.district}</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5 mb-6 text-sm text-text-secondary text-center">
+            <div className="flex flex-col items-center justify-center gap-1 min-w-0">
+              <span className="text-sm text-text-muted">المنطقة</span>
+              <span className="font-bold text-white text-base truncate">{project.location.district}</span>
             </div>
-            <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 border-s border-white/5 min-w-0">
-              <span className="text-xs text-text-muted">إجمالي الوحدات</span>
-              <span className="font-bold text-white text-xs">{project.specs.totalUnits} شقة</span>
+            <div className="flex flex-col items-center justify-center gap-1 border-s border-white/5 min-w-0">
+              <span className="text-sm text-text-muted">إجمالي الوحدات</span>
+              <span className="font-bold text-white text-base">{project.specs.totalUnits} شقة</span>
             </div>
-            <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 border-s border-white/5 min-w-0">
-              <span className="text-xs text-text-muted">الوحدات المتاحة</span>
-              <span className="font-bold text-gold-light text-xs">{project.specs.availableUnits} شقة</span>
+            <div className="flex flex-col items-center justify-center gap-1 border-s border-white/5 min-w-0">
+              <span className="text-sm text-text-muted">الوحدات المتاحة</span>
+              <span className="font-bold text-gold-light text-base">{project.specs.availableUnits} شقة</span>
             </div>
-            <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1 border-s border-white/5 min-w-0">
-              <span className="text-xs text-text-muted">تاريخ التسليم</span>
-              <span className="font-bold text-white text-xs">{project.specs.completionDate}</span>
+            <div className="flex flex-col items-center justify-center gap-1 border-s border-white/5 min-w-0">
+              <span className="text-sm text-text-muted">تاريخ التسليم</span>
+              <span className="font-bold text-white text-base">{project.specs.completionDate}</span>
             </div>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-white/5 pt-5">
+        <div className="flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-white/5 pt-6">
           <Link
             href={`/properties?project=${project.slug}`}
-            className="w-full sm:w-auto py-2.5 px-6 text-sm font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-gold-primary/40 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
+            className="w-full sm:w-auto py-3 px-6 text-sm font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-gold-primary/40 rounded-xl flex items-center justify-center gap-2 transition-all text-center"
           >
             <span>استعراض وحدات المشروع</span>
             <ChevronLeft className="w-3.5 h-3.5" />
@@ -149,7 +149,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
             target={project.brochureUrl ? "_blank" : undefined}
             rel={project.brochureUrl ? "noopener noreferrer" : undefined}
             download={!project.brochureUrl}
-            className="w-full sm:w-auto py-2.5 px-6 text-sm font-bold bg-gold-primary/10 hover:bg-gold-primary/20 text-gold-primary border border-gold-primary/25 hover:border-gold-primary/50 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
+            className="w-full sm:w-auto py-3 px-6 text-sm font-bold bg-gold-primary/10 hover:bg-gold-primary/20 text-gold-primary border border-gold-primary/25 hover:border-gold-primary/50 rounded-xl flex items-center justify-center gap-2 transition-all text-center"
           >
             <Download className="w-3.5 h-3.5" />
             <span>تحميل البروفايل PDF</span>
@@ -159,7 +159,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto py-2.5 px-6 text-sm font-bold bg-gold-primary/10 hover:bg-gold-primary/20 text-gold-light border border-gold-primary/20 hover:border-gold-primary/40 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center"
+            className="w-full sm:w-auto py-3 px-6 text-sm font-bold bg-gold-primary/10 hover:bg-gold-primary/20 text-gold-light border border-gold-primary/20 hover:border-gold-primary/40 rounded-xl flex items-center justify-center gap-2 transition-all text-center"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>استفسار واتساب</span>
@@ -168,7 +168,7 @@ const DetailedProjectCard = ({ project, openInquiry }: { project: Project; openI
           <button
             type="button"
             onClick={openInquiry}
-            className="w-full sm:w-auto py-2.5 px-6 text-sm font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98"
+            className="w-full sm:w-auto py-3 px-6 text-sm font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-2 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98"
           >
             <Phone className="w-3.5 h-3.5" />
             <span>طلب تفاصيل المشروع</span>
@@ -224,32 +224,32 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
       </div>
 
       {/* Info Block */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between min-w-0">
+      <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between min-w-0">
         <div>
-          <div className="flex items-center gap-1.5 mb-2 text-xs text-text-muted">
+          <div className="flex items-center gap-2 mb-2 text-sm text-text-muted">
             <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" />
             <span>{project.location.city} • {project.location.district}</span>
           </div>
 
-          <Link href={`/projects/${project.slug}`} className="flex items-center gap-1.5 mb-2">
+          <Link href={`/projects/${project.slug}`} className="flex items-center gap-2 mb-2">
             <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-            <h3 className="text-lg font-bold text-white leading-tight font-el-messiri group-hover:text-gold-primary transition-colors">
+            <h3 className="text-base font-bold text-white leading-tight font-el-messiri group-hover:text-gold-primary transition-colors">
               {project.name}
             </h3>
           </Link>
 
-          <p className="text-base text-text-secondary leading-relaxed mb-4 line-clamp-2 text-start">
+          <p className="pf-type-caption text-text-secondary leading-relaxed mb-4 line-clamp-2 text-start">
             {project.tagline || project.description}
           </p>
 
-          <div className="grid grid-cols-2 gap-2 p-2.5 sm:p-3 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 text-xs text-text-secondary text-center">
-            <div className="flex flex-col gap-0.5 min-w-0">
-              <span className="text-xs text-text-muted">تاريخ التسليم</span>
-              <span className="font-bold text-white text-xs sm:text-sm">{project.specs.completionDate}</span>
+          <div className="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 text-sm text-text-secondary text-center">
+            <div className="flex flex-col gap-1 min-w-0">
+              <span className="text-sm text-text-muted">تاريخ التسليم</span>
+              <span className="font-bold text-white text-base">{project.specs.completionDate}</span>
             </div>
-            <div className="flex flex-col gap-0.5 flex-1 min-w-0 border-s border-white/5">
-              <span className="text-xs text-text-muted">الوحدات المتاحة</span>
-              <span className="font-bold text-gold-light text-xs sm:text-sm">{project.specs.availableUnits} من {project.specs.totalUnits}</span>
+            <div className="flex flex-col gap-1 flex-1 min-w-0 border-s border-white/5">
+              <span className="text-sm text-text-muted">الوحدات المتاحة</span>
+              <span className="font-bold text-gold-light text-base">{project.specs.availableUnits} من {project.specs.totalUnits}</span>
             </div>
           </div>
         </div>
@@ -258,13 +258,13 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
         <div>
           <div className="border-t border-white/5 pt-4 flex items-center justify-between gap-2 min-w-0">
             <div className="text-start min-w-0">
-              <span className="text-xs text-text-muted block">تبدأ الأسعار من</span>
-              <span className="text-xs sm:text-sm lg:text-base font-bold text-gold-primary font-el-messiri whitespace-nowrap">
+              <span className="text-sm text-text-muted block">تبدأ الأسعار من</span>
+              <span className="text-base font-bold text-gold-primary font-el-messiri whitespace-nowrap">
                 <PriceDisplay amount={project.priceRange.min} />
               </span>
             </div>
             
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <a
                 href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
                 target={project.brochureUrl ? "_blank" : undefined}
@@ -277,7 +277,7 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
               </a>
               <Link
                 href={`/projects/${project.slug}`}
-                className="py-1.5 px-5 min-w-[5.75rem] h-9 text-sm font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md inline-flex items-center justify-center whitespace-nowrap"
+                className="py-2 px-6 min-w-[5.75rem] h-9 text-sm font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md inline-flex items-center justify-center whitespace-nowrap"
               >
                 تفاصيل
               </Link>
@@ -526,15 +526,15 @@ export default function ProjectsPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xl xs:text-2xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight font-el-messiri mb-6 drop-shadow-xl text-center"
+            className="pf-type-h1 font-bold text-white font-el-messiri mb-6 drop-shadow-xl text-center"
           >
-            اكتشف <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm bg-clip-text text-transparent">مشاريعنا المعمارية الفاخرة</span>
+            اكتشف <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient">مشاريعنا المعمارية الفاخرة</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base text-text-secondary leading-relaxed mb-10 max-w-2xl drop-shadow-md text-center"
+            className="text-base text-text-secondary leading-relaxed mb-8 max-w-[28rem] drop-shadow-md text-center"
           >
             نصنع مجتمعات سكنية متكاملة تواكب تطلعاتكم، ونقدم رؤية هندسية مبتكرة تجمع الأصالة بالحداثة في مواقع استراتيجية متميزة.
           </motion.p>
@@ -549,7 +549,7 @@ export default function ProjectsPage() {
             <button
               type="button"
               onClick={openInquiry}
-              className="w-full sm:w-auto py-3.5 px-10 text-base font-bold btn-premium-gold rounded-full flex items-center justify-center gap-2 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-lg shadow-gold-primary/10"
+              className="w-full sm:w-auto py-4 px-8 text-base font-bold btn-premium-gold rounded-full flex items-center justify-center gap-2 cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-lg shadow-gold-primary/10"
             >
               <Calendar className="w-4 h-4 shrink-0" />
               <span>تواصل معنا للاستفسار</span>
@@ -557,7 +557,7 @@ export default function ProjectsPage() {
 
             <Link
               href="/properties"
-              className="w-full sm:w-auto py-3.5 px-10 text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-primary/50 rounded-full flex items-center justify-center gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center"
+              className="w-full sm:w-auto py-4 px-8 text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-primary/50 rounded-full flex items-center justify-center gap-2 transition-all duration-300 font-el-messiri hover:scale-102 active:scale-98 text-center"
             >
               <Compass className="w-4 h-4 shrink-0 text-gold-primary" />
               <span>تصفح الوحدات السكنية</span>
@@ -571,17 +571,17 @@ export default function ProjectsPage() {
       <div className="absolute bottom-[20%] end-0 w-[35vw] h-[35vw] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-[120px] pointer-events-none -z-10" />
 
       {/* 2. Listings Wrapper */}
-      <div id="projects-listings-section" className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto py-20 sm:py-24 relative z-10">
+      <div id="projects-listings-section" className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto py-20 relative z-10">
 
         {/* Filter panel card */}
-        <section className="bg-bg-navy/35 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl mb-10 transition-all duration-300">
+        <section className="bg-bg-navy/35 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl mb-8 transition-all duration-300">
           <div className="flex flex-col gap-6">
             
             {/* Primary filter row */}
             <div className={gridColsClass}>
               {/* Search input */}
               <div className="relative w-full text-start md:col-span-2">
-                <label htmlFor="proj-search" className="sr-only">البحث عن مشروع</label>
+                <label htmlFor="proj-search" className="sr-only m-0">البحث عن مشروع</label>
                 <div className="relative">
                   <input 
                     id="proj-search"
@@ -679,7 +679,7 @@ export default function ProjectsPage() {
                 <button
                   type="button"
                   onClick={() => setShowAdvanced(!showAdvanced)}
-                  className={`px-4 py-2.5 rounded-xl border text-sm font-bold flex items-center gap-1.5 cursor-pointer transition-all duration-300 ${
+                  className={`px-4 py-3 rounded-xl border text-sm font-bold flex items-center gap-2 cursor-pointer transition-all duration-300 ${
  showAdvanced 
  ? 'bg-white/10 border-gold-primary/50 text-gold-primary' 
  : 'bg-white/5 border-white/10 text-text-secondary hover:border-gold-primary/40 hover:text-white'
@@ -694,7 +694,7 @@ export default function ProjectsPage() {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 text-red-400 text-sm font-bold flex items-center gap-1.5 cursor-pointer transition-colors duration-300"
+                    className="px-4 py-3 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 text-red-400 text-sm font-bold flex items-center gap-2 cursor-pointer transition-colors duration-300"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>إعادة تعيين ({activeFiltersCount})</span>
@@ -703,8 +703,8 @@ export default function ProjectsPage() {
               </div>
 
               {/* Status Results Count */}
-              <div className="text-xs text-text-secondary">
-                تم العثور على <strong className="text-gold-primary font-el-messiri tabular-nums text-sm">{filteredProjects.length}</strong> مشروع مطروح
+              <div className="text-sm text-text-secondary">
+                تم العثور على <strong className="text-gold-primary font-el-messiri tabular-nums text-base">{filteredProjects.length}</strong> مشروع مطروح
               </div>
             </div>
 
@@ -713,7 +713,7 @@ export default function ProjectsPage() {
 
         {/* Display modes switcher row */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <h2 className="text-lg font-bold text-white font-el-messiri border-s-2 border-gold-primary ps-3">مشاريعنا العقارية</h2>
+          <h2 className="pf-type-h3 font-bold text-white font-el-messiri border-s-2 border-gold-primary ps-3">مشاريعنا العقارية</h2>
 
           <div className="flex items-center gap-2 bg-[#0F2040]/50 backdrop-blur-md p-1 border border-white/5 rounded-2xl shadow-lg">
             {/* Grid view button */}
@@ -721,7 +721,7 @@ export default function ProjectsPage() {
               type="button"
               title="عرض الشبكة"
               onClick={() => setViewMode('grid')}
-              className={`p-2.5 rounded-xl cursor-pointer transition-all ${
+              className={`p-3 rounded-xl cursor-pointer transition-all ${
  viewMode === 'grid' 
  ? 'bg-gold-primary/10 border border-gold-primary/30 text-gold-primary' 
  : 'text-text-secondary hover:text-white'
@@ -735,7 +735,7 @@ export default function ProjectsPage() {
               type="button"
               title="العرض التفصيلي"
               onClick={() => setViewMode('detailed')}
-              className={`p-2.5 rounded-xl cursor-pointer transition-all ${
+              className={`p-3 rounded-xl cursor-pointer transition-all ${
  viewMode === 'detailed' 
  ? 'bg-gold-primary/10 border border-gold-primary/30 text-gold-primary' 
  : 'text-text-secondary hover:text-white'
@@ -749,7 +749,7 @@ export default function ProjectsPage() {
               type="button"
               title="العرض الدائري"
               onClick={() => setViewMode('carousel')}
-              className={`p-2.5 rounded-xl cursor-pointer transition-all ${
+              className={`p-3 rounded-xl cursor-pointer transition-all ${
  viewMode === 'carousel' 
  ? 'bg-gold-primary/10 border border-gold-primary/30 text-gold-primary' 
  : 'text-text-secondary hover:text-white'
@@ -763,7 +763,7 @@ export default function ProjectsPage() {
               type="button"
               title="عرض الجدول"
               onClick={() => setViewMode('table')}
-              className={`p-2.5 rounded-xl cursor-pointer transition-all ${
+              className={`p-3 rounded-xl cursor-pointer transition-all ${
  viewMode === 'table' 
  ? 'bg-gold-primary/10 border border-gold-primary/30 text-gold-primary' 
  : 'text-text-secondary hover:text-white'
@@ -788,7 +788,7 @@ export default function ProjectsPage() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.35 }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
               >
                 {filteredProjects.map((project) => (
                   <ProjectCard 
@@ -852,7 +852,7 @@ export default function ProjectsPage() {
                   onClick={() => handleCarouselNav('prev')}
                   aria-label="السابق"
                   title="الرجوع للخلف"
-                  className="absolute top-1/2 -start-4 -translate-y-1/2 z-20 p-2.5 rounded-full bg-bg-midnight/90 border border-gold-primary/30 hover:border-gold-primary text-gold-primary shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 hidden sm:flex cursor-pointer"
+                  className="absolute top-1/2 -start-4 -translate-y-1/2 z-20 p-3 rounded-full bg-bg-midnight/90 border border-gold-primary/30 hover:border-gold-primary text-gold-primary shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 hidden sm:flex cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -862,7 +862,7 @@ export default function ProjectsPage() {
                   onClick={() => handleCarouselNav('next')}
                   aria-label="التالي"
                   title="التمرير للأمام"
-                  className="absolute top-1/2 -end-4 -translate-y-1/2 z-20 p-2.5 rounded-full bg-bg-midnight/90 border border-gold-primary/30 hover:border-gold-primary text-gold-primary shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 hidden sm:flex cursor-pointer"
+                  className="absolute top-1/2 -end-4 -translate-y-1/2 z-20 p-3 rounded-full bg-bg-midnight/90 border border-gold-primary/30 hover:border-gold-primary text-gold-primary shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 hidden sm:flex cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -888,13 +888,13 @@ export default function ProjectsPage() {
                   <table className="w-full min-w-[59.375rem] text-start text-xs sm:text-sm table-auto border-collapse">
                     <thead className="sticky top-0 z-20 shadow-md">
                       <tr className="border-b border-border-gold/30 text-gold-primary font-el-messiri bg-[#18325C]">
-                        <th className="py-4 px-5 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">اسم المشروع</th>
-                        <th className="py-4 px-5 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">المدينة</th>
-                        <th className="py-4 px-5 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">الحي</th>
-                        <th className="py-4 px-5 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">تاريخ التسليم</th>
-                        <th className="py-4 px-5 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">الوحدات المتاحة</th>
-                        <th className="py-4 px-5 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">نطاق الأسعار</th>
-                        <th className="py-4 px-5 font-bold whitespace-nowrap text-center border-x border-border-gold/15 first:border-s-0 last:border-e-0 bg-[#18325C]">الإجراءات</th>
+                        <th className="py-4 px-4 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">اسم المشروع</th>
+                        <th className="py-4 px-4 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">المدينة</th>
+                        <th className="py-4 px-4 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">الحي</th>
+                        <th className="py-4 px-4 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">تاريخ التسليم</th>
+                        <th className="py-4 px-4 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">الوحدات المتاحة</th>
+                        <th className="py-4 px-4 font-bold whitespace-nowrap border-x border-border-gold/15 first:border-s-0 last:border-e-0 text-start bg-[#18325C]">نطاق الأسعار</th>
+                        <th className="py-4 px-4 font-bold whitespace-nowrap text-center border-x border-border-gold/15 first:border-s-0 last:border-e-0 bg-[#18325C]">الإجراءات</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border-gold/15 text-white bg-[#0F2342]/40">
@@ -910,7 +910,7 @@ export default function ProjectsPage() {
                             className="odd:bg-[#0F2342]/40 even:bg-[#142B4E]/60 hover:bg-gold-primary/[0.08] transition-colors duration-150 border-b border-border-gold/10 last:border-b-0"
                           >
                             {/* Project Name & Thumbnail */}
-                            <td className="py-3 px-5 border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start">
+                            <td className="py-3 px-4 border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start">
                               <div className="flex items-center gap-3">
                                 <div className="relative w-14 h-10 rounded-lg overflow-hidden bg-bg-deep shrink-0 border border-white/10">
                                   <Image 
@@ -923,24 +923,24 @@ export default function ProjectsPage() {
                                 </div>
                                 <div className="text-start">
                                   <span className="block font-bold text-white text-xs sm:text-sm">{project.name}</span>
-                                  <span className="block text-xs text-text-muted mt-0.5">{statusText}</span>
+                                  <span className="block text-xs text-text-muted mt-1">{statusText}</span>
                                 </div>
                               </div>
                             </td>
 
                             {/* Location */}
-                            <td className="py-3 px-5 text-xs sm:text-sm border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">{project.location.city}</td>
-                            <td className="py-3 px-5 text-xs sm:text-sm border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">{project.location.district}</td>
+                            <td className="py-3 px-4 text-xs sm:text-sm border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">{project.location.city}</td>
+                            <td className="py-3 px-4 text-xs sm:text-sm border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">{project.location.district}</td>
 
                             {/* Specs */}
-                            <td className="py-3 px-5 text-xs sm:text-sm border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">{project.specs.completionDate}</td>
-                            <td className="py-3 px-5 font-el-messiri tabular-nums text-xs sm:text-sm text-gold-light border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">
+                            <td className="py-3 px-4 text-xs sm:text-sm border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">{project.specs.completionDate}</td>
+                            <td className="py-3 px-4 font-el-messiri tabular-nums text-xs sm:text-sm text-gold-light border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">
                               {project.specs.availableUnits} / {project.specs.totalUnits}
                             </td>
 
                             {/* Price */}
-                            <td className="py-3 px-5 font-bold text-gold-primary text-xs sm:text-sm font-el-messiri border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">
-                              <span className="inline-flex items-center gap-1.5">
+                            <td className="py-3 px-4 font-bold text-gold-primary text-xs sm:text-sm font-el-messiri border-x border-border-gold/10 first:border-s-0 last:border-e-0 text-start whitespace-nowrap">
+                              <span className="inline-flex items-center gap-2">
                                 <PriceDisplay amount={project.priceRange.min} />
                                 <span>-</span>
                                 <PriceDisplay amount={project.priceRange.max} />
@@ -948,7 +948,7 @@ export default function ProjectsPage() {
                             </td>
 
                             {/* Actions */}
-                            <td className="py-3 px-5 text-center border-x border-border-gold/10 first:border-s-0 last:border-e-0">
+                            <td className="py-3 px-4 text-center border-x border-border-gold/10 first:border-s-0 last:border-e-0">
                               <div className="inline-flex items-center gap-2 justify-center">
                                 <a
                                   href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
@@ -956,20 +956,20 @@ export default function ProjectsPage() {
                                   rel={project.brochureUrl ? "noopener noreferrer" : undefined}
                                   download={!project.brochureUrl}
                                   title="تحميل البروفايل PDF"
-                                  className="p-1.5 rounded-lg bg-white/5 hover:bg-gold-primary/10 border border-white/10 text-text-secondary hover:text-gold-primary transition-all cursor-pointer"
+                                  className="p-2 rounded-lg bg-white/5 hover:bg-gold-primary/10 border border-white/10 text-text-secondary hover:text-gold-primary transition-all cursor-pointer"
                                 >
                                   <Download className="w-3.5 h-3.5" />
                                 </a>
                                 <Link
                                   href={`/properties?project=${project.slug}`}
-                                  className="py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/10 text-sm font-bold transition-all text-center"
+                                  className="py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/10 text-sm font-bold transition-all text-center"
                                 >
                                   استعراض الوحدات
                                 </Link>
                                 <button
                                   type="button"
                                   onClick={openInquiry}
-                                  className="py-1.5 px-3 rounded-lg btn-premium-gold text-sm font-bold transition-all"
+                                  className="py-2 px-3 rounded-lg btn-premium-gold text-sm font-bold transition-all"
                                 >
                                   تفاصيل
                                 </button>
@@ -994,7 +994,7 @@ export default function ProjectsPage() {
                 className="text-center py-20 bg-bg-navy/20 border border-white/5 rounded-3xl"
               >
                 <Building className="w-12 h-12 text-gold-primary/40 mx-auto mb-4" />
-                <h3 className="text-base sm:text-lg font-bold text-white mb-2 font-el-messiri">لم نجد مشاريع مطابقة</h3>
+                <h3 className="pf-type-h3 font-bold text-white mb-2 font-el-messiri">لم نجد مشاريع مطابقة</h3>
                 <p className="text-xs text-text-secondary mb-6 max-w-sm mx-auto leading-relaxed">
                   جرب تعديل خيارات التصفية أو تغيير كلمات البحث للعثور على النتائج المتاحة.
                 </p>

@@ -26,6 +26,14 @@ import {
 } from 'lucide-react';
 import { useInquiryStore } from '@/store/useInquiryStore';
 import { createSubmission } from '@/app/actions/submissions';
+import CustomSelect from '@/components/ui/CustomSelect';
+
+const SUBJECT_OPTIONS = [
+  { value: 'general', label: 'استفسار عام' },
+  { value: 'buy', label: 'شراء وحدة سكنية فاخرة' },
+  { value: 'invest', label: 'فرص ومشاريع استثمارية' },
+  { value: 'visit', label: 'طلب حجز موعد معاينة ميدانية' },
+];
 
 export default function ContactPage() {
   const openInquiry = useInquiryStore((state) => state.open);
@@ -101,7 +109,7 @@ export default function ContactPage() {
       {/* ----------------------------------------------------
          1. Parallax Luxury Hero Banner (100vh with 4 Direct Contact Cards Inside)
          ---------------------------------------------------- */}
-      <section className="relative w-full min-h-[100svh] lg:min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden pt-28 pb-10 sm:pt-32 sm:pb-12 lg:pt-28 lg:pb-10" data-pf-full-bleed>
+      <section className="relative w-full min-h-[100svh] lg:min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden pt-20 pb-12" data-pf-full-bleed>
         {/* Background Image - Priority loaded & optimized */}
         <Image
           src="/hero-bg-3.webp"
@@ -115,13 +123,13 @@ export default function ContactPage() {
         <div className="absolute top-0 inset-x-0 h-[12vh] min-h-[5.5rem] bg-gradient-to-b from-[#060D1A]/85 via-[#060D1A]/45 to-transparent z-10 pointer-events-none" aria-hidden="true" />
 
         {/* Content on Top - Centered Header + 4 Direct Contact Cards */}
-        <div className="relative z-20 w-full flex flex-col items-center justify-center">
+        <div className="relative z-20 w-full pt-8 sm:pt-12 lg:pt-8 flex flex-col items-center justify-center">
           <div className="text-center w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col items-center justify-center">
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-block py-1.5 px-4 text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3.5"
+              className="inline-block py-2 px-4 text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-4"
             >
               الريادة والخدمة الاستثنائية
             </motion.span>
@@ -130,24 +138,24 @@ export default function ContactPage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight font-el-messiri"
+              className="pf-type-h1 font-bold text-white font-el-messiri"
             >
               قنوات الاتصال المباشر لـ <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm bg-clip-text text-transparent font-bold">نخبة المستثمرين العقاريين</span>
+              <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient font-bold">نخبة المستثمرين العقاريين</span>
             </motion.h1>
             
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mt-3.5 font-el-messiri"
+              className="text-base text-slate-300 max-w-[28rem] mx-auto leading-relaxed mt-4 font-el-messiri"
             >
               نقدّم تجربة استشارية متكاملة تتوافق مع تطلعاتكم. تواصلوا معنا مباشرة عبر قنوات الاتصال الهاتفي والمراسلة الرقمية.
             </motion.p>
           </div>
 
           {/* Direct Contact Channels Cards — Directly underneath subtitle inside Hero */}
-          <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto mt-7 sm:mt-9 lg:mt-10">
+          <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto mt-8">
             <motion.div
               initial="hidden"
               animate="visible"
@@ -160,13 +168,13 @@ export default function ContactPage() {
               {/* Card 1: Direct Phone */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-5 lg:px-3 lg:py-4 xl:p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
-                  <span className="text-xs text-text-muted block mb-0.5">الاتصال المباشر</span>
+                  <span className="text-xs text-text-muted block mb-1">الاتصال المباشر</span>
                   <h4 className="text-base font-bold text-white font-el-messiri">هاتف المبيعات</h4>
                 </div>
-                <div className="w-full flex items-center justify-center gap-1.5 mb-4 min-w-0">
+                <div className="w-full flex items-center justify-center gap-2 mb-4 min-w-0">
                   <div className="w-7 h-7 rounded-lg bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shrink-0 group-hover:bg-gold-primary group-hover:text-bg-midnight transition-colors">
                     <Phone className="w-3.5 h-3.5" />
                   </div>
@@ -176,7 +184,7 @@ export default function ContactPage() {
                 </div>
                 <a
                   href={CONTACT_INFO.unifiedTelHref}
-                  className="w-full py-2 px-3 text-base font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1.5 font-el-messiri cursor-pointer"
+                  className="w-full py-2 px-3 text-base font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-2 font-el-messiri cursor-pointer"
                 >
                   <span>اتصل الآن</span>
                   <ArrowUpLeft className="w-4 h-4" />
@@ -186,14 +194,14 @@ export default function ContactPage() {
               {/* Card 2: WhatsApp */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-5 lg:px-3 lg:py-4 xl:p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
-                  <span className="text-xs text-text-muted block mb-0.5">خدمة فورية</span>
+                  <span className="text-xs text-text-muted block mb-1">خدمة فورية</span>
                   <h4 className="text-base font-bold text-white font-el-messiri">واتساب المستشارين</h4>
                 </div>
-                <div className="w-full flex items-center justify-center gap-1.5 mb-4 min-w-0">
-                  <div className="w-7 h-7 rounded-lg bg-status-available/10 border border-status-available/30 flex items-center justify-center text-status-available shrink-0 group-hover:bg-status-available group-hover:text-white transition-colors">
+                <div className="w-full flex items-center justify-center gap-2 mb-4 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-status-available/20 border border-emerald-400/35 flex items-center justify-center text-emerald-300 shrink-0 group-hover:bg-status-available group-hover:text-white transition-colors">
                     <MessageCircle className="w-3.5 h-3.5" />
                   </div>
                   <p className="text-sm lg:text-xs xl:text-sm 2xl:text-base text-text-secondary font-el-messiri tabular-nums truncate">
@@ -204,7 +212,7 @@ export default function ContactPage() {
                   href={buildWhatsAppUrl('السلام عليكم، أرغب في التواصل مع مستشار عقاري من الغربية الذهبية.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 px-3 text-base font-bold bg-status-available/20 hover:bg-status-available text-white border border-status-available/40 rounded-xl flex items-center justify-center gap-1.5 font-el-messiri transition-all cursor-pointer"
+                  className="w-full py-2 px-3 text-base font-bold bg-status-available/25 hover:bg-status-available text-white border border-emerald-400/40 rounded-xl flex items-center justify-center gap-2 font-el-messiri transition-all cursor-pointer"
                 >
                   <span>محادثة فورية</span>
                   <ArrowUpLeft className="w-4 h-4" />
@@ -214,13 +222,13 @@ export default function ContactPage() {
               {/* Card 3: Official Email */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-5 lg:px-3 lg:py-4 xl:p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
-                  <span className="text-xs text-text-muted block mb-0.5">المراسلات الرسمية</span>
+                  <span className="text-xs text-text-muted block mb-1">المراسلات الرسمية</span>
                   <h4 className="text-base font-bold text-white font-el-messiri">البريد الإلكتروني</h4>
                 </div>
-                <div className="w-full flex items-center justify-center gap-1.5 mb-4 min-w-0">
+                <div className="w-full flex items-center justify-center gap-2 mb-4 min-w-0">
                   <div className="w-7 h-7 rounded-lg bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shrink-0 group-hover:bg-gold-primary group-hover:text-bg-midnight transition-colors">
                     <Mail className="w-3.5 h-3.5" />
                   </div>
@@ -230,7 +238,7 @@ export default function ContactPage() {
                 </div>
                 <a
                   href="mailto:info@alghrbiagolden.com"
-                  className="w-full py-2 px-3 text-base font-bold btn-premium-glass rounded-xl flex items-center justify-center gap-1.5 font-el-messiri cursor-pointer"
+                  className="w-full py-2 px-3 text-base font-bold btn-premium-glass rounded-xl flex items-center justify-center gap-2 font-el-messiri cursor-pointer"
                 >
                   <span>إرسال بريد</span>
                   <ArrowUpLeft className="w-4 h-4" />
@@ -240,13 +248,13 @@ export default function ContactPage() {
               {/* Card 4: Main Office */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-5 lg:px-3 lg:py-4 xl:p-5 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#0F2040]/90 backdrop-blur-xl border border-gold-primary/30 rounded-2xl shadow-xl flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/60 transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
-                  <span className="text-xs text-text-muted block mb-0.5">مقر الإدارة العامة</span>
+                  <span className="text-xs text-text-muted block mb-1">مقر الإدارة العامة</span>
                   <h4 className="text-base font-bold text-white font-el-messiri">المركز الرئيسي</h4>
                 </div>
-                <div className="w-full flex items-center justify-center gap-1.5 mb-4 min-w-0">
+                <div className="w-full flex items-center justify-center gap-2 mb-4 min-w-0">
                   <div className="w-7 h-7 rounded-lg bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shrink-0 group-hover:bg-gold-primary group-hover:text-bg-midnight transition-colors">
                     <MapPin className="w-3.5 h-3.5" />
                   </div>
@@ -258,7 +266,7 @@ export default function ContactPage() {
                   href="https://maps.google.com/?q=Al+Ghrbia+Golden+Jeddah"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 px-3 text-base font-bold btn-premium-glass rounded-xl flex items-center justify-center gap-1.5 font-el-messiri cursor-pointer"
+                  className="w-full py-2 px-3 text-base font-bold btn-premium-glass rounded-xl flex items-center justify-center gap-2 font-el-messiri cursor-pointer"
                 >
                   <span>الاتجاهات</span>
                   <Navigation className="w-4 h-4" />
@@ -273,7 +281,7 @@ export default function ContactPage() {
          2. Main Content: Form & Corporate Branches Info
          ---------------------------------------------------- */}
       <section className="py-12 relative z-10 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-stretch">
           
           {/* Right Column: Luxury Message Form (Col span 7) */}
           <motion.div
@@ -283,7 +291,7 @@ export default function ContactPage() {
             variants={fadeUpVariants}
             className="lg:col-span-7 min-w-0"
           >
-            <div className="p-5 sm:p-8 bg-[#FAF8F5] border border-gold-primary/35 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.12)] h-full flex flex-col justify-between relative overflow-hidden group">
+            <div className="p-6 sm:p-8 bg-[#FAF8F5] border border-gold-primary/35 rounded-[2.5rem] shadow-[0_30px_70px_rgba(201,169,110,0.12)] h-full flex flex-col justify-between relative overflow-hidden group">
               {/* Metallic Gold Top Accent Bar */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
@@ -302,13 +310,13 @@ export default function ContactPage() {
                   >
                     <motion.h3 
                       variants={fadeUpVariants}
-                      className="text-xl sm:text-2xl font-bold text-[#060D1A] mb-2 font-el-messiri text-start"
+                      className="pf-type-h3 font-bold text-[#060D1A] mb-2 font-el-messiri text-start"
                     >
                       إرسال استفسار استثماري
                     </motion.h3>
                     <motion.p 
                       variants={fadeUpVariants}
-                      className="text-base text-slate-600 mb-5 leading-relaxed text-start"
+                      className="text-base text-slate-600 mb-6 max-w-[28rem] leading-relaxed text-start"
                     >
                       يرجى تعبئة الحقول وسيقوم مستشارنا العقاري المعتمد بالتواصل معكم في غضون 24 ساعة لتقديم الاستشارة اللازمة.
                     </motion.p>
@@ -316,7 +324,7 @@ export default function ContactPage() {
                     <form onSubmit={handleContactSubmit} className="space-y-4">
                       {/* Resident / Citizen Selection */}
                       <motion.div variants={fadeUpVariants} className="text-start">
-                        <span className="block text-base font-semibold text-slate-700 mb-1.5">
+                        <span className="block text-base font-semibold text-slate-700 mb-2">
                           الصفة
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1 bg-slate-200/40 border border-slate-200/60 rounded-xl">
@@ -326,7 +334,7 @@ export default function ContactPage() {
                             className={`py-2 rounded-lg text-base font-bold transition-all duration-300 font-el-messiri cursor-pointer text-center ${
  residentType === 'citizen'
  ? 'bg-white text-gold-deep border border-slate-200/30 shadow-sm font-bold'
- : 'text-slate-500 hover:text-slate-800 bg-transparent'
+ : 'text-slate-600 hover:text-slate-800 bg-transparent'
  }`}
                           >
                             مواطن
@@ -337,7 +345,7 @@ export default function ContactPage() {
                             className={`py-2 rounded-lg text-base font-bold transition-all duration-300 font-el-messiri cursor-pointer text-center ${
  residentType === 'resident'
  ? 'bg-white text-gold-deep border border-slate-200/30 shadow-sm font-bold'
- : 'text-slate-500 hover:text-slate-800 bg-transparent'
+ : 'text-slate-600 hover:text-slate-800 bg-transparent'
  }`}
                           >
                             مقيم
@@ -347,7 +355,7 @@ export default function ContactPage() {
 
                       {/* Name input */}
                       <motion.div variants={fadeUpVariants} className="text-start">
-                        <label htmlFor="contact-name" className="block text-base font-semibold text-slate-700 mb-1.5">
+                        <label htmlFor="contact-name" className="block text-base font-semibold text-slate-700 mb-2">
                           الاسم بالكامل
                         </label>
                         <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
@@ -358,16 +366,16 @@ export default function ContactPage() {
                             required
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-10 pe-4 py-2.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300"
+                            className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300"
                             placeholder="الاسم الثلاثي للمستثمر"
                           />
                         </div>
                       </motion.div>
 
                       {/* Grid: Phone & Email */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <motion.div variants={fadeUpVariants} className="text-start">
-                          <label htmlFor="contact-phone" className="block text-base font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="contact-phone" className="block text-base font-semibold text-slate-700 mb-2">
                             رقم الجوال
                           </label>
                           <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
@@ -379,14 +387,14 @@ export default function ContactPage() {
                               pattern="^(05|009665|\+9665)\d{8}$"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
-                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-10 pe-4 py-2.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-el-messiri tabular-nums"
+                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-el-messiri tabular-nums"
                               placeholder="05xxxxxxxx"
                             />
                           </div>
                         </motion.div>
 
                         <motion.div variants={fadeUpVariants} className="text-start">
-                          <label htmlFor="contact-email" className="block text-base font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="contact-email" className="block text-base font-semibold text-slate-700 mb-2">
                             البريد الإلكتروني (اختياري)
                           </label>
                           <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
@@ -396,7 +404,7 @@ export default function ContactPage() {
                               type="email"
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
-                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-10 pe-4 py-2.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-el-messiri tabular-nums"
+                              className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 text-left font-el-messiri tabular-nums"
                               placeholder="username@domain.com"
                             />
                           </div>
@@ -405,33 +413,25 @@ export default function ContactPage() {
 
                       {/* Dropdown / Subject */}
                       <motion.div variants={fadeUpVariants} className="text-start">
-                        <label htmlFor="contact-subject" className="block text-base font-semibold text-slate-700 mb-1.5">
+                        <label htmlFor="contact-subject" className="block text-base font-semibold text-slate-700 mb-2">
                           موضوع الاستفسار
                         </label>
                         <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
-                          <HelpCircle className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
-                          <select
+                          <HelpCircle className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none z-10" />
+                          <CustomSelect
                             id="contact-subject"
+                            title="موضوع الاستفسار"
+                            options={SUBJECT_OPTIONS}
                             value={subject}
-                            onChange={(e) => setSubject(e.target.value)}
-                            className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-10 pe-10 py-2.5 text-base text-slate-800 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 appearance-none cursor-pointer font-el-messiri"
-                          >
-                            <option value="general" className="bg-white text-slate-800">استفسار عام</option>
-                            <option value="buy" className="bg-white text-slate-800">شراء وحدة سكنية فاخرة</option>
-                            <option value="invest" className="bg-white text-slate-800">فرص ومشاريع استثمارية</option>
-                            <option value="visit" className="bg-white text-slate-800">طلب حجز موعد معاينة ميدانية</option>
-                          </select>
-                          <div className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-gold-primary">
-                            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                              <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                            </svg>
-                          </div>
+                            onChange={setSubject}
+                            buttonClassName="w-full flex items-center justify-between gap-2 bg-white border border-slate-200/80 hover:border-gold-primary focus:border-gold-primary rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 cursor-pointer font-el-messiri"
+                          />
                         </div>
                       </motion.div>
 
                       {/* Message body */}
                       <motion.div variants={fadeUpVariants} className="text-start">
-                        <label htmlFor="contact-message" className="block text-base font-semibold text-slate-700 mb-1.5">
+                        <label htmlFor="contact-message" className="block text-base font-semibold text-slate-700 mb-2">
                           تفاصيل الرسالة الاستثمارية
                         </label>
                         <div className="relative text-slate-400/80 focus-within:text-gold-primary transition-colors duration-300">
@@ -442,7 +442,7 @@ export default function ContactPage() {
                             rows={3}
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
-                            className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-10 pe-4 py-2.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 resize-none"
+                            className="w-full bg-white border border-slate-200/80 focus:border-gold-primary focus:bg-white rounded-xl ps-12 pe-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-primary/40 transition-all duration-300 resize-none"
                             placeholder="اكتب استفسارك بالتفصيل للمشروع أو المواصفات..."
                           />
                         </div>
@@ -486,8 +486,8 @@ export default function ContactPage() {
                       <CheckCircle className="w-10 h-10 text-gold-primary" />
                     </div>
                     
-                    <div className="space-y-2 max-w-md">
-                      <h4 className="text-xl sm:text-2xl font-bold text-[#060D1A] font-el-messiri">
+                    <div className="space-y-2 max-w-[28rem]">
+                      <h4 className="pf-type-h3 font-bold text-[#060D1A] font-el-messiri">
                         تم استلام رسالتكم بنجاح
                       </h4>
                       <p className="text-base text-gold-deep font-semibold">
@@ -519,7 +519,7 @@ export default function ContactPage() {
               <div className="space-y-4">
                 <motion.h3 
                   variants={fadeUpVariants}
-                  className="text-sm font-bold text-gold-primary font-el-messiri text-start"
+                  className="text-sm font-bold text-gold-deep font-el-messiri text-start"
                 >
                   <span className="tracking-wider uppercase">CORPORATE OFFICES</span> / مكاتبنا وفروعنا
                 </motion.h3>
@@ -565,27 +565,27 @@ export default function ContactPage() {
                         hidden: { opacity: 0 },
                         visible: { opacity: 1, transition: { staggerChildren: 0.05 } }
                       }}
-                      className="space-y-5 text-start"
+                      className="space-y-6 text-start"
                     >
                       <motion.div variants={fadeUpVariants} className="flex items-center gap-2 pb-2 border-b border-slate-200">
                         <Building className="w-5 h-5 text-gold-primary shrink-0" />
-                        <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri">المركز الرئيسي - جدة</h4>
+                        <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri">المركز الرئيسي - جدة</h4>
                       </motion.div>
                       
-                      <div className="space-y-3.5 text-base text-slate-600">
-                        <motion.p variants={fadeUpVariants} className="flex items-start gap-2.5">
+                      <div className="space-y-4 text-base text-slate-600">
+                        <motion.p variants={fadeUpVariants} className="flex items-start gap-3">
                           <MapPin className="w-4 h-4 text-gold-primary shrink-0 mt-1" />
                           <span>برج الغربية الذهبية، حي الروضة، طريق الملك عبد العزيز، جدة</span>
                         </motion.p>
-                        <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
+                        <motion.p variants={fadeUpVariants} className="flex items-center gap-3">
                           <Phone className="w-4 h-4 text-gold-primary shrink-0" />
                           <span className="font-el-messiri tabular-nums" dir="ltr">{CONTACT_INFO.unifiedNumber}</span>
                         </motion.p>
-                        <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
+                        <motion.p variants={fadeUpVariants} className="flex items-center gap-3">
                           <Mail className="w-4 h-4 text-gold-primary shrink-0" />
                           <span className="font-el-messiri text-base break-all">jeddah@alghrbiagolden.com</span>
                         </motion.p>
-                        <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
+                        <motion.p variants={fadeUpVariants} className="flex items-center gap-3">
                           <Clock className="w-4 h-4 text-gold-primary shrink-0" />
                           <span>الأحد - الخميس: 9:00 صباحاً - 6:00 مساءً</span>
                         </motion.p>
@@ -594,7 +594,7 @@ export default function ContactPage() {
                       <motion.div variants={fadeUpVariants} className="pt-2 flex flex-wrap gap-3">
                         <a
                           href={CONTACT_INFO.unifiedTelHref}
-                          className="py-2.5 px-5 btn-premium-gold text-base font-bold rounded-full flex items-center gap-2 transition-all shadow-sm"
+                          className="py-3 px-6 btn-premium-gold text-base font-bold rounded-full flex items-center gap-2 transition-all shadow-sm"
                         >
                           <Phone className="w-4 h-4" /> اتصل بنا
                         </a>
@@ -602,7 +602,7 @@ export default function ContactPage() {
                           href={buildWhatsAppUrl('السلام عليكم، أرغب في التواصل مع مكتب فرع جدة.')}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="py-2.5 px-5 border border-slate-200 hover:border-gold-primary bg-white hover:bg-gold-primary/10 text-slate-700 hover:text-gold-deep rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"
+                          className="py-3 px-6 border border-slate-200 hover:border-gold-primary bg-white hover:bg-gold-primary/10 text-slate-700 hover:text-gold-deep rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"
                         >
                           <MessageCircle className="w-4 h-4" /> مراسلة فورية
                         </a>
@@ -618,27 +618,27 @@ export default function ContactPage() {
                         hidden: { opacity: 0 },
                         visible: { opacity: 1, transition: { staggerChildren: 0.05 } }
                       }}
-                      className="space-y-5 text-start"
+                      className="space-y-6 text-start"
                     >
                       <motion.div variants={fadeUpVariants} className="flex items-center gap-2 pb-2 border-b border-slate-200">
                         <Building className="w-5 h-5 text-gold-primary shrink-0" />
-                        <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri">مكتب فرع الرياض</h4>
+                        <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri">مكتب فرع الرياض</h4>
                       </motion.div>
                       
-                      <div className="space-y-3.5 text-base text-slate-600">
-                        <motion.p variants={fadeUpVariants} className="flex items-start gap-2.5">
+                      <div className="space-y-4 text-base text-slate-600">
+                        <motion.p variants={fadeUpVariants} className="flex items-start gap-3">
                           <MapPin className="w-4 h-4 text-gold-primary shrink-0 mt-1" />
                           <span>برج الفيصلية، الطابق 18، طريق الملك فهد، العليا، الرياض</span>
                         </motion.p>
-                        <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
+                        <motion.p variants={fadeUpVariants} className="flex items-center gap-3">
                           <Phone className="w-4 h-4 text-gold-primary shrink-0" />
                           <span className="font-el-messiri tabular-nums" dir="ltr">{CONTACT_INFO.unifiedNumber}</span>
                         </motion.p>
-                        <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
+                        <motion.p variants={fadeUpVariants} className="flex items-center gap-3">
                           <Mail className="w-4 h-4 text-gold-primary shrink-0" />
                           <span className="font-el-messiri text-base break-all">riyadh@alghrbiagolden.com</span>
                         </motion.p>
-                        <motion.p variants={fadeUpVariants} className="flex items-center gap-2.5">
+                        <motion.p variants={fadeUpVariants} className="flex items-center gap-3">
                           <Clock className="w-4 h-4 text-gold-primary shrink-0" />
                           <span>الأحد - الخميس: 9:00 صباحاً - 5:00 مساءً</span>
                         </motion.p>
@@ -647,7 +647,7 @@ export default function ContactPage() {
                       <motion.div variants={fadeUpVariants} className="pt-2 flex flex-wrap gap-3">
                         <a
                           href={CONTACT_INFO.unifiedTelHref}
-                          className="py-2.5 px-5 btn-premium-gold text-base font-bold rounded-full flex items-center gap-2 transition-all shadow-sm"
+                          className="py-3 px-6 btn-premium-gold text-base font-bold rounded-full flex items-center gap-2 transition-all shadow-sm"
                         >
                           <Phone className="w-4 h-4" /> اتصل بنا
                         </a>
@@ -655,7 +655,7 @@ export default function ContactPage() {
                           href={buildWhatsAppUrl('السلام عليكم، أرغب في التواصل مع مكتب فرع الرياض.')}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="py-2.5 px-5 border border-slate-200 hover:border-gold-primary bg-white hover:bg-gold-primary/10 text-slate-700 hover:text-gold-deep rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"
+                          className="py-3 px-6 border border-slate-200 hover:border-gold-primary bg-white hover:bg-gold-primary/10 text-slate-700 hover:text-gold-deep rounded-full text-base font-bold flex items-center gap-2 transition-all shadow-sm"
                         >
                           <MessageCircle className="w-4 h-4" /> مراسلة فورية
                         </a>
@@ -689,7 +689,7 @@ export default function ContactPage() {
                       href="https://maps.google.com/?q=Al+Ghrbia+Golden+Jeddah"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-gold-deep hover:text-gold-primary text-base font-bold transition-colors font-el-messiri"
+                      className="inline-flex items-center gap-2 text-gold-deep hover:text-gold-primary text-base font-bold transition-colors font-el-messiri"
                     >
                       <Navigation className="w-3.5 h-3.5" />
                       <span>عرض الاتجاهات على خرائط Google</span>
@@ -711,12 +711,12 @@ export default function ContactPage() {
           whileInView="visible"
           viewport={SECTION_VIEWPORT}
           variants={createStaggerContainer(0.16, 0.08)}
-          className="flex flex-col items-center text-center mb-10"
+          className="flex flex-col items-center text-center mb-12"
         >
-          <motion.span variants={fadeUpVariants} className="inline-block py-1.5 px-4 text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3">
+          <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-3">
             منصاتنا الرقمية
           </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="text-xl sm:text-3xl font-bold text-white leading-tight font-el-messiri">
+          <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-white leading-tight font-el-messiri">
             تواصل معنا عبر شبكاتنا الاجتماعية
           </motion.h2>
           <motion.div variants={fadeUpVariants} className="mt-4 flex items-center justify-center gap-2">
@@ -737,25 +737,25 @@ export default function ContactPage() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-5 sm:p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
             <div className="w-full">
-              <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shadow-inner mb-3.5 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
+              <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-deep shadow-inner mb-4 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
                 <Instagram className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">إنستغرام</h4>
-              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-0.5" dir="ltr">@alghrbiagolden</span>
-              <p className="text-base text-slate-600 leading-relaxed mt-2.5 mb-5 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
-                تابع تغطياتنا الميدانية وجولاتنا الحية لمشاريعنا الفاخرة وتصاميمنا العصرية أولاً بأول.
+              <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">إنستغرام</h4>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1" dir="ltr">@alghrbiagolden</span>
+              <p className="pf-type-caption text-slate-600 leading-relaxed mt-3 mb-6 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
+                تغطياتنا الميدانية وجولاتنا الحية لمشاريعنا الفاخرة.
               </p>
             </div>
             <a
               href="https://instagram.com/alghrbiagolden"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 bg-white hover:bg-gold-primary/10 border border-slate-200 hover:border-gold-primary rounded-xl text-base font-bold text-slate-700 hover:text-gold-deep flex items-center justify-center gap-1.5 transition-all duration-300 shadow-sm mt-auto"
+              className="w-full py-3 px-4 bg-white hover:bg-gold-primary/10 border border-slate-200 hover:border-gold-primary rounded-xl text-base font-bold text-slate-700 hover:text-gold-deep flex items-center justify-center gap-2 transition-all duration-300 shadow-sm mt-auto"
             >
               <span>متابعة الآن</span>
               <ArrowUpLeft className="w-4 h-4" />
@@ -766,25 +766,25 @@ export default function ContactPage() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-5 sm:p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
             <div className="w-full">
-              <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shadow-inner mb-3.5 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
+              <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-deep shadow-inner mb-4 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
                 <Youtube className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">يوتيوب</h4>
-              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-0.5" dir="ltr">Golden Western</span>
-              <p className="text-base text-slate-600 leading-relaxed mt-2.5 mb-5 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
-                شاهد العروض السينمائية وجولات الفيديو عالية الدقة لوحداتنا السكنية ومشاريعنا الكبرى.
+              <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">يوتيوب</h4>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1" dir="ltr">Golden Western</span>
+              <p className="pf-type-caption text-slate-600 leading-relaxed mt-3 mb-6 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
+                عروض سينمائية وجولات فيديو عالية الدقة لوحداتنا.
               </p>
             </div>
             <a
               href="https://youtube.com/@alghrbiagolden"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 bg-white hover:bg-gold-primary/10 border border-slate-200 hover:border-gold-primary rounded-xl text-base font-bold text-slate-700 hover:text-gold-deep flex items-center justify-center gap-1.5 transition-all duration-300 shadow-sm mt-auto"
+              className="w-full py-3 px-4 bg-white hover:bg-gold-primary/10 border border-slate-200 hover:border-gold-primary rounded-xl text-base font-bold text-slate-700 hover:text-gold-deep flex items-center justify-center gap-2 transition-all duration-300 shadow-sm mt-auto"
             >
               <span>زيارة القناة</span>
               <ArrowUpLeft className="w-4 h-4" />
@@ -795,25 +795,25 @@ export default function ContactPage() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-5 sm:p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
             <div className="w-full">
-              <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shadow-inner mb-3.5 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
+              <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-deep shadow-inner mb-4 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
                 <Linkedin className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">لينكد إن</h4>
-              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-0.5" dir="ltr">company/alghrbiagolden</span>
-              <p className="text-base text-slate-600 leading-relaxed mt-2.5 mb-5 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
-                تواصل معنا للمشاركات المهنية والفرص الاستثمارية والشراكات الاستراتيجية العقارية.
+              <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">لينكد إن</h4>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1" dir="ltr">company/alghrbiagolden</span>
+              <p className="pf-type-caption text-slate-600 leading-relaxed mt-3 mb-6 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
+                تواصل معنا للمشاركات المهنية والشراكات الاستراتيجية.
               </p>
             </div>
             <a
               href="https://linkedin.com/company/alghrbiagolden"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 bg-white hover:bg-gold-primary/10 border border-slate-200 hover:border-gold-primary rounded-xl text-base font-bold text-slate-700 hover:text-gold-deep flex items-center justify-center gap-1.5 transition-all duration-300 shadow-sm mt-auto"
+              className="w-full py-3 px-4 bg-white hover:bg-gold-primary/10 border border-slate-200 hover:border-gold-primary rounded-xl text-base font-bold text-slate-700 hover:text-gold-deep flex items-center justify-center gap-2 transition-all duration-300 shadow-sm mt-auto"
             >
               <span>تواصل مهنياً</span>
               <ArrowUpLeft className="w-4 h-4" />
@@ -824,27 +824,27 @@ export default function ContactPage() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-5 sm:p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-3xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
             <div className="w-full">
-              <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-primary shadow-inner mb-3.5 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
+              <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-deep shadow-inner mb-4 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               </div>
-              <h4 className="font-bold text-[#060D1A] text-lg font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">منصة إكس</h4>
-              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-0.5" dir="ltr">@alghrbiagolden</span>
-              <p className="text-base text-slate-600 leading-relaxed mt-2.5 mb-5 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
-                ابق على اطلاع بآخر أخبار التطوير العقاري وتحديثات أعمال التشييد وبناء مشاريعنا الجارية.
+              <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">منصة إكس</h4>
+              <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1" dir="ltr">@alghrbiagolden</span>
+              <p className="pf-type-caption text-slate-600 leading-relaxed mt-3 mb-6 font-el-messiri text-start transition-colors duration-300 group-hover:text-slate-800">
+                آخر أخبار التطوير العقاري وتحديثات مشاريعنا الجارية.
               </p>
             </div>
             <a
               href="https://x.com/alghrbiagolden"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 bg-white hover:bg-gold-primary/10 border border-slate-200 hover:border-gold-primary rounded-xl text-base font-bold text-slate-700 hover:text-gold-deep flex items-center justify-center gap-1.5 transition-all duration-300 shadow-sm mt-auto"
+              className="w-full py-3 px-4 bg-white hover:bg-gold-primary/10 border border-slate-200 hover:border-gold-primary rounded-xl text-base font-bold text-slate-700 hover:text-gold-deep flex items-center justify-center gap-2 transition-all duration-300 shadow-sm mt-auto"
             >
               <span>آخر التحديثات</span>
               <ArrowUpLeft className="w-4 h-4" />

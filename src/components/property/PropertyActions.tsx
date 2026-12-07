@@ -72,7 +72,7 @@ export function PropertySidebarInquiry({ whatsappLink }: SidebarInquiryProps) {
         <span>مراسلة عبر واتساب</span>
       </a>
 
-      <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/[0.02] border border-white/5 text-xs text-text-muted">
+      <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.02] border border-white/5 text-xs text-text-muted">
         <Info className="w-4 h-4 text-gold-primary shrink-0" />
         <span>يرجى كتابة اسم العقار عند التواصل واتساب لتسهيل خدمتكم.</span>
       </div>

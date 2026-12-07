@@ -58,7 +58,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
         <button
           type="button"
           onClick={() => setActiveTab('photos')}
-          className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${
  activeTab === 'photos'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
  : 'text-text-muted hover:text-white'
@@ -72,7 +72,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
           <button
             type="button"
             onClick={() => setActiveTab('video')}
-            className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${
  activeTab === 'video'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
  : 'text-text-muted hover:text-white'
@@ -87,7 +87,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
           <button
             type="button"
             onClick={() => setActiveTab('tour')}
-            className={`flex items-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${
  activeTab === 'tour'
  ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
  : 'text-text-muted hover:text-white'
@@ -161,7 +161,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
               onClick={handlePrevImage}
               aria-label="الصورة السابقة"
               title="الصورة السابقة"
-              className="absolute top-1/2 -translate-y-1/2 start-4 p-2.5 rounded-full bg-black/60 hover:bg-gold-primary text-white hover:text-bg-midnight border border-white/10 hover:border-gold-primary transition-all duration-300 cursor-pointer z-20"
+              className="absolute top-1/2 -translate-y-1/2 start-4 p-3 rounded-full bg-black/60 hover:bg-gold-primary text-white hover:text-bg-midnight border border-white/10 hover:border-gold-primary transition-all duration-300 cursor-pointer z-20"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -170,7 +170,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
               onClick={handleNextImage}
               aria-label="الصورة التالية"
               title="الصورة التالية"
-              className="absolute top-1/2 -translate-y-1/2 end-4 p-2.5 rounded-full bg-black/60 hover:bg-gold-primary text-white hover:text-bg-midnight border border-white/10 hover:border-gold-primary transition-all duration-300 cursor-pointer z-20"
+              className="absolute top-1/2 -translate-y-1/2 end-4 p-3 rounded-full bg-black/60 hover:bg-gold-primary text-white hover:text-bg-midnight border border-white/10 hover:border-gold-primary transition-all duration-300 cursor-pointer z-20"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -227,7 +227,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title }
  }`}
               >
                 <Video className="w-6 h-6 text-gold-primary" />
-                <span className="absolute bottom-1 end-1 bg-black/75 text-sm text-white px-1.5 py-0.5 rounded font-el-messiri tabular-nums font-bold">
+                <span className="absolute bottom-1 end-1 bg-black/75 text-sm text-white px-2 py-1 rounded font-el-messiri tabular-nums font-bold">
                   فيديو {idx + 1}
                 </span>
               </button>

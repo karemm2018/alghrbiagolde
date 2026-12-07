@@ -251,14 +251,14 @@ export default function PanoramaViewer({
       {/* Error State */}
       {error && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-bg-midnight/90 z-10 gap-3 text-center px-4">
-          <span className="text-sm font-bold text-status-sold">فشل تحميل الصورة البانورامية</span>
+          <span className="text-sm font-bold text-rose-300">فشل تحميل الصورة البانورامية</span>
           <span className="text-xs text-text-muted max-w-xs">تأكد من وجود صورة بانورامية equirectangular صالحة للتحميل.</span>
         </div>
       )}
 
       {/* Control UI Hint overlay */}
       {!isLoading && !error && (
-        <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2 bg-bg-midnight/60 backdrop-blur-md border border-border-gold/20 py-1.5 px-3 rounded-full pointer-events-none select-none">
+        <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2 bg-bg-midnight/60 backdrop-blur-md border border-border-gold/20 py-2 px-3 rounded-full pointer-events-none select-none">
           <Move className="w-3.5 h-3.5 text-gold-primary" />
           <span className="text-xs text-text-secondary font-bold">اسحب بالماوس أو الإصبع للمشاهدة 360°</span>
         </div>

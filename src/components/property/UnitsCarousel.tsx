@@ -68,7 +68,7 @@ export default function UnitsCarousel({ properties }: UnitsCarouselProps) {
     <div className="relative w-full group/carousel">
       {/* Scroll Navigation Buttons positioned cleanly above track to never overlap card badges */}
       {showButtons && (
-        <div className="hidden md:flex items-center justify-end gap-2.5 mb-2">
+        <div className="hidden md:flex items-center justify-end gap-3 mb-2">
           <button
             type="button"
             onClick={() => scroll('right')}
