@@ -25,6 +25,9 @@ import {
   Bath,
   Ruler,
   Layers,
+  ChevronLeft,
+  ChevronRight,
+  type LucideIcon,
 } from 'lucide-react';
 import type { Property, Project } from '@/lib/mockData';
 import {
@@ -73,6 +76,41 @@ interface CompareSectionDef {
   rows: CompareRowDef[];
 }
 
+interface ShowcaseSpec {
+  key: string;
+  Icon: LucideIcon;
+  text: string;
+  tone?: string;
+}
+
+interface ShowcaseItem {
+  type: CompareType;
+  slug: string;
+  title: string;
+  href: string;
+  image: string;
+  statusLabel: string;
+  statusClass: string;
+  location: string;
+  specs: ShowcaseSpec[];
+  priceLabel: string;
+  price: number;
+  ctaLabel: string;
+}
+
+function propertyStatusClass(status: Property['status']): string {
+  if (status === 'available') return 'bg-status-available';
+  if (status === 'reserved') return 'bg-status-reserved';
+  if (status === 'sold') return 'bg-status-sold';
+  return 'bg-status-soon';
+}
+
+function projectStatusClass(status: Project['status']): string {
+  if (status === 'completed') return 'bg-status-available';
+  if (status === 'under_construction') return 'bg-status-reserved';
+  return 'bg-status-soon';
+}
+
 function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
     <svg className={`${className} fill-current shrink-0`} viewBox="0 0 24 24" aria-hidden="true">
@@ -111,13 +149,115 @@ export default function CompareClient({
   const [pickerOpen, setPickerOpen] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
 
-  // Mobile 2-up active slot indices (when 3 or 4 items are selected)
-  const [mobilePair, setMobilePair] = useState<[number, number]>([0, 1]);
-
-  // Smart scroll observer for sleek compact desktop summary ribbon
+  // Reveal slim column-aligned desktop & mobile ribbons ONLY after scrolling past the showcase cards
   const desktopShowcaseRef = useRef<HTMLDivElement | null>(null);
   const desktopMatrixRef = useRef<HTMLDivElement | null>(null);
+  const mobileShowcaseRef = useRef<HTMLDivElement | null>(null);
+  const mobileMatrixRef = useRef<HTMLDivElement | null>(null);
   const [showCompactDesktopBar, setShowCompactDesktopBar] = useState(false);
+  const [showMobileStickyBar, setShowMobileStickyBar] = useState(false);
+
+  // Synchronized horizontal scroll manager across ALL mobile comparison tracks
+  const mobileTracksRef = useRef<Map<string, HTMLDivElement>>(new Map());
+  const mobileActiveSourceRef = useRef<HTMLDivElement | null>(null);
+  const mobileSourceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mobileAnimRafRef = useRef<number>(0);
+  const mobileScrollLeftRef = useRef<number>(0);
+
+  const registerMobileTrack = (key: string) => (el: HTMLDivElement | null) => {
+    const map = mobileTracksRef.current;
+    if (el) {
+      map.set(key, el);
+      if (Math.abs(el.scrollLeft - mobileScrollLeftRef.current) > 1) {
+        el.scrollLeft = mobileScrollLeftRef.current;
+      }
+    } else {
+      map.delete(key);
+    }
+  };
+
+  const handleMobileTrackScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    // Ignore programmatic animation frames and echo scroll events from follower tracks
+    if (mobileAnimRafRef.current) return;
+    const source = e.currentTarget;
+    if (mobileActiveSourceRef.current && mobileActiveSourceRef.current !== source) return;
+
+    mobileActiveSourceRef.current = source;
+    const targetLeft = source.scrollLeft;
+    mobileScrollLeftRef.current = targetLeft;
+
+    mobileTracksRef.current.forEach((node) => {
+      if (node !== source && Math.abs(node.scrollLeft - targetLeft) > 0.5) {
+        node.scrollLeft = targetLeft;
+      }
+    });
+
+    if (mobileSourceTimerRef.current) clearTimeout(mobileSourceTimerRef.current);
+    mobileSourceTimerRef.current = setTimeout(() => {
+      mobileActiveSourceRef.current = null;
+    }, 120);
+  };
+
+  const nudgeMobileCompare = (direction: 'next' | 'prev') => {
+    const primary =
+      mobileTracksRef.current.get('showcase') ||
+      Array.from(mobileTracksRef.current.values())[0];
+    if (!primary) return;
+
+    const maxScroll = Math.max(0, primary.scrollWidth - primary.clientWidth);
+    if (maxScroll <= 0) return;
+
+    const step = Math.max(150, Math.round(primary.clientWidth * 0.48));
+    const startLeft = primary.scrollLeft;
+    // In RTL Chromium, scrollLeft runs from 0 (item #1) down to -maxScroll (item #4)
+    const rawTarget = direction === 'next' ? startLeft - step : startLeft + step;
+    const targetLeft = Math.min(0, Math.max(-maxScroll, rawTarget));
+
+    if (mobileAnimRafRef.current) {
+      cancelAnimationFrame(mobileAnimRafRef.current);
+      mobileAnimRafRef.current = 0;
+    }
+    mobileActiveSourceRef.current = null;
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion || Math.abs(targetLeft - startLeft) < 2) {
+      mobileScrollLeftRef.current = targetLeft;
+      mobileTracksRef.current.forEach((node) => {
+        node.scrollLeft = targetLeft;
+      });
+      return;
+    }
+
+    const durationMs = 260;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = Math.min(1, (now - startTime) / durationMs);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      const nextVal = startLeft + (targetLeft - startLeft) * eased;
+      mobileScrollLeftRef.current = nextVal;
+      mobileTracksRef.current.forEach((node) => {
+        node.scrollLeft = nextVal;
+      });
+      if (elapsed < 1) {
+        mobileAnimRafRef.current = requestAnimationFrame(tick);
+      } else {
+        mobileAnimRafRef.current = 0;
+      }
+    };
+
+    mobileAnimRafRef.current = requestAnimationFrame(tick);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (mobileAnimRafRef.current) cancelAnimationFrame(mobileAnimRafRef.current);
+      if (mobileSourceTimerRef.current) clearTimeout(mobileSourceTimerRef.current);
+    };
+  }, []);
 
   // Synchronize with persisted Zustand store once mounted on client
   useEffect(() => {
@@ -206,39 +346,49 @@ export default function CompareClient({
   const activeItemsCount =
     activeTab === 'properties' ? selectedProperties.length : selectedProjects.length;
 
-  // Keep mobile 2-up indices in bounds whenever item count changes
+  // Reset mobile horizontal scroll to first column when switching mode or items change significantly
   useEffect(() => {
-    setMobilePair(([a, b]) => {
-      if (activeItemsCount <= 1) return [0, 0];
-      const safeA = Math.min(a, activeItemsCount - 1);
-      let safeB = Math.min(b, activeItemsCount - 1);
-      if (safeB === safeA) {
-        safeB = safeA === 0 ? 1 : 0;
-      }
-      return [safeA, safeB];
+    mobileScrollLeftRef.current = 0;
+    mobileTracksRef.current.forEach((node) => {
+      node.scrollLeft = 0;
     });
-  }, [activeItemsCount, activeTab]);
+  }, [activeTab, activeItemsCount]);
 
-  // Reveal slim column-aligned desktop ribbon ONLY after scrolling past the wide showcase cards
+  // Reveal slim column-aligned desktop & mobile ribbons ONLY after scrolling past the showcase cards
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const updateRibbon = () => {
-      const showEl = desktopShowcaseRef.current;
-      const matEl = desktopMatrixRef.current;
-      if (!showEl || !matEl || activeItemsCount === 0) {
+    const updateRibbons = () => {
+      if (activeItemsCount === 0) {
         setShowCompactDesktopBar(false);
+        setShowMobileStickyBar(false);
         return;
       }
-      const showRect = showEl.getBoundingClientRect();
-      const matRect = matEl.getBoundingClientRect();
-      setShowCompactDesktopBar(showRect.bottom < 120 && matRect.bottom > 220);
+      const dShow = desktopShowcaseRef.current;
+      const dMat = desktopMatrixRef.current;
+      if (dShow && dMat && dShow.offsetParent !== null) {
+        const showRect = dShow.getBoundingClientRect();
+        const matRect = dMat.getBoundingClientRect();
+        setShowCompactDesktopBar(showRect.bottom < 120 && matRect.bottom > 220);
+      } else {
+        setShowCompactDesktopBar(false);
+      }
+
+      const mShow = mobileShowcaseRef.current;
+      const mMat = mobileMatrixRef.current;
+      if (mShow && mMat && mShow.offsetParent !== null && activeItemsCount >= 2) {
+        const showRect = mShow.getBoundingClientRect();
+        const matRect = mMat.getBoundingClientRect();
+        setShowMobileStickyBar(showRect.bottom < 110 && matRect.bottom > 200);
+      } else {
+        setShowMobileStickyBar(false);
+      }
     };
-    updateRibbon();
-    window.addEventListener('scroll', updateRibbon, { passive: true });
-    window.addEventListener('resize', updateRibbon, { passive: true });
+    updateRibbons();
+    window.addEventListener('scroll', updateRibbons, { passive: true });
+    window.addEventListener('resize', updateRibbons, { passive: true });
     return () => {
-      window.removeEventListener('scroll', updateRibbon);
-      window.removeEventListener('resize', updateRibbon);
+      window.removeEventListener('scroll', updateRibbons);
+      window.removeEventListener('resize', updateRibbons);
     };
   }, [activeItemsCount, activeTab]);
 
@@ -845,9 +995,51 @@ export default function CompareClient({
         ? 'grid-cols-3 gap-6'
         : 'grid-cols-4 gap-4';
 
-  // Mobile 2-up active items
-  const mobileSlotIndices =
-    activeItemsCount <= 1 ? [0] : [mobilePair[0], mobilePair[1]];
+  // Mobile synced horizontal column sizing:
+  // <= 2 items fill 50/50 side-by-side cleanly; >= 3 items use 46% width so next card peeks & swipes horizontally
+  const mobileColWidthClass =
+    activeItemsCount <= 2
+      ? 'w-[calc(50%-0.25rem)]'
+      : 'w-[46%] sm:w-[46%] md:w-[31%]';
+
+  // Unified showcase model shared by desktop panoramic cards & mobile synced tracks
+  const showcaseItems: ShowcaseItem[] =
+    activeTab === 'properties'
+      ? selectedProperties.map((p) => ({
+          type: 'properties' as const,
+          slug: p.slug,
+          title: p.title,
+          href: `/property/${p.slug}`,
+          image: p.media.thumbnail || p.media.images?.[0] || getPropertyFallbackImage(p.type),
+          statusLabel: PROPERTY_STATUS_AR[p.status],
+          statusClass: propertyStatusClass(p.status),
+          location: `${p.location.district}، ${p.location.city}`,
+          specs: [
+            { key: 'area', Icon: Ruler, text: `${formatNumberAr(p.specs.area)} م²` },
+            { key: 'beds', Icon: Bed, text: `${p.specs.bedrooms} غرف` },
+            { key: 'baths', Icon: Bath, text: `${p.specs.bathrooms} حمامات` },
+          ],
+          priceLabel: 'السعر الإجمالي',
+          price: p.pricing.price,
+          ctaLabel: 'التفاصيل',
+        }))
+      : selectedProjects.map((p) => ({
+          type: 'projects' as const,
+          slug: p.slug,
+          title: p.name,
+          href: `/projects/${p.slug}`,
+          image: p.media.hero || '/projects/amal-stars-showcase.webp',
+          statusLabel: PROJECT_STATUS_AR[p.status],
+          statusClass: projectStatusClass(p.status),
+          location: `${p.location.district}، ${p.location.city}`,
+          specs: [
+            { key: 'total', Icon: Layers, text: `${p.specs.totalUnits} وحدة` },
+            { key: 'avail', Icon: CheckCircle2, text: `${p.specs.availableUnits} متاحة`, tone: 'text-emerald-300' },
+          ],
+          priceLabel: 'الأسعار تبدأ من',
+          price: p.priceRange.min,
+          ctaLabel: 'المشروع',
+        }));
 
   return (
     <main className="min-h-screen bg-[#060D1A] text-white relative overflow-x-clip" dir="rtl">
@@ -1025,212 +1217,102 @@ export default function CompareClient({
         ) : (
           <>
             {/* =====================================================
-                4A. DESKTOP WIDE LUXURY SHOWCASE + COMPARISON MATRIX (>= 1024px)
+                4A. DESKTOP PANORAMIC SHOWCASE + COMPARISON MATRIX (>= 1024px)
                ===================================================== */}
-            <div className="hidden lg:block space-y-8">
-              {/* Wide Architectural Showcase Cards (Full Framed Width, Large 16:9 Photos, Text Below) */}
+            <div className="hidden lg:block space-y-6">
+              {/* Sleek Panoramic Showcase Cards (Compact Height, Wide Landscape Photo, Text Blended Below) */}
               <div ref={desktopShowcaseRef} className={`grid ${desktopShowcaseGridClass} items-stretch`}>
-                {activeTab === 'properties'
-                  ? selectedProperties.map((prop, index) => (
-                      <article
-                        key={prop.slug}
-                        className="group relative bg-[#081427] border border-gold-primary/40 hover:border-gold-primary/70 rounded-2xl overflow-hidden shadow-[0_22px_56px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300 flex flex-col min-w-0"
+                {showcaseItems.map((item, index) => (
+                  <article
+                    key={item.slug}
+                    className="group relative bg-[#081427] border border-gold-primary/40 hover:border-gold-primary/70 rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300 flex flex-col min-w-0"
+                  >
+                    {/* Compact Panoramic Architectural Image */}
+                    <div className="relative w-full h-36 xl:h-40 bg-[#060D1A] overflow-hidden shrink-0">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 1280px) 45vw, 38vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#081427] via-[#081427]/55 to-[#060D1A]/35 pointer-events-none" />
+
+                      {/* Top Start Badges */}
+                      <div className="absolute top-3 start-3 z-10 flex flex-wrap items-center gap-2 max-w-[calc(100%-4.5rem)]">
+                        <span className="px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/50 text-xs font-bold text-gold-light font-el-messiri tabular-nums">
+                          #{index + 1}
+                        </span>
+                        <span className={`px-3 py-1 rounded-full text-xs font-bold text-white font-el-messiri ${item.statusClass}`}>
+                          {item.statusLabel}
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/35 text-xs font-semibold text-gold-pale font-el-messiri truncate max-w-full">
+                          <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+                          <span className="truncate">{item.location}</span>
+                        </span>
+                      </div>
+
+                      {/* Top End Remove Control */}
+                      <button
+                        type="button"
+                        onClick={() => handleRemove(item.type, item.slug)}
+                        aria-label={`إزالة ${item.title}`}
+                        className="absolute top-2 end-2 z-10 w-11 h-11 rounded-xl bg-[#060D1A]/90 hover:bg-rose-600 border border-white/25 text-white flex items-center justify-center cursor-pointer transition-colors shadow-lg"
                       >
-                        {/* Large Wide Property Photograph */}
-                        <div className="relative w-full aspect-[16/9] bg-bg-deep overflow-hidden shrink-0">
-                          <Image
-                            src={prop.media.thumbnail || prop.media.images?.[0] || getPropertyFallbackImage(prop.type)}
-                            alt={prop.title}
-                            fill
-                            sizes="(max-width: 1280px) 45vw, 38vw"
-                            className="object-cover group-hover:scale-105 transition-transform duration-700"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#060D1A]/85 via-transparent to-[#060D1A]/35 pointer-events-none" />
+                        <X className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
 
-                          {/* Top Start Badges */}
-                          <div className="absolute top-3 start-3 z-10 flex items-center gap-2">
-                            <span className="px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/50 text-xs font-bold text-gold-light font-el-messiri tabular-nums">
-                              #{index + 1}
+                    {/* Compact Info Strip Blended Cleanly Over Lower Edge of Photo */}
+                    <div className="relative z-10 -mt-8 px-4 pt-3 pb-4 flex-1 flex flex-col justify-between gap-3 text-start">
+                      <div className="space-y-1">
+                        <Link
+                          href={item.href}
+                          className="block pf-type-lead font-bold text-white hover:text-gold-light transition-colors line-clamp-1 leading-snug font-el-messiri"
+                        >
+                          {item.title}
+                        </Link>
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 font-el-messiri">
+                          {item.specs.map(({ key, Icon, text, tone }) => (
+                            <span key={key} className={`inline-flex items-center gap-1 tabular-nums ${tone || ''}`}>
+                              <Icon className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+                              <span>{text}</span>
                             </span>
-                            <span
-                              className={`px-3 py-1 rounded-full text-xs font-bold text-white font-el-messiri ${
-                                prop.status === 'available'
-                                  ? 'bg-status-available'
-                                  : prop.status === 'reserved'
-                                    ? 'bg-status-reserved'
-                                    : prop.status === 'sold'
-                                      ? 'bg-status-sold'
-                                      : 'bg-status-soon'
-                              }`}
-                            >
-                              {PROPERTY_STATUS_AR[prop.status]}
-                            </span>
-                          </div>
+                          ))}
+                        </div>
+                      </div>
 
-                          {/* Top End Remove Control */}
-                          <button
-                            type="button"
-                            onClick={() => handleRemove('properties', prop.slug)}
-                            aria-label={`إزالة ${prop.title}`}
-                            className="absolute top-3 end-3 z-10 w-11 h-11 rounded-xl bg-[#060D1A]/90 hover:bg-rose-600 border border-white/25 text-white flex items-center justify-center cursor-pointer transition-colors shadow-lg"
+                      <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="block text-xs text-slate-300 font-el-messiri leading-tight">{item.priceLabel}</span>
+                          <span
+                            className={`block font-bold text-gold-light font-el-messiri tabular-nums whitespace-nowrap mt-1 leading-tight ${
+                              activeItemsCount >= 4 ? 'text-base' : 'pf-type-lead'
+                            }`}
                           >
-                            <X className="w-4 h-4" aria-hidden="true" />
-                          </button>
-
-                          {/* Bottom Start District Pill */}
-                          <div className="absolute bottom-3 start-3 z-10">
-                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/35 text-xs font-semibold text-gold-pale font-el-messiri">
-                              <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                              <span>{prop.location.district}، {prop.location.city}</span>
-                            </span>
-                          </div>
+                            {item.price > 0 ? <PriceDisplay amount={item.price} /> : 'عند التواصل'}
+                          </span>
                         </div>
+                        <Link
+                          href={item.href}
+                          className="h-11 pf-control rounded-xl btn-premium-glass text-sm font-bold inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap font-el-messiri"
+                        >
+                          <span>{item.ctaLabel}</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                ))}
 
-                        {/* Spacious Info Body Below Image */}
-                        <div className="p-6 flex-1 flex flex-col justify-between gap-4 text-start">
-                          <div className="space-y-3">
-                            <Link
-                              href={`/property/${prop.slug}`}
-                              className="block pf-type-h3 font-bold text-white hover:text-gold-light transition-colors leading-snug font-el-messiri"
-                            >
-                              {prop.title}
-                            </Link>
-
-                            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-200 font-el-messiri">
-                              <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Ruler className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-                                <span>{formatNumberAr(prop.specs.area)} م²</span>
-                              </span>
-                              <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Bed className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-                                <span>{prop.specs.bedrooms} غرف</span>
-                              </span>
-                              <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Bath className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-                                <span>{prop.specs.bathrooms} حمامات</span>
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                            <div>
-                              <span className="block text-xs text-slate-300 font-el-messiri">السعر الإجمالي</span>
-                              <span className="block pf-type-lead font-bold text-gold-light font-el-messiri tabular-nums mt-1">
-                                {prop.pricing.price > 0 ? <PriceDisplay amount={prop.pricing.price} /> : 'عند التواصل'}
-                              </span>
-                            </div>
-                            <Link
-                              href={`/property/${prop.slug}`}
-                              className="h-11 pf-control rounded-xl btn-premium-glass text-sm font-bold inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap font-el-messiri"
-                            >
-                              <span>التفاصيل</span>
-                              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            </Link>
-                          </div>
-                        </div>
-                      </article>
-                    ))
-                  : selectedProjects.map((proj, index) => (
-                      <article
-                        key={proj.slug}
-                        className="group relative bg-[#081427] border border-gold-primary/40 hover:border-gold-primary/70 rounded-2xl overflow-hidden shadow-[0_22px_56px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300 flex flex-col min-w-0"
-                      >
-                        {/* Large Wide Project Photograph */}
-                        <div className="relative w-full aspect-[16/9] bg-bg-deep overflow-hidden shrink-0">
-                          <Image
-                            src={proj.media.hero || '/projects/amal-stars-showcase.webp'}
-                            alt={proj.name}
-                            fill
-                            sizes="(max-width: 1280px) 45vw, 38vw"
-                            className="object-cover group-hover:scale-105 transition-transform duration-700"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#060D1A]/85 via-transparent to-[#060D1A]/35 pointer-events-none" />
-
-                          {/* Top Start Badges */}
-                          <div className="absolute top-3 start-3 z-10 flex items-center gap-2">
-                            <span className="px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/50 text-xs font-bold text-gold-light font-el-messiri tabular-nums">
-                              #{index + 1}
-                            </span>
-                            <span
-                              className={`px-3 py-1 rounded-full text-xs font-bold text-white font-el-messiri ${
-                                proj.status === 'completed'
-                                  ? 'bg-status-available'
-                                  : proj.status === 'under_construction'
-                                    ? 'bg-status-reserved'
-                                    : 'bg-status-soon'
-                              }`}
-                            >
-                              {PROJECT_STATUS_AR[proj.status]}
-                            </span>
-                          </div>
-
-                          {/* Top End Remove Control */}
-                          <button
-                            type="button"
-                            onClick={() => handleRemove('projects', proj.slug)}
-                            aria-label={`إزالة ${proj.name}`}
-                            className="absolute top-3 end-3 z-10 w-11 h-11 rounded-xl bg-[#060D1A]/90 hover:bg-rose-600 border border-white/25 text-white flex items-center justify-center cursor-pointer transition-colors shadow-lg"
-                          >
-                            <X className="w-4 h-4" aria-hidden="true" />
-                          </button>
-
-                          {/* Bottom Start District Pill */}
-                          <div className="absolute bottom-3 start-3 z-10">
-                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/35 text-xs font-semibold text-gold-pale font-el-messiri">
-                              <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                              <span>{proj.location.district}، {proj.location.city}</span>
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Spacious Info Body Below Image */}
-                        <div className="p-6 flex-1 flex flex-col justify-between gap-4 text-start">
-                          <div className="space-y-3">
-                            <Link
-                              href={`/projects/${proj.slug}`}
-                              className="block pf-type-h3 font-bold text-white hover:text-gold-light transition-colors leading-snug font-el-messiri"
-                            >
-                              {proj.name}
-                            </Link>
-
-                            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-200 font-el-messiri">
-                              <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Layers className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-                                <span>{proj.specs.totalUnits} وحدة</span>
-                              </span>
-                              <span className="inline-flex items-center gap-1 tabular-nums text-emerald-300 font-semibold">
-                                <span>{proj.specs.availableUnits} متاحة</span>
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                            <div>
-                              <span className="block text-xs text-slate-300 font-el-messiri">الأسعار تبدأ من</span>
-                              <span className="block pf-type-lead font-bold text-gold-light font-el-messiri tabular-nums mt-1">
-                                {proj.priceRange.min > 0 ? <PriceDisplay amount={proj.priceRange.min} /> : 'عند التواصل'}
-                              </span>
-                            </div>
-                            <Link
-                              href={`/projects/${proj.slug}`}
-                              className="h-11 pf-control rounded-xl btn-premium-glass text-sm font-bold inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap font-el-messiri"
-                            >
-                              <span>المشروع</span>
-                              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            </Link>
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-
-                {/* If only 1 item is selected on desktop, show an inviting wide Add-2nd card beside it */}
+                {/* If only 1 item is selected on desktop, show an inviting compact Add-2nd card beside it */}
                 {activeItemsCount === 1 && (
-                  <div className="bg-[#081427]/75 border-2 border-dashed border-gold-primary/40 rounded-2xl p-8 flex flex-col items-center justify-center text-center gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-gold-primary/15 border border-gold-primary/40 flex items-center justify-center text-gold-light">
-                      <Plus className="w-7 h-7" aria-hidden="true" />
+                  <div className="bg-[#081427]/75 border-2 border-dashed border-gold-primary/40 rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-3">
+                    <div className="w-12 h-12 rounded-2xl bg-gold-primary/15 border border-gold-primary/40 flex items-center justify-center text-gold-light">
+                      <Plus className="w-6 h-6" aria-hidden="true" />
                     </div>
                     <div className="space-y-1">
-                      <span className="block pf-type-h3 font-bold text-white font-el-messiri">
+                      <span className="block pf-type-lead font-bold text-white font-el-messiri">
                         {activeTab === 'properties' ? 'أضف وحدة ثانية للمقارنة' : 'أضف مشروعاً ثانياً للمقارنة'}
                       </span>
                       <span className="block text-sm text-slate-300 font-el-messiri">
@@ -1481,48 +1563,144 @@ export default function CompareClient({
             </div>
 
             {/* =====================================================
-                4B. MOBILE 2-UP SIDE-BY-SIDE COMPARISON (< 1024px)
-                Zero horizontal clipping, zero sticky overlap!
+                4B. MOBILE SYNCHRONIZED HORIZONTAL COMPARISON (< 1024px)
+                All showcase cards, sticky header, spec rows & CTAs scroll in lockstep!
                ===================================================== */}
-            <div className="lg:hidden space-y-6">
-              {/* Mobile Pair Selector (only when 3 or 4 items are selected) */}
+            <div className="lg:hidden space-y-4">
+              {/* Mobile Swipe Hint & Quick Horizontal Arrows (shown when 3-4 items exist) */}
               {activeItemsCount > 2 && (
-                <div className="bg-[#081427] border border-gold-primary/35 rounded-2xl p-4 space-y-3">
-                  <span className="block text-xs font-bold text-gold-light font-el-messiri">
-                    اختر العنصرين المعروضين جنباً إلى جنب (من أصل {activeItemsCount})
+                <div className="relative z-10 flex items-center justify-between gap-2 bg-[#081427] border border-gold-primary/35 rounded-2xl px-3 py-2">
+                  <span className="text-xs font-bold text-gold-light font-el-messiri">
+                    اسحب أفقياً للمقارنة بين {activeItemsCount} عناصر
                   </span>
-                  <div className="grid grid-cols-2 gap-3">
-                    {([0, 1] as const).map((slotPos) => (
-                      <div key={slotPos} className="space-y-2">
-                        <span className="block text-xs text-slate-300 font-el-messiri">
-                          {slotPos === 0 ? 'العمود الأول' : 'العمود الثاني'}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => nudgeMobileCompare('prev')}
+                      aria-label="التمرير للعنصر السابق"
+                      className="w-11 h-11 rounded-xl bg-[#060D1A] border border-gold-primary/35 hover:border-gold-primary text-gold-light flex items-center justify-center cursor-pointer transition-colors"
+                    >
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => nudgeMobileCompare('next')}
+                      aria-label="التمرير للعنصر التالي"
+                      className="w-11 h-11 rounded-xl bg-[#060D1A] border border-gold-primary/35 hover:border-gold-primary text-gold-light flex items-center justify-center cursor-pointer transition-colors"
+                    >
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Synced Track #1: Mobile Side-by-Side Panoramic Showcase Cards */}
+              <div ref={mobileShowcaseRef}>
+                <div
+                  ref={registerMobileTrack('showcase')}
+                  onScroll={handleMobileTrackScroll}
+                  className="relative z-10 flex items-stretch gap-2 overflow-x-auto scrollbar-none pb-1"
+                >
+                  {showcaseItems.map((item, index) => (
+                    <article
+                      key={`mobile-showcase-${item.slug}`}
+                      className={`${mobileColWidthClass} shrink-0 relative bg-[#081427] border border-gold-primary/40 rounded-2xl overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.5)] flex flex-col min-w-0`}
+                    >
+                      <div className="relative w-full h-24 sm:h-28 bg-[#060D1A] overflow-hidden shrink-0">
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          loading="eager"
+                          sizes="(max-width: 640px) 48vw, 33vw"
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#081427] via-[#081427]/45 to-[#060D1A]/30 pointer-events-none" />
+
+                        <span className="absolute top-2 start-2 z-10 px-2 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/50 text-xs font-bold text-gold-light font-el-messiri tabular-nums leading-none">
+                          #{index + 1}
                         </span>
-                        <div className="flex flex-wrap gap-2">
-                          {Array.from({ length: activeItemsCount }).map((_, idx) => {
-                            const isCurrent = mobilePair[slotPos] === idx;
-                            const isOther = mobilePair[slotPos === 0 ? 1 : 0] === idx;
-                            return (
-                              <button
-                                key={idx}
-                                type="button"
-                                disabled={isOther}
-                                onClick={() =>
-                                  setMobilePair((prev) =>
-                                    slotPos === 0 ? [idx, prev[1]] : [prev[0], idx]
-                                  )
-                                }
-                                className={`w-11 h-11 rounded-xl text-sm font-bold tabular-nums cursor-pointer transition-all font-el-messiri ${
-                                  isCurrent
-                                    ? 'bg-gold-primary text-bg-midnight'
-                                    : isOther
-                                      ? 'bg-white/5 text-slate-400 border border-white/10 cursor-not-allowed'
-                                      : 'bg-[#060D1A] text-white border border-white/20 hover:border-gold-primary'
-                                }`}
-                              >
-                                {idx + 1}
-                              </button>
-                            );
-                          })}
+
+                        <button
+                          type="button"
+                          onClick={() => handleRemove(item.type, item.slug)}
+                          aria-label={`إزالة ${item.title}`}
+                          className="absolute top-1 end-1 z-10 w-11 h-11 rounded-xl bg-[#060D1A]/85 border border-white/25 text-white flex items-center justify-center cursor-pointer"
+                        >
+                          <X className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <div className="p-2 sm:p-3 flex-1 flex flex-col justify-between gap-2 text-start">
+                        <div className="space-y-1 min-w-0">
+                          <span className="block text-xs text-slate-300 truncate font-el-messiri">
+                            {item.location}
+                          </span>
+                          <Link
+                            href={item.href}
+                            className="block text-sm font-bold text-white hover:text-gold-light transition-colors line-clamp-2 leading-snug font-el-messiri"
+                          >
+                            {item.title}
+                          </Link>
+                        </div>
+
+                        <div className="pt-2 border-t border-white/10 space-y-2">
+                          <span className="block text-sm font-bold text-gold-light font-el-messiri tabular-nums whitespace-nowrap">
+                            {item.price > 0 ? <PriceDisplay amount={item.price} /> : 'عند التواصل'}
+                          </span>
+                          <Link
+                            href={item.href}
+                            className="w-full h-11 pf-control rounded-xl btn-premium-glass text-sm font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap font-el-messiri"
+                          >
+                            <span>{item.ctaLabel}</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+
+                  {activeItemsCount === 1 && (
+                    <div className="w-[calc(50%-0.25rem)] shrink-0 bg-[#081427] border-2 border-dashed border-gold-primary/40 rounded-2xl p-3 flex flex-col items-center justify-center gap-3 text-center">
+                      <span className="text-xs font-bold text-slate-200 font-el-messiri">
+                        {activeTab === 'properties' ? 'أضف وحدة ثانية للمقارنة' : 'أضف مشروعاً ثانياً'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setPickerOpen(true)}
+                        className="h-11 pf-control rounded-full btn-premium-gold text-sm font-bold inline-flex items-center justify-center gap-1 cursor-pointer font-el-messiri whitespace-nowrap"
+                      >
+                        <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>إضافة</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Synced Track #2: Scroll-Triggered Razor-Slim Fixed Column Reference Ribbon (stays strictly inside top 25% header band) */}
+              {showMobileStickyBar && activeItemsCount >= 2 && (
+                <div className="fixed top-[4.25rem] inset-x-0 z-20 px-4 sm:px-6 bg-[#060D1A] py-1 border-b border-gold-primary/25 shadow-[0_-96px_0_#060D1A,0_10px_24px_rgba(6,13,26,0.92)]">
+                  <div
+                    ref={registerMobileTrack('sticky-pin')}
+                    onScroll={handleMobileTrackScroll}
+                    className="flex items-stretch gap-2 overflow-x-auto scrollbar-none"
+                  >
+                    {showcaseItems.map((item, pos) => (
+                      <div
+                        key={`pin-${item.slug}`}
+                        className={`${mobileColWidthClass} shrink-0 h-12 bg-[#081427] border border-gold-primary/40 rounded-xl px-2 flex items-center gap-2 min-w-0`}
+                      >
+                        <div className="relative w-8 h-8 rounded-lg overflow-hidden bg-bg-deep shrink-0 border border-white/10">
+                          <Image src={item.image} alt={item.title} fill loading="eager" sizes="32px" className="object-cover" />
+                        </div>
+                        <div className="min-w-0 flex-1 text-start">
+                          <span className="block text-xs font-bold text-white truncate font-el-messiri leading-tight">
+                            #{pos + 1} {item.title}
+                          </span>
+                          <span className="block text-xs font-bold text-gold-light font-el-messiri tabular-nums whitespace-nowrap leading-tight mt-1">
+                            {item.price > 0 ? <PriceDisplay amount={item.price} /> : 'عند التواصل'}
+                          </span>
                         </div>
                       </div>
                     ))}
@@ -1530,244 +1708,8 @@ export default function CompareClient({
                 </div>
               )}
 
-              {/* Mobile Wide Luxury Showcase Cards (Large 16:9 Photos, Full Title Below, Zero Truncation) */}
-              <div className="relative z-30 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {mobileSlotIndices.map((idx, pos) => {
-                  if (activeTab === 'properties') {
-                    const prop = selectedProperties[idx];
-                    if (!prop) return null;
-                    return (
-                      <article
-                        key={`showcase-${prop.slug}`}
-                        className="relative bg-[#081427] border border-gold-primary/40 rounded-2xl overflow-hidden shadow-[0_16px_42px_rgba(0,0,0,0.5)] flex flex-col min-w-0"
-                      >
-                        <div className="relative w-full aspect-[16/9] bg-bg-deep overflow-hidden shrink-0">
-                          <Image
-                            src={prop.media.thumbnail || prop.media.images?.[0] || getPropertyFallbackImage(prop.type)}
-                            alt={prop.title}
-                            fill
-                            sizes="(max-width: 640px) 100vw, 50vw"
-                            className="object-cover"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#060D1A]/85 via-transparent to-[#060D1A]/30 pointer-events-none" />
-
-                          <div className="absolute top-3 start-3 z-10 flex items-center gap-2">
-                            <span className="px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/50 text-xs font-bold text-gold-light font-el-messiri tabular-nums">
-                              #{pos + 1}
-                            </span>
-                            <span
-                              className={`px-3 py-1 rounded-full text-xs font-bold text-white font-el-messiri ${
-                                prop.status === 'available'
-                                  ? 'bg-status-available'
-                                  : prop.status === 'reserved'
-                                    ? 'bg-status-reserved'
-                                    : prop.status === 'sold'
-                                      ? 'bg-status-sold'
-                                      : 'bg-status-soon'
-                              }`}
-                            >
-                              {PROPERTY_STATUS_AR[prop.status]}
-                            </span>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => handleRemove('properties', prop.slug)}
-                            aria-label={`إزالة ${prop.title}`}
-                            className="absolute top-2 end-2 z-10 w-11 h-11 rounded-xl bg-[#060D1A]/90 border border-white/25 text-white flex items-center justify-center cursor-pointer"
-                          >
-                            <X className="w-4 h-4" aria-hidden="true" />
-                          </button>
-
-                          <div className="absolute bottom-3 start-3 z-10">
-                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/35 text-xs font-semibold text-gold-pale font-el-messiri">
-                              <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                              <span>{prop.location.district}، {prop.location.city}</span>
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="p-4 flex-1 flex flex-col justify-between gap-3 text-start">
-                          <div className="space-y-2">
-                            <Link
-                              href={`/property/${prop.slug}`}
-                              className="block pf-type-lead font-bold text-white hover:text-gold-light transition-colors leading-snug font-el-messiri"
-                            >
-                              {prop.title}
-                            </Link>
-                            <div className="flex flex-wrap items-center gap-3 text-sm text-slate-200 font-el-messiri">
-                              <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                                <span>{formatNumberAr(prop.specs.area)} م²</span>
-                              </span>
-                              <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                                <span>{prop.specs.bedrooms} غرف</span>
-                              </span>
-                              <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Bath className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                                <span>{prop.specs.bathrooms} حمامات</span>
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                            <span className="pf-type-lead font-bold text-gold-light font-el-messiri tabular-nums">
-                              {prop.pricing.price > 0 ? <PriceDisplay amount={prop.pricing.price} /> : 'عند التواصل'}
-                            </span>
-                            <Link
-                              href={`/property/${prop.slug}`}
-                              className="h-11 pf-control rounded-xl btn-premium-glass text-sm font-bold inline-flex items-center gap-1 shrink-0 whitespace-nowrap font-el-messiri"
-                            >
-                              <span>التفاصيل</span>
-                              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            </Link>
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  }
-
-                  const proj = selectedProjects[idx];
-                  if (!proj) return null;
-                  return (
-                    <article
-                      key={`showcase-${proj.slug}`}
-                      className="relative bg-[#081427] border border-gold-primary/40 rounded-2xl overflow-hidden shadow-[0_16px_42px_rgba(0,0,0,0.5)] flex flex-col min-w-0"
-                    >
-                      <div className="relative w-full aspect-[16/9] bg-bg-deep overflow-hidden shrink-0">
-                        <Image
-                          src={proj.media.hero || '/projects/amal-stars-showcase.webp'}
-                          alt={proj.name}
-                          fill
-                          sizes="(max-width: 640px) 100vw, 50vw"
-                          className="object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#060D1A]/85 via-transparent to-[#060D1A]/30 pointer-events-none" />
-
-                        <div className="absolute top-3 start-3 z-10 flex items-center gap-2">
-                          <span className="px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/50 text-xs font-bold text-gold-light font-el-messiri tabular-nums">
-                            #{pos + 1}
-                          </span>
-                          <span
-                            className={`px-3 py-1 rounded-full text-xs font-bold text-white font-el-messiri ${
-                              proj.status === 'completed'
-                                ? 'bg-status-available'
-                                : proj.status === 'under_construction'
-                                  ? 'bg-status-reserved'
-                                  : 'bg-status-soon'
-                            }`}
-                          >
-                            {PROJECT_STATUS_AR[proj.status]}
-                          </span>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => handleRemove('projects', proj.slug)}
-                          aria-label={`إزالة ${proj.name}`}
-                          className="absolute top-2 end-2 z-10 w-11 h-11 rounded-xl bg-[#060D1A]/90 border border-white/25 text-white flex items-center justify-center cursor-pointer"
-                        >
-                          <X className="w-4 h-4" aria-hidden="true" />
-                        </button>
-
-                        <div className="absolute bottom-3 start-3 z-10">
-                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#060D1A]/90 border border-gold-primary/35 text-xs font-semibold text-gold-pale font-el-messiri">
-                            <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                            <span>{proj.location.district}، {proj.location.city}</span>
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="p-4 flex-1 flex flex-col justify-between gap-3 text-start">
-                        <div className="space-y-2">
-                          <Link
-                            href={`/projects/${proj.slug}`}
-                            className="block pf-type-lead font-bold text-white hover:text-gold-light transition-colors leading-snug font-el-messiri"
-                          >
-                            {proj.name}
-                          </Link>
-                          <div className="flex flex-wrap items-center gap-3 text-sm text-slate-200 font-el-messiri">
-                            <span className="inline-flex items-center gap-1 tabular-nums">
-                              <Layers className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                              <span>{proj.specs.totalUnits} وحدة</span>
-                            </span>
-                            <span className="inline-flex items-center gap-1 tabular-nums text-emerald-300 font-semibold">
-                              <span>{proj.specs.availableUnits} متاحة</span>
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                          <span className="pf-type-lead font-bold text-gold-light font-el-messiri tabular-nums">
-                            {proj.priceRange.min > 0 ? <PriceDisplay amount={proj.priceRange.min} /> : 'عند التواصل'}
-                          </span>
-                          <Link
-                            href={`/projects/${proj.slug}`}
-                            className="h-11 pf-control rounded-xl btn-premium-glass text-sm font-bold inline-flex items-center gap-1 shrink-0 whitespace-nowrap font-el-messiri"
-                          >
-                            <span>المشروع</span>
-                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-
-                {activeItemsCount === 1 && (
-                  <div className="bg-[#081427] border-2 border-dashed border-gold-primary/40 rounded-2xl p-6 flex flex-col items-center justify-center gap-3 text-center">
-                    <span className="text-sm font-bold text-white font-el-messiri">
-                      {activeTab === 'properties' ? 'أضف وحدة ثانية للمقارنة' : 'أضف مشروعاً ثانياً للمقارنة'}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setPickerOpen(true)}
-                      className="h-11 pf-control rounded-full btn-premium-gold text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer font-el-messiri whitespace-nowrap"
-                    >
-                      <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>إضافة للمقارنة</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* Razor-Slim Sticky 2-Up Column Reference Ribbon (stays inside top 25% header band) */}
-              {mobileSlotIndices.length === 2 && (
-                <div className="sticky top-[4.25rem] z-20 bg-[#060D1A] py-2 border-b border-gold-primary/25 shadow-[0_-96px_0_#060D1A,0_10px_24px_rgba(6,13,26,0.9)]">
-                  <div className="grid grid-cols-2 gap-2 items-stretch">
-                    {mobileSlotIndices.map((idx, pos) => {
-                      const isProp = activeTab === 'properties';
-                      const prop = isProp ? selectedProperties[idx] : null;
-                      const proj = !isProp ? selectedProjects[idx] : null;
-                      if (!prop && !proj) return null;
-                      const title = prop ? prop.title : proj!.name;
-                      const price = prop ? prop.pricing.price : proj!.priceRange.min;
-                      const thumb = prop
-                        ? prop.media.thumbnail || prop.media.images?.[0] || getPropertyFallbackImage(prop.type)
-                        : proj!.media.hero || '/projects/amal-stars-showcase.webp';
-                      return (
-                        <div
-                          key={`pin-${prop ? prop.slug : proj!.slug}`}
-                          className="h-14 bg-[#081427] border border-gold-primary/40 rounded-xl px-2 flex items-center gap-2 min-w-0"
-                        >
-                          <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-bg-deep shrink-0 border border-white/10">
-                            <Image src={thumb} alt={title} fill sizes="40px" className="object-cover" />
-                          </div>
-                          <div className="min-w-0 flex-1 text-start">
-                            <span className="block text-xs font-bold text-white truncate font-el-messiri leading-tight">
-                              #{pos + 1} {title}
-                            </span>
-                            <span className="block text-xs font-bold text-gold-light font-el-messiri tabular-nums whitespace-nowrap leading-tight mt-1">
-                              {price > 0 ? <PriceDisplay amount={price} /> : 'عند التواصل'}
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
+              {/* Mobile Matrix Wrapper (observed for scroll-triggered sticky pin bar lifecycle) */}
+              <div ref={mobileMatrixRef} className="space-y-4">
 
               {/* Differences Empty Filter Hint on Mobile */}
               {onlyDifferences && filteredSections.length === 0 && (
@@ -1778,7 +1720,7 @@ export default function CompareClient({
                 </div>
               )}
 
-              {/* Mobile Stacked Section Cards (Full-Width Label + 50/50 Split Values) */}
+              {/* Synced Track #3..N: Mobile Section Cards (Pinned Row Label + Horizontally Synced Columns) */}
               {filteredSections.map((section) => (
                 <section key={section.id} className="space-y-3">
                   <div className="flex items-center gap-2 px-1">
@@ -1790,11 +1732,11 @@ export default function CompareClient({
                     {section.rows.map((row) => (
                       <div
                         key={row.id}
-                        className={`bg-[#081427] border rounded-2xl p-4 shadow-md ${
+                        className={`bg-[#081427] border rounded-2xl overflow-hidden shadow-md ${
                           row.differs ? 'border-gold-primary/45' : 'border-white/15'
                         }`}
                       >
-                        <div className="flex items-center justify-center gap-2 pb-3 mb-3 border-b border-white/10">
+                        <div className="flex items-center justify-center gap-2 py-2 px-3 bg-[#0B1A33]/75 border-b border-white/10">
                           {row.differs && (
                             <span className="w-1.5 h-1.5 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
                           )}
@@ -1803,26 +1745,24 @@ export default function CompareClient({
                           </span>
                         </div>
 
-                        <div className={`grid ${mobileSlotIndices.length === 2 ? 'grid-cols-2' : 'grid-cols-1'} items-center`}>
-                          {mobileSlotIndices.map((slotIdx, renderPos) => {
-                            const cell = row.cells[slotIdx];
-                            if (!cell) return null;
-                            return (
-                              <div
-                                key={cell.slug}
-                                className={`flex flex-col items-center justify-center text-center gap-1 text-base font-el-messiri min-w-0 px-2 ${
-                                  renderPos === 1 ? 'border-s border-gold-primary/25' : ''
-                                }`}
-                              >
-                                {cell.badge && (
-                                  <span className="inline-block px-2 py-1 rounded-full bg-[#137347] text-white text-xs font-bold leading-none">
-                                    {cell.badge}
-                                  </span>
-                                )}
-                                <div className="min-w-0 break-words">{cell.content}</div>
-                              </div>
-                            );
-                          })}
+                        <div
+                          ref={registerMobileTrack(`row-${section.id}-${row.id}`)}
+                          onScroll={handleMobileTrackScroll}
+                          className="flex items-stretch gap-2 overflow-x-auto scrollbar-none py-3"
+                        >
+                          {row.cells.map((cell) => (
+                            <div
+                              key={cell.slug}
+                              className={`${mobileColWidthClass} shrink-0 flex flex-col items-center justify-center text-center gap-1 text-sm sm:text-base font-el-messiri min-w-0 px-2 py-2 rounded-xl bg-[#060D1A]/60 border border-white/10`}
+                            >
+                              {cell.badge && (
+                                <span className="inline-block px-2 py-1 rounded-full bg-[#137347] text-white text-xs font-bold leading-none">
+                                  {cell.badge}
+                                </span>
+                              )}
+                              <div className="min-w-0 break-words">{cell.content}</div>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     ))}
@@ -1830,75 +1770,37 @@ export default function CompareClient({
                 </section>
               ))}
 
-              {/* Mobile Decision & Conversion CTAs (50/50 Side-by-Side, Zero Clipping) */}
+              {/* Synced Final Track: Mobile Decision & Conversion CTAs */}
               <section className="space-y-3 pt-2">
                 <div className="flex items-center gap-2 px-1">
                   <span className="w-1.5 h-4 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
                   <h2 className="pf-type-h3 font-bold text-white font-el-messiri">اتخاذ القرار</h2>
                 </div>
 
-                <div className={`grid ${mobileSlotIndices.length === 2 ? 'grid-cols-2' : 'grid-cols-1'} gap-3`}>
-                  {mobileSlotIndices.map((slotIdx) => {
-                    if (activeTab === 'properties') {
-                      const prop = selectedProperties[slotIdx];
-                      if (!prop) return null;
-                      const waUrl = buildWhatsAppUrl(
-                        `السلام عليكم، قارنت عبر الموقع وأرغب في الاستفسار عن: ${prop.title} (${formatNumberAr(prop.pricing.price)} ر.س).`
-                      );
-                      return (
-                        <div
-                          key={prop.slug}
-                          className="bg-[#081427] border border-gold-primary/35 rounded-2xl p-3 flex flex-col gap-2 min-w-0"
-                        >
-                          <span className="block text-xs font-bold text-gold-light text-center line-clamp-1 font-el-messiri mb-1">
-                            {prop.title}
-                          </span>
-                          <Link
-                            href={`/property/${prop.slug}`}
-                            className="w-full h-11 pf-control text-sm font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1 font-el-messiri whitespace-nowrap"
-                          >
-                            <span>التفاصيل</span>
-                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={openInquiry}
-                            className="w-full h-11 pf-control text-sm font-bold btn-premium-glass rounded-xl flex items-center justify-center gap-1 cursor-pointer font-el-messiri whitespace-nowrap"
-                          >
-                            <Phone className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                            <span>معاينة</span>
-                          </button>
-                          <a
-                            href={waUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full h-11 pf-control text-sm font-bold bg-[#137347] hover:bg-[#0F5D39] text-white rounded-xl flex items-center justify-center gap-1 transition-colors font-el-messiri whitespace-nowrap"
-                          >
-                            <WhatsAppIcon className="w-3.5 h-3.5" />
-                            <span>واتساب</span>
-                          </a>
-                        </div>
-                      );
-                    }
-
-                    const proj = selectedProjects[slotIdx];
-                    if (!proj) return null;
-                    const waUrl = buildWhatsAppUrl(
-                      `السلام عليكم، قارنت عبر الموقع وأرغب في الاستفسار عن مشروع: ${proj.name}.`
-                    );
+                <div
+                  ref={registerMobileTrack('ctas')}
+                  onScroll={handleMobileTrackScroll}
+                  className="flex items-stretch gap-2 overflow-x-auto scrollbar-none"
+                >
+                  {showcaseItems.map((item, idx) => {
+                    const waText =
+                      item.type === 'properties'
+                        ? `السلام عليكم، قارنت عبر الموقع وأرغب في الاستفسار عن: ${item.title} (${formatNumberAr(item.price)} ر.س).`
+                        : `السلام عليكم، قارنت عبر الموقع وأرغب في الاستفسار عن مشروع: ${item.title}.`;
+                    const waUrl = buildWhatsAppUrl(waText);
                     return (
                       <div
-                        key={proj.slug}
-                        className="bg-[#081427] border border-gold-primary/35 rounded-2xl p-3 flex flex-col gap-2 min-w-0"
+                        key={`cta-${item.slug}`}
+                        className={`${mobileColWidthClass} shrink-0 bg-[#081427] border border-gold-primary/35 rounded-2xl p-3 flex flex-col gap-2 min-w-0`}
                       >
                         <span className="block text-xs font-bold text-gold-light text-center line-clamp-1 font-el-messiri mb-1">
-                          {proj.name}
+                          #{idx + 1} {item.title}
                         </span>
                         <Link
-                          href={`/projects/${proj.slug}`}
+                          href={item.href}
                           className="w-full h-11 pf-control text-sm font-bold btn-premium-gold rounded-xl flex items-center justify-center gap-1 font-el-messiri whitespace-nowrap"
                         >
-                          <span>المشروع</span>
+                          <span>{item.ctaLabel}</span>
                           <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         </Link>
                         <button
@@ -1923,6 +1825,7 @@ export default function CompareClient({
                   })}
                 </div>
               </section>
+              </div>
             </div>
           </>
         )}

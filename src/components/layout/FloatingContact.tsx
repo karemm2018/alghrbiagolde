@@ -2,12 +2,18 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { Phone } from 'lucide-react';
 import { CONTACT_INFO, buildWhatsAppUrl } from '@/lib/contact';
 
 export default function FloatingContact() {
+  const pathname = usePathname();
+  const isComparePage = pathname === '/compare';
   const whatsappUrl = buildWhatsAppUrl('السلام عليكم، أرشدني للفرص العقارية المتاحة؟');
   const phoneUrl = CONTACT_INFO.unifiedTelHref;
+  // On /compare mobile (<1024px), horizontal comparison cards & spec rows span edge-to-edge
+  // and each column already has dedicated Call & WhatsApp CTAs, so keep floating medallions desktop-only there.
+  const visibilityClass = isComparePage ? 'hidden lg:flex' : 'flex';
 
   return (
     <>
@@ -15,7 +21,7 @@ export default function FloatingContact() {
       <a
         href={phoneUrl}
         data-pf-ignore
-        className="fixed bottom-[5.75rem] start-4 sm:bottom-[6rem] sm:start-6 lg:bottom-11 lg:start-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl floating-concierge-btn flex items-center justify-center group select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
+        className={`fixed bottom-[5.75rem] start-4 sm:bottom-[6rem] sm:start-6 lg:bottom-11 lg:start-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl floating-concierge-btn ${visibilityClass} items-center justify-center group select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light`}
         title="اتصال هاتفي مباشر"
         aria-label="اتصال هاتفي مباشر"
       >
@@ -36,7 +42,7 @@ export default function FloatingContact() {
         target="_blank"
         rel="noopener noreferrer"
         data-pf-ignore
-        className="fixed bottom-[5.75rem] end-4 sm:bottom-[6rem] sm:end-6 lg:bottom-11 lg:end-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl floating-concierge-btn flex items-center justify-center group select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
+        className={`fixed bottom-[5.75rem] end-4 sm:bottom-[6rem] sm:end-6 lg:bottom-11 lg:end-6 z-45 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl floating-concierge-btn ${visibilityClass} items-center justify-center group select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light`}
         title="محادثة واتساب فورية"
         aria-label="محادثة واتساب فورية"
       >
