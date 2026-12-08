@@ -243,12 +243,25 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
             <span>{project.location.city} • {project.location.district}</span>
           </div>
 
-          <Link href={`/projects/${project.slug}`} className="flex items-center gap-2 mb-2">
-            <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-            <h3 className="text-base font-bold text-white leading-tight font-el-messiri group-hover:text-gold-primary transition-colors">
-              {project.name}
-            </h3>
-          </Link>
+          <div className="flex items-center justify-between gap-2 mb-2 min-w-0">
+            <Link href={`/projects/${project.slug}`} className="flex items-center gap-2 group/title min-w-0 flex-1">
+              <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
+              <h3 className="text-base font-bold text-white leading-tight font-el-messiri group-hover:text-gold-primary transition-colors line-clamp-1">
+                {project.name}
+              </h3>
+            </Link>
+            <a
+              href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
+              target={project.brochureUrl ? "_blank" : undefined}
+              rel={project.brochureUrl ? "noopener noreferrer" : undefined}
+              download={!project.brochureUrl}
+              title="تحميل البروفايل PDF"
+              aria-label={`تحميل بروفايل ${project.name} PDF`}
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/15 hover:border-gold-primary/40 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
+            >
+              <Download className="w-4 h-4" />
+            </a>
+          </div>
 
           <p className="pf-type-caption text-text-secondary leading-relaxed mb-4 line-clamp-2 text-start">
             {project.tagline || project.description}
@@ -286,21 +299,11 @@ const ProjectCard = ({ project, openInquiry }: { project: Project; openInquiry: 
                   thumbnail: project.media.hero || '/projects/amal-stars-showcase.webp',
                   subtitle: project.location.district,
                 }}
-                className="w-9 h-9 rounded-full"
+                className="rounded-xl"
               />
-              <a
-                href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
-                target={project.brochureUrl ? "_blank" : undefined}
-                rel={project.brochureUrl ? "noopener noreferrer" : undefined}
-                download={!project.brochureUrl}
-                title="تحميل البروفايل PDF"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/10 hover:border-gold-primary/40 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
-              >
-                <Download className="w-4 h-4" />
-              </a>
               <Link
                 href={`/projects/${project.slug}`}
-                className="py-2 px-6 min-w-[5.75rem] h-9 text-sm font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md inline-flex items-center justify-center whitespace-nowrap"
+                className="py-2 px-5 min-w-[5.75rem] h-10 text-sm font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md inline-flex items-center justify-center whitespace-nowrap"
               >
                 تفاصيل
               </Link>

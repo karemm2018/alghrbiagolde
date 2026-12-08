@@ -159,12 +159,25 @@ function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; pr
       </div>
 
       <div className="p-4 sm:p-6 flex flex-col flex-1 text-start">
-        <Link href={`/projects/${project.slug}`} className="flex items-center gap-2 mb-2 group/title">
-          <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
-          <h4 className="text-base font-bold text-text-primary line-clamp-1 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
-            {project.name}
-          </h4>
-        </Link>
+        <div className="flex items-center justify-between gap-2 mb-2 min-w-0">
+          <Link href={`/projects/${project.slug}`} className="flex items-center gap-2 group/title min-w-0 flex-1">
+            <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
+            <h4 className="text-base font-bold text-text-primary line-clamp-1 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
+              {project.name}
+            </h4>
+          </Link>
+          <a
+            href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
+            target={project.brochureUrl ? "_blank" : undefined}
+            rel={project.brochureUrl ? "noopener noreferrer" : undefined}
+            download={!project.brochureUrl}
+            title="تحميل البروفايل PDF"
+            aria-label={`تحميل بروفايل ${project.name} PDF`}
+            className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/15 hover:border-gold-primary/50 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
+          >
+            <Download className="w-4 h-4" />
+          </a>
+        </div>
 
         <div className="flex items-center gap-2 text-base text-text-muted mb-3 font-el-messiri">
           <MapPin className="w-3.5 h-3.5 text-gold-primary shrink-0" />
@@ -182,10 +195,10 @@ function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; pr
           </span>
         </div>
 
-        <div className="mt-auto pt-2 border-t border-white/5 flex items-center justify-between gap-2">
-          <div>
-            <p className="text-xs text-text-muted font-el-messiri">يبدأ من</p>
-            <p className="text-xs sm:text-sm font-bold text-gold-primary font-el-messiri tabular-nums">
+        <div className="mt-auto pt-2 border-t border-white/5 flex items-center justify-between gap-2 min-w-0">
+          <div className="min-w-0">
+            <p className="text-xs text-text-muted font-el-messiri whitespace-nowrap">يبدأ من</p>
+            <p className="text-xs sm:text-sm font-bold text-gold-primary font-el-messiri tabular-nums whitespace-nowrap">
               <PriceDisplay amount={project.priceRange.min} />
             </p>
           </div>
@@ -200,22 +213,11 @@ function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; pr
                 thumbnail: project.media.hero || '/projects/amal-stars-showcase.webp',
                 subtitle: project.location.district,
               }}
-              className="w-9 h-9 rounded-full"
+              className="rounded-xl"
             />
-            <a
-              href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
-              target={project.brochureUrl ? "_blank" : undefined}
-              rel={project.brochureUrl ? "noopener noreferrer" : undefined}
-              download={!project.brochureUrl}
-              title="تحميل البروفايل PDF"
-              aria-label="تحميل البروفايل PDF"
-              className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/10 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
-            >
-              <Download className="w-4 h-4" />
-            </a>
             <Link
               href={`/projects/${project.slug}`}
-              className="py-2 px-6 min-w-[6.25rem] h-9 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri text-center whitespace-nowrap"
+              className="py-2 px-5 min-w-[5.75rem] h-10 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri text-center whitespace-nowrap"
             >
               <span>استعرض</span>
               <ArrowLeft className="w-3.5 h-3.5" />
