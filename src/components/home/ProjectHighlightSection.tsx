@@ -99,35 +99,38 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2 w-full">
+          <div className="flex flex-col min-[720px]:flex-row min-[720px]:items-center gap-3 pt-2 w-full">
             <a
               href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
               target={project.brochureUrl ? "_blank" : undefined}
               rel={project.brochureUrl ? "noopener noreferrer" : undefined}
               download={!project.brochureUrl}
-              className="flex-1 min-w-[9rem] py-2 px-4 h-10 text-sm font-bold btn-premium-gold flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full"
+              className="w-full min-[720px]:w-auto min-[720px]:flex-1 h-11 pf-control text-sm font-bold btn-premium-gold flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>تحميل البروفايل (PDF)</span>
             </a>
-            <Link
-              href={`/projects/${project.slug}`}
-              className="flex-1 min-w-[9rem] py-2 px-4 h-10 text-sm font-bold btn-premium-glass flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full"
-            >
-              <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>استعرض المشروع</span>
-            </Link>
-            <CompareToggleButton
-              type="projects"
-              variant="icon"
-              item={{
-                slug: project.slug,
-                title: project.name,
-                thumbnail: project.media.hero || '/projects/amal-stars-showcase.webp',
-                subtitle: project.location.district,
-              }}
-              className="rounded-full"
-            />
+
+            <div className="flex items-center gap-3 w-full min-[720px]:w-auto min-[720px]:flex-1">
+              <Link
+                href={`/projects/${project.slug}`}
+                className="flex-1 h-11 pf-control text-sm font-bold btn-premium-glass flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full whitespace-nowrap"
+              >
+                <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>استعرض المشروع</span>
+              </Link>
+              <CompareToggleButton
+                type="projects"
+                variant="icon"
+                item={{
+                  slug: project.slug,
+                  title: project.name,
+                  thumbnail: project.media.hero || '/projects/amal-stars-showcase.webp',
+                  subtitle: project.location.district,
+                }}
+                className="rounded-full shrink-0"
+              />
+            </div>
           </div>
         </div>
       </div>

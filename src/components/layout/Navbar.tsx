@@ -42,14 +42,14 @@ export default function Navbar() {
           <Link
             href="/"
             aria-label="الغربية الذهبية - الرئيسية"
-            className="relative w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 xl:w-12 xl:h-12 flex items-center justify-center transition-transform duration-300 group-hover/logo:scale-105 shrink-0 drop-shadow-[0_2px_8px_rgba(6,13,26,0.6)] cursor-pointer"
+            className="relative w-12 h-11 sm:w-14 sm:h-11 lg:w-14 lg:h-11 xl:w-16 xl:h-12 flex items-center justify-center transition-transform duration-300 group-hover/logo:scale-105 shrink-0 drop-shadow-[0_2px_8px_rgba(6,13,26,0.6)] cursor-pointer"
           >
             <Image
               src="/logo-new.webp"
               alt="الغربية الذهبية"
-              width={48}
-              height={48}
-              className="object-contain w-full h-full"
+              width={64}
+              height={44}
+              className="object-contain w-full h-full scale-[1.14]"
               priority
             />
           </Link>
@@ -96,30 +96,34 @@ export default function Navbar() {
         </nav>
 
         {/* CTA Button & Mobile Trigger (Left side in RTL) */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1 lg:gap-2 shrink-0">
           <button
             type="button"
-            className="site-header-cta h-11 pf-control text-sm font-semibold btn-premium-gold shrink-0 font-el-messiri whitespace-nowrap shadow-[0_6px_16px_rgba(201,169,110,0.32),inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-1.5px_2px_rgba(122,94,42,0.35)]"
+            className="site-header-cta h-11 p-0 bg-transparent border-0 items-center justify-center shrink-0 cursor-pointer group/cta"
             onClick={openInquiry}
           >
-            <span>احجز جولتك <span className="site-header-cta-extra">الخاصة</span></span>
+            <span className="h-9 lg:h-10 px-3 lg:px-4 text-sm font-semibold btn-premium-gold inline-flex items-center justify-center font-el-messiri whitespace-nowrap shadow-[0_6px_16px_rgba(201,169,110,0.32),inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-1.5px_2px_rgba(122,94,42,0.35)]">
+              <span>احجز جولتك <span className="site-header-cta-extra">الخاصة</span></span>
+            </span>
           </button>
 
-          {/* Mobile Menu Toggle Button (Hidden on desktop >= 1024px) */}
+          {/* Mobile Menu Toggle Button (Hidden on desktop >= 1024px; 44px tap target wrapping sleek 36px visual circle matching logo height) */}
           <button
             type="button"
             onClick={() => setShowMobileMenu(!showMobileMenu)}
-            className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center bg-white/[0.12] border border-white/25 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(0,0,0,0.3)] hover:bg-white/[0.20] hover:border-gold-primary/60 hover:text-gold-light transition-all duration-300 cursor-pointer shrink-0"
+            className="lg:hidden w-11 h-11 p-0 bg-transparent border-0 flex items-center justify-center cursor-pointer shrink-0 group/menu"
             title="القائمة"
             aria-label="القائمة"
           >
-            {showMobileMenu ? (
-              <X className="w-4 h-4 text-gold-light" />
-            ) : (
-              <svg className="w-4 h-4 text-gold-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+            <span className="w-9 h-9 rounded-full flex items-center justify-center bg-white/[0.12] border border-white/25 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(0,0,0,0.3)] group-hover/menu:bg-white/[0.20] group-hover/menu:border-gold-primary/60 group-hover/menu:text-gold-light transition-all duration-300">
+              {showMobileMenu ? (
+                <X className="w-4 h-4 text-gold-light" />
+              ) : (
+                <svg className="w-4 h-4 text-gold-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
+            </span>
           </button>
         </div>
       </div>
