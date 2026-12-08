@@ -11,6 +11,7 @@ import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
 import { useSectionPreload } from '@/hooks/useSectionPreload';
 import CompareToggleButton from '@/components/compare/CompareToggleButton';
+import InteractiveMarqueeCarousel from '@/components/ui/InteractiveMarqueeCarousel';
 
 const CITY_OPTIONS = [
   { value: 'all', label: 'كل المدن' },
@@ -168,7 +169,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
         </div>
 
         {/* Right side: Content */}
-        <div className="order-2 lg:order-1 lg:col-span-6 p-6 flex flex-col justify-between text-start">
+        <div className="order-2 lg:order-1 lg:col-span-6 p-4 sm:p-6 flex flex-col justify-between text-start">
           <div>
             <div className="flex items-center gap-2 mb-2 text-xs font-semibold text-text-muted font-el-messiri">
               <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
@@ -230,11 +231,30 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
             </div>
           </div>
 
-          {/* Price & Action Button (Single row on standard viewports, wraps cleanly on ultra-narrow / 200% zoom) */}
-          <div className="pt-4 sm:pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 sm:gap-4 min-w-0">
-            <div className="min-w-0">
+          {/* Price & Action Buttons */}
+          <div className="pt-4 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 sm:gap-4 min-w-0">
+            {/* Mobile (<640px): Clean 2-Row Key-Value Pricing (Row 1: السعر الإجمالي <-> السعر، Row 2: القسط الشهري <-> القسط) */}
+            <div className="w-full sm:hidden rounded-xl bg-white/[0.02] border border-white/10 px-4 py-3 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-text-muted font-el-messiri">السعر الإجمالي</span>
+                <span className="pf-type-lead font-bold text-gold-primary font-el-messiri tabular-nums whitespace-nowrap">
+                  <PriceDisplay amount={property.pricing.price} />
+                </span>
+              </div>
+              {property.pricing.monthlyInstallment && (
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                  <span className="text-xs font-semibold text-text-muted font-el-messiri">القسط الشهري</span>
+                  <strong className="text-sm font-bold text-white font-el-messiri tabular-nums whitespace-nowrap">
+                    <PriceDisplay amount={property.pricing.monthlyInstallment} />
+                  </strong>
+                </div>
+              )}
+            </div>
+
+            {/* Tablet/Desktop (>=640px): Compact Pricing Column */}
+            <div className="hidden sm:block min-w-0">
               <p className="text-xs text-text-muted uppercase mb-1 font-el-messiri">السعر الإجمالي</p>
-              <p className="pf-type-lead font-bold text-gold-primary font-el-messiri whitespace-nowrap">
+              <p className="pf-type-lead font-bold text-gold-primary font-el-messiri whitespace-nowrap tabular-nums">
                 <PriceDisplay amount={property.pricing.price} />
               </p>
               {property.pricing.monthlyInstallment && (
@@ -244,7 +264,8 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
               )}
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            {/* Equal-Height Action Buttons: 40% Compare / 60% Details on Mobile, Inline Pill Pair on Desktop */}
+            <div className="grid grid-cols-[2fr_3fr] sm:flex sm:items-center gap-2 w-full sm:w-auto shrink-0">
               <CompareToggleButton
                 type="properties"
                 variant="pill"
@@ -254,12 +275,15 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
                   thumbnail: property.media.thumbnail || getPropertyImage(property.type),
                   subtitle: property.location.district,
                 }}
+                className="w-full sm:w-auto h-11"
               />
               <Link
                 href={`/property/${property.slug}`}
-                className="py-2 px-6 sm:px-8 h-9 sm:h-10 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 group/btn cursor-pointer font-el-messiri shrink-0 whitespace-nowrap rounded-full shadow-md"
+                className="w-full sm:w-auto h-11 pf-control text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 group/btn cursor-pointer font-el-messiri shrink-0 whitespace-nowrap rounded-full shadow-md"
               >
-                <span>عرض كامل التفاصيل</span>
+                <span>
+                  عرض <span className="hidden min-[360px]:inline">كامل </span>التفاصيل
+                </span>
                 <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover/btn:-translate-x-1 shrink-0" />
               </Link>
             </div>
@@ -398,13 +422,13 @@ export default function PropertyListingsSection({
     return properties.filter(p => p.id !== featuredProperty.id);
   }, [properties, featuredProperty]);
 
-  const getMarqueeItems = (items: Property[]) => {
+  const getMarqueeSequence = (items: Property[]) => {
     if (items.length === 0) return [];
     let repeated = [...items];
-    while (repeated.length < 16) {
+    while (repeated.length < 12) {
       repeated = [...repeated, ...items];
     }
-    return [...repeated, ...repeated];
+    return repeated;
   };
 
   return (
@@ -651,15 +675,16 @@ export default function PropertyListingsSection({
                   </motion.div>
                 )}
                 {carouselProperties.length > 0 && (
-                  <div data-pf-carousel className="w-full relative overflow-hidden py-4 select-none" dir="ltr" aria-label="المزيد من الوحدات العقارية">
-                    <div className="flex flex-row flex-nowrap gap-4 sm:gap-6 w-max animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused] cursor-pointer">
-                      {getMarqueeItems(carouselProperties).map((property, idx) => (
-                        <div key={`${property.id}-marquee-${idx}`} dir="rtl">
+                  <InteractiveMarqueeCarousel
+                    ariaLabel="المزيد من الوحدات العقارية"
+                    renderSequence={(copyKey) =>
+                      getMarqueeSequence(carouselProperties).map((property, idx) => (
+                        <div key={`${property.id}-marquee-${copyKey}-${idx}`} dir="rtl">
                           <SimplifiedPropertyCard property={property} preloadMedia={preloadMedia} />
                         </div>
-                      ))}
-                    </div>
-                  </div>
+                      ))
+                    }
+                  />
                 )}
               </>
             )}

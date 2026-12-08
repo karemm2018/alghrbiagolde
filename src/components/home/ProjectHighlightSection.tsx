@@ -10,6 +10,7 @@ import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
 import { useSectionPreload } from '@/hooks/useSectionPreload';
 import CompareToggleButton from '@/components/compare/CompareToggleButton';
+import InteractiveMarqueeCarousel from '@/components/ui/InteractiveMarqueeCarousel';
 
 function FeaturedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
   return (
@@ -250,13 +251,13 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
     return projects.filter(p => p.id !== featuredProject.id);
   }, [projects, featuredProject]);
 
-  const getProjectMarqueeItems = (items: Project[]) => {
+  const getProjectMarqueeSequence = (items: Project[]) => {
     if (items.length === 0) return [];
     let repeated = [...items];
-    while (repeated.length < 16) {
+    while (repeated.length < 12) {
       repeated = [...repeated, ...items];
     }
-    return [...repeated, ...repeated];
+    return repeated;
   };
 
   useEffect(() => {
@@ -386,15 +387,16 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
           <>
             {featuredProject && <FeaturedProjectCard project={featuredProject} preloadMedia={preloadMedia} />}
             {carouselProjects.length > 0 && (
-              <div data-pf-carousel className="w-full relative overflow-hidden py-4 select-none" dir="ltr">
-                <div className="flex flex-row flex-nowrap gap-4 sm:gap-6 w-max animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused] cursor-pointer">
-                  {getProjectMarqueeItems(carouselProjects).map((project, idx) => (
-                    <div key={`${project.id}-marquee-${idx}`} dir="rtl">
+              <InteractiveMarqueeCarousel
+                ariaLabel="المزيد من المشاريع العقارية"
+                renderSequence={(copyKey) =>
+                  getProjectMarqueeSequence(carouselProjects).map((project, idx) => (
+                    <div key={`${project.id}-marquee-${copyKey}-${idx}`} dir="rtl">
                       <SimplifiedProjectCard project={project} preloadMedia={preloadMedia} />
                     </div>
-                  ))}
-                </div>
-              </div>
+                  ))
+                }
+              />
             )}
           </>
         )}
