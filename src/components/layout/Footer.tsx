@@ -13,11 +13,13 @@ import {
   Layers,
   Info,
   PhoneCall,
-  Instagram,
-  Linkedin,
-  Facebook,
-  Youtube,
 } from 'lucide-react';
+import {
+  InstagramIcon,
+  LinkedinIcon,
+  FacebookIcon,
+  YoutubeIcon,
+} from '@/components/ui/SocialIcons';
 
 const QUICK_LINKS = [
   { href: '/', label: 'الرئيسية', Icon: Home },
@@ -48,7 +50,7 @@ const SOCIAL_LINKS = [
     href: 'https://instagram.com/alghrbiagolden',
     label: 'Instagram',
     external: true,
-    icon: <Instagram className="w-4 h-4" aria-hidden="true" />,
+    icon: <InstagramIcon className="w-4 h-4" />,
   },
   {
     href: 'https://x.com/alghrbiagolden',
@@ -64,19 +66,19 @@ const SOCIAL_LINKS = [
     href: 'https://linkedin.com/company/alghrbiagolden',
     label: 'LinkedIn',
     external: true,
-    icon: <Linkedin className="w-4 h-4" aria-hidden="true" />,
+    icon: <LinkedinIcon className="w-4 h-4" />,
   },
   {
     href: '#',
     label: 'Facebook',
     external: false,
-    icon: <Facebook className="w-4 h-4" aria-hidden="true" />,
+    icon: <FacebookIcon className="w-4 h-4" />,
   },
   {
     href: 'https://youtube.com/@alghrbiagolden',
     label: 'YouTube',
     external: true,
-    icon: <Youtube className="w-4 h-4" aria-hidden="true" />,
+    icon: <YoutubeIcon className="w-4 h-4" />,
   },
 ];
 

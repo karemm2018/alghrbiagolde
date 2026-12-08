@@ -15,15 +15,17 @@ import {
   Clock,
   CheckCircle,
   Send,
-  Instagram,
-  Linkedin,
-  Youtube,
   MessageCircle,
   ArrowUpLeft,
   Navigation,
   User,
   HelpCircle
 } from 'lucide-react';
+import {
+  InstagramIcon,
+  LinkedinIcon,
+  YoutubeIcon,
+} from '@/components/ui/SocialIcons';
 import { useInquiryStore } from '@/store/useInquiryStore';
 import { createSubmission } from '@/app/actions/submissions';
 import CustomSelect from '@/components/ui/CustomSelect';
@@ -749,7 +751,7 @@ export default function ContactPage() {
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
             <div className="w-full">
               <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-deep shadow-inner mb-4 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
-                <Instagram className="w-5 h-5" />
+                <InstagramIcon className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">إنستغرام</h4>
               <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1 text-start"><bdi dir="ltr">@alghrbiagolden</bdi></span>
@@ -778,7 +780,7 @@ export default function ContactPage() {
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
             <div className="w-full">
               <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-deep shadow-inner mb-4 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
-                <Youtube className="w-5 h-5" />
+                <YoutubeIcon className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">يوتيوب</h4>
               <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1 text-start"><bdi dir="ltr">Golden Western</bdi></span>
@@ -807,7 +809,7 @@ export default function ContactPage() {
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
             <div className="w-full">
               <div className="w-11 h-11 rounded-2xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-deep shadow-inner mb-4 transition-all duration-300 group-hover:bg-gold-primary group-hover:text-bg-midnight group-hover:border-gold-primary">
-                <Linkedin className="w-5 h-5" />
+                <LinkedinIcon className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-[#060D1A] pf-type-h3 font-el-messiri transition-colors duration-300 group-hover:text-gold-deep">لينكد إن</h4>
               <span className="text-sm text-gold-deep font-el-messiri font-semibold break-all block mt-1 text-start"><bdi dir="ltr">company/alghrbiagolden</bdi></span>
