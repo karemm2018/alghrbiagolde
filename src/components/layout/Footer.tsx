@@ -82,9 +82,9 @@ export default function Footer() {
 
       <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
         {/* Main 4-Column Architectural Grid (Strict 4 columns on desktop >= 1024px) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 text-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,3.4fr)_minmax(0,1.9fr)_minmax(0,2.1fr)_minmax(0,3.6fr)] gap-8 lg:gap-4 xl:gap-8 pb-12 text-start">
           {/* Column 1: Brand Identity & Official Accreditations */}
-          <div className="lg:col-span-4 flex flex-col space-y-4 min-w-0">
+          <div className="flex flex-col space-y-4 min-w-0">
             <div className="inline-flex items-center gap-3 w-fit group">
               <Link
                 href="/"
@@ -157,7 +157,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2 flex flex-col space-y-4 min-w-0">
+          <div className="flex flex-col space-y-4 min-w-0">
             <h3 className="flex items-center gap-2 text-base font-bold text-white font-el-messiri">
               <span className="w-1.5 h-4 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
               <span>روابط سريعة</span>
@@ -181,7 +181,7 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Featured Projects */}
-          <div className="lg:col-span-3 flex flex-col space-y-4 min-w-0">
+          <div className="flex flex-col space-y-4 min-w-0">
             <h3 className="flex items-center gap-2 text-base font-bold text-white font-el-messiri">
               <span className="w-1.5 h-4 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
               <span>مشاريعنا الفاخرة</span>
@@ -204,22 +204,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Unified Direct Contact (Single source of truth — zero bottom duplication) */}
-          <div className="lg:col-span-3 flex flex-col space-y-4 min-w-0">
+          {/* Column 4: Unified Direct Contact (Single source of truth — uniform right icon alignment) */}
+          <div className="flex flex-col space-y-4 min-w-0">
             <h3 className="flex items-center gap-2 text-base font-bold text-white font-el-messiri">
               <span className="w-1.5 h-4 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
               <span>التواصل المباشر</span>
             </h3>
 
-            <div className="space-y-2 text-base text-slate-200">
+            <div className="space-y-2 text-sm xl:text-base text-slate-200">
               <a
                 href={CONTACT_INFO.unifiedTelHref}
-                className="flex items-center gap-3 h-12 pf-control rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
+                className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span className="font-normal text-white font-el-messiri min-w-0 truncate">
+                <span className="font-normal text-white font-el-messiri whitespace-nowrap">
                   الرقم الموحد:{' '}
                   <bdi dir="ltr" className="font-semibold tabular-nums text-gold-light">
                     {CONTACT_INFO.unifiedNumber}
@@ -229,33 +229,33 @@ export default function Footer() {
 
               <a
                 href={CONTACT_INFO.mobileTelHref}
-                className="flex items-center gap-3 h-12 pf-control rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
+                className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span className="font-normal text-white font-el-messiri tabular-nums truncate" dir="ltr">
+                <span className="font-normal text-white font-el-messiri tabular-nums whitespace-nowrap" dir="ltr">
                   {CONTACT_INFO.mobileNumber}
                 </span>
               </a>
 
-              <div className="flex items-center gap-3 px-4 py-2 rounded-xl bg-[#081427]/90 border border-gold-primary/30 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0">
+              <div className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl bg-[#081427]/90 border border-gold-primary/30 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0">
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span className="text-slate-200 font-el-messiri leading-snug">
+                <span className="text-slate-200 font-el-messiri leading-snug whitespace-nowrap">
                   {SITE_CONFIG.address.full}
                 </span>
               </div>
 
               <a
                 href={CONTACT_INFO.emailHref}
-                className="flex items-center gap-3 h-12 pf-control rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
+                className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span className="text-slate-200 font-el-messiri truncate" dir="ltr">
+                <span className="text-slate-200 font-el-messiri whitespace-nowrap truncate" dir="ltr">
                   {CONTACT_INFO.email}
                 </span>
               </a>

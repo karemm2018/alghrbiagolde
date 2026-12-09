@@ -225,25 +225,16 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
         {/* 2. Title & Declared Filterable Attribute Chips Row (T31) */}
         <section className="border-b border-white/10 pb-6">
-          {renderedHeaderChips.length > 0 && (
-            <div className="flex flex-wrap items-center gap-3 mb-3">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
               {renderedHeaderChips.map(({ id, chip }) => (
                 <span
                   key={id}
-                  className={`px-4 py-1 text-xs font-bold border rounded-full font-el-messiri ${chip.className}`}
+                  className={`inline-flex items-center justify-center h-8 px-4 text-xs font-bold leading-none border rounded-full font-el-messiri whitespace-nowrap ${chip.className}`}
                 >
                   {chip.label}
                 </span>
               ))}
-            </div>
-          )}
-          <h1 className="pf-type-h1 font-bold text-white font-el-messiri">
-            {standaloneHeading}
-          </h1>
-          <div className="flex items-center justify-between gap-4 mt-3">
-            <div className="flex items-center gap-2 text-base text-text-muted min-w-0">
-              <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
-              <span className="leading-snug">{locationLine}</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <CompareToggleButton
@@ -258,6 +249,13 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               />
               <PropertyFavoriteShare title={standaloneHeading} />
             </div>
+          </div>
+          <h1 className="pf-type-h1 font-bold text-white font-el-messiri">
+            {standaloneHeading}
+          </h1>
+          <div className="flex items-center gap-2 mt-3 text-sm sm:text-base text-text-muted min-w-0">
+            <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
+            <span className="leading-snug">{locationLine}</span>
           </div>
         </section>
 

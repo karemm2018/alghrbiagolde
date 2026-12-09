@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 import { Property } from '@/lib/mockData';
-import { formatAreaWithUnit, getUnitTypeLabel } from '@/lib/propertyFormat';
+import { formatAreaWithUnit } from '@/lib/propertyFormat';
 import { Bed, Bath, Ruler, MapPin, ArrowLeft, Building2 } from 'lucide-react';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import CompareToggleButton from '@/components/compare/CompareToggleButton';
@@ -85,10 +85,7 @@ export default function PropertyCard({ property, loadMedia = true }: PropertyCar
             {renderStatusBadge(property.status)}
           </div>
 
-          <div className="flex items-center justify-between gap-2">
-            <span className="px-3 py-1 text-xs font-bold text-white bg-slate-900/85 backdrop-blur-md border border-white/10 rounded-md uppercase">
-              {getUnitTypeLabel(property.type)}
-            </span>
+          <div className="flex items-center justify-end gap-2">
             <div className="pointer-events-auto">
               <CompareToggleButton
                 type="properties"

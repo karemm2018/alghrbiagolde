@@ -37,10 +37,10 @@ const PRIMARY_CONTACT = {
 } as const;
 
 const PRIMARY_ADDRESS = {
-  full: 'جدة، حي السلامة، طريق الأمير سلطان',
+  full: 'جدة، حي السلامة',
   city: 'جدة',
   district: 'حي السلامة',
-  street: 'طريق الأمير سلطان',
+  street: '',
   country: 'المملكة العربية السعودية',
   countryCode: 'SA',
   mapsUrl: 'https://maps.google.com/?q=Al+Ghrbia+Golden+Jeddah',

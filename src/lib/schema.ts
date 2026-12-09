@@ -35,7 +35,7 @@ export function buildOrganizationSchema(): JsonLdNode {
     email: SITE_CONFIG.contact.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.address.street,
+      streetAddress: SITE_CONFIG.address.street || SITE_CONFIG.address.district,
       addressLocality: SITE_CONFIG.address.city,
       addressRegion: SITE_CONFIG.address.district,
       addressCountry: SITE_CONFIG.address.countryCode,

@@ -212,11 +212,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <section className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-6">
           <div>
             {renderedHeaderChips.length > 0 && (
-              <div className="flex flex-wrap items-center gap-3 mb-3">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
                 {renderedHeaderChips.map(({ id, chip }) => (
                   <span
                     key={id}
-                    className={`px-4 py-1 text-xs font-bold border rounded-full font-el-messiri ${chip.className}`}
+                    className={`inline-flex items-center justify-center h-8 px-4 text-xs font-bold leading-none border rounded-full font-el-messiri whitespace-nowrap ${chip.className}`}
                   >
                     {chip.label}
                   </span>

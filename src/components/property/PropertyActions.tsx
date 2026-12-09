@@ -38,7 +38,7 @@ export function PropertyFavoriteShare({ title }: FavoriteShareProps) {
       onClick={handleShare}
       aria-label={copied ? 'تم نسخ رابط العقار' : `مشاركة ${title}`}
       title={copied ? 'تم نسخ الرابط' : 'مشاركة رابط العقار'}
-      className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer shadow-[0_6px_18px_rgba(0,0,0,0.35)] ${
+      className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer shadow-[0_6px_18px_rgba(0,0,0,0.4)] ${
         copied
           ? 'bg-[#137347] border-emerald-400/50 text-white'
           : 'bg-[#081427]/90 border-gold-primary/35 hover:border-gold-primary text-gold-light hover:bg-[#0D1E38]'
