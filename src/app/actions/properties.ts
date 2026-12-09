@@ -3,10 +3,25 @@
 
 import { getSupabaseServerClient } from '../../lib/supabase/server';
 import { getSupabaseAdminClient } from '../../lib/supabase/admin';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { PROPERTIES, PROJECTS } from '../../lib/mockData';
 import { normalizeProperty, normalizeProject } from '../../lib/normalizers';
+import { generateLatinSlug } from '../../lib/slugs';
 import { deleteCloudinaryVideo } from './cloudinary';
+
+function revalidatePublicCatalog(extraPaths: string[] = []) {
+  revalidateTag('catalog', { expire: 0 });
+  revalidateTag('properties', { expire: 0 });
+  revalidateTag('projects', { expire: 0 });
+  revalidatePath('/');
+  revalidatePath('/properties');
+  revalidatePath('/projects');
+  revalidatePath('/compare');
+  revalidatePath('/sitemap.xml');
+  for (const p of extraPaths) {
+    if (p) revalidatePath(p);
+  }
+}
 
 function validateProjectFloorPlans(value: unknown): string[] {
   if (value === undefined) return [];
@@ -57,14 +72,9 @@ export async function getPropertyById(id: string) {
   }
 }
 
-// Generate URL slug from Arabic/English text
-function generateSlug(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^\u0621-\u064A\u0660-\u0669a-zA-Z0-9\s-]/g, '') // Keep Arabic, alphanumeric, spaces, and dashes
-    .trim()
-    .replace(/\s+/g, '-') // Replace spaces with dashes
-    .replace(/-+/g, '-'); // Remove duplicate dashes
+// Generate strict Latin URL slug (^[a-z0-9-]+$) from Arabic/English text (T6)
+function generateSlug(text: string, fallback = 'item', unitType?: string): string {
+  return generateLatinSlug(text, fallback, unitType);
 }
 
 // Quick create a new project
@@ -115,9 +125,8 @@ export async function createProperty(formData: any) {
   try {
     const supabase = (await getSupabaseServerClient()) as any;
     
-    // Generate unique slug
-    let baseSlug = generateSlug(formData.title);
-    if (!baseSlug) baseSlug = 'property';
+    // Generate unique Latin slug (T6)
+    const baseSlug = generateSlug(formData.title, 'property', formData.type);
     const uniqueId = Math.random().toString(36).substring(2, 7);
     const slug = `${baseSlug}-${uniqueId}`;
 
@@ -167,6 +176,7 @@ export async function createProperty(formData: any) {
     if (error) throw error;
     
     revalidatePath('/algharbia-cp/properties');
+    revalidatePublicCatalog(data?.slug ? [`/property/${data.slug}`] : []);
     return { success: true, data };
   } catch (err: any) {
     console.error('Error creating property:', err);
@@ -225,6 +235,7 @@ export async function updateProperty(id: string, formData: any) {
     if (error) throw error;
 
     revalidatePath('/algharbia-cp/properties');
+    revalidatePublicCatalog(data?.slug ? [`/property/${data.slug}`] : []);
     return { success: true, data };
   } catch (err: any) {
     console.error(`Error updating property ${id}:`, err);
@@ -343,6 +354,7 @@ export async function deleteProperty(id: string) {
     }
 
     revalidatePath('/algharbia-cp/properties');
+    revalidatePublicCatalog();
     return { success: true };
   } catch (err: any) {
     console.error(`Error deleting property ${id}:`, err);
@@ -619,6 +631,7 @@ export async function deleteProject(id: string) {
     }
 
     revalidatePath('/algharbia-cp/projects');
+    revalidatePublicCatalog();
     return { success: true };
   } catch (err: any) {
     console.error(`Error deleting project ${id}:`, err);
@@ -626,7 +639,7 @@ export async function deleteProject(id: string) {
   }
 }
 
-// Fetch single property details by slug
+// Fetch single published property details by slug (T4 single publication rule)
 export async function getPropertyBySlug(slug: string) {
   try {
     const decodedSlug = decodeURIComponent(slug);
@@ -635,6 +648,7 @@ export async function getPropertyBySlug(slug: string) {
       .from('properties')
       .select('*, projects(id, name, slug)')
       .eq('slug', decodedSlug)
+      .eq('published', true)
       .maybeSingle();
 
     if (error) throw error;
@@ -645,7 +659,7 @@ export async function getPropertyBySlug(slug: string) {
   }
 }
 
-// Fetch single project details by slug
+// Fetch single published project details by slug (T4 single publication rule)
 export async function getProjectBySlug(slug: string) {
   try {
     const decodedSlug = decodeURIComponent(slug);
@@ -654,6 +668,7 @@ export async function getProjectBySlug(slug: string) {
       .from('projects')
       .select('*')
       .eq('slug', decodedSlug)
+      .eq('published', true)
       .maybeSingle();
 
     if (error) throw error;
@@ -664,18 +679,40 @@ export async function getProjectBySlug(slug: string) {
   }
 }
 
-// Fetch properties belonging to a specific project by project slug
+// Fetch published properties strictly belonging to a specific project by project ID (T4, T22)
+export async function getPropertiesByProjectId(projectId: string) {
+  try {
+    if (!projectId) return [];
+    const supabase = getSupabaseAdminClient() as any;
+    const { data, error } = await supabase
+      .from('properties')
+      .select('*, projects(id, name, slug)')
+      .eq('project_id', projectId)
+      .eq('published', true)
+      .order('featured', { ascending: false })
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    return (data || []).map(normalizeProperty);
+  } catch (err: any) {
+    console.error(`Error fetching properties for project id ${projectId}:`, err);
+    return [];
+  }
+}
+
+// Fetch published properties belonging to a specific project by project slug (T4, T22)
 export async function getPropertiesByProjectSlug(projectSlug: string) {
   try {
     const decodedSlug = decodeURIComponent(projectSlug);
     const supabase = getSupabaseAdminClient() as any;
-    const { data, error } = await supabase
-      .from('properties')
-      .select('*, projects!inner(id, name, slug)')
-      .eq('projects.slug', decodedSlug);
-
-    if (error) throw error;
-    return (data || []).map(normalizeProperty);
+    const { data: proj } = await supabase
+      .from('projects')
+      .select('id')
+      .eq('slug', decodedSlug)
+      .eq('published', true)
+      .maybeSingle();
+    if (!proj?.id) return [];
+    return getPropertiesByProjectId(proj.id);
   } catch (err: any) {
     console.error(`Error fetching properties for project slug ${projectSlug}:`, err);
     return [];
@@ -789,8 +826,7 @@ export async function createProject(formData: any, propertiesToInsert?: any[]) {
 
     revalidatePath('/algharbia-cp/projects');
     revalidatePath('/algharbia-cp/properties');
-    revalidatePath('/projects');
-    revalidatePath('/');
+    revalidatePublicCatalog(project?.slug ? [`/projects/${project.slug}`] : []);
 
     return { success: true, data: project };
   } catch (err: any) {
@@ -882,11 +918,7 @@ export async function updateProject(id: string, formData: any, propertiesToInser
 
     revalidatePath('/algharbia-cp/projects');
     revalidatePath('/algharbia-cp/properties');
-    if (project) {
-      revalidatePath(`/projects/${project.slug}`);
-    }
-    revalidatePath('/projects');
-    revalidatePath('/');
+    revalidatePublicCatalog(project?.slug ? [`/projects/${project.slug}`] : []);
 
     return { success: true, data: project };
   } catch (err: any) {

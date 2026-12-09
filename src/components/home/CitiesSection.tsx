@@ -2,9 +2,8 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { Property } from '@/lib/mockData';
-import { SECTION_VIEWPORT, LUXURY_EASE, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
 
 interface CitiesSectionProps {
   selectedCity: string;
@@ -13,9 +12,6 @@ interface CitiesSectionProps {
 }
 
 export default function CitiesSection({ selectedCity, setSelectedCity, properties }: CitiesSectionProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
-
   const getCityCount = (city: string) => {
     return properties.filter(p => p.location.city === city).length;
   };
@@ -53,44 +49,38 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
   return (
     <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-t border-border-gold/15 pt-20 pb-16" data-pf-full-bleed>
       <section className="w-full px-6 sm:px-8 lg:px-0 lg:pt-8 lg:w-[var(--pf-framed-width)] mx-auto">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={SECTION_VIEWPORT}
-          variants={createStaggerContainer(0.16, 0.06)}
-          className="flex flex-col items-center text-center mb-8 sm:mb-12"
-        >
-          <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-xs sm:text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-4">
+        <ScrollReveal className="flex flex-col items-center text-center mb-8 sm:mb-12">
+          <span className="inline-block py-2 px-4 text-xs sm:text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-4">
             وجهاتنا الرئيسية
-          </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-text-primary mb-3 liquid-gold-heading">
+          </span>
+          <h2 className="pf-type-h2 font-bold text-text-primary mb-3 liquid-gold-heading">
             اختر وجهتك المفضلة
-          </motion.h2>
-          <motion.p variants={fadeUpVariants} className="pf-type-caption text-text-secondary max-w-[24rem] mx-auto">
+          </h2>
+          <p className="pf-type-caption text-text-secondary max-w-[24rem] mx-auto">
             أرقى الأحياء السكنية في جدة والرياض ومكة
-          </motion.p>
-        </motion.div>
+          </p>
+        </ScrollReveal>
 
         {/* Responsive Grid: Single column on small mobile, 3 columns on sm+ */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           {CITIES.map((city) => {
             const isSelected = selectedCity === city.id;
             return (
-              <motion.div
+              <ScrollReveal
                 key={city.id}
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={SECTION_VIEWPORT}
-                transition={{ duration: shouldReduceMotion ? 0.05 : 1.0, delay: shouldReduceMotion ? 0 : city.delay * 1.4, ease: LUXURY_EASE }}
-                className={`group relative h-44 sm:h-56 md:h-72 rounded-2xl overflow-hidden border cursor-pointer transition-all duration-500 ${
- isSelected
- ? 'ring-2 ring-gold-primary/70 border-gold-primary scale-[1.02] shadow-[0_0_20px_rgba(201,169,110,0.3)] z-20'
- : selectedCity !== 'all'
- ? 'opacity-40 scale-95 border-border-gold/10'
- : 'border-border-gold/20 hover:border-gold-primary/50'
- }`}
-                onClick={() => setSelectedCity(isSelected ? 'all' : city.id)}
+                delayMs={Math.round(city.delay * 1400)}
+                className="h-full"
               >
+                <div
+                  className={`group relative h-44 sm:h-56 md:h-72 rounded-2xl overflow-hidden border cursor-pointer transition-all duration-500 ${
+                    isSelected
+                      ? 'ring-2 ring-gold-primary/70 border-gold-primary scale-[1.02] shadow-[0_0_20px_rgba(201,169,110,0.3)] z-20'
+                      : selectedCity !== 'all'
+                        ? 'opacity-40 scale-95 border-border-gold/10'
+                        : 'border-border-gold/20 hover:border-gold-primary/50'
+                  }`}
+                  onClick={() => setSelectedCity(isSelected ? 'all' : city.id)}
+                >
                 {/* Selection Indicator Badge */}
                 {isSelected && (
                   <span className="absolute top-3 end-3 z-30 bg-gold-primary text-bg-midnight p-2 rounded-full shadow-lg border border-gold-light/20 flex items-center justify-center">
@@ -122,7 +112,8 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
                     <span className="text-gold-pale font-bold">{city.count}</span> عقار متاح
                   </p>
                 </div>
-              </motion.div>
+                </div>
+              </ScrollReveal>
             );
           })}
         </div>

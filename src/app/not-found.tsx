@@ -3,7 +3,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Home, ArrowLeft } from 'lucide-react';
+import { NavHomeIcon } from '@/components/ui/NavIcons';
 
 export default function NotFound() {
   return (
@@ -28,7 +28,7 @@ export default function NotFound() {
             href="/"
             className="py-3 px-8 text-sm btn-premium-gold flex items-center gap-2 rounded-full cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-lg shadow-gold-primary/10"
           >
-            <Home className="w-4 h-4" />
+            <NavHomeIcon className="w-4 h-4" />
             <span>العودة للرئيسية</span>
           </Link>
         </div>

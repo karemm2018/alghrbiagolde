@@ -1,8 +1,22 @@
 // src/app/actions/submissions.ts
 'use server';
 
+import { z } from 'zod';
 import { getSupabaseServerClient } from '../../lib/supabase/server';
 import { revalidatePath } from 'next/cache';
+
+const createSubmissionSchema = z.object({
+  name: z.string().trim().min(2, 'الرجاء إدخال الاسم'),
+  phone: z.string().trim().min(8, 'رقم الجوال يجب أن يكون 8 أرقام على الأقل'),
+  email: z.string().trim().email('البريد الإلكتروني غير صحيح').optional().or(z.literal('')),
+  subject: z.string().trim().max(240).optional(),
+  message: z.string().trim().max(4000).optional(),
+  type: z.enum(['contact', 'inquiry', 'property_inquiry']),
+  resident_type: z.string().trim().max(60).optional(),
+  notes: z.string().trim().max(4000).optional(),
+  property_id: z.string().uuid().optional().or(z.literal('')),
+  project_id: z.string().uuid().optional().or(z.literal('')),
+});
 
 export interface Submission {
   id: string;
@@ -56,23 +70,32 @@ export async function getSubmissionsList(): Promise<Submission[]> {
   }
 }
 
-// Create a new submission from the frontend forms
+// Create a new submission from the frontend forms (validated server-side with Zod, T26)
 export async function createSubmission(payload: Omit<Submission, 'id' | 'created_at' | 'status' | 'email'> & { email?: string }): Promise<{ success: boolean; data?: any; error?: string }> {
   try {
+    const parsed = createSubmissionSchema.safeParse(payload);
+    if (!parsed.success) {
+      return {
+        success: false,
+        error: parsed.error.issues[0]?.message || 'الرجاء التأكد من صحة البيانات المدخلة',
+      };
+    }
+
+    const valid = parsed.data;
     const supabase = (await getSupabaseServerClient()) as any;
     const { error } = await supabase
       .from('submissions')
       .insert([
         {
-          type: payload.type,
-          resident_type: payload.resident_type,
-          name: payload.name,
-          phone: payload.phone,
-          email: payload.email || null,
-          subject: payload.subject || null,
-          message: payload.message || null,
-          property_id: payload.property_id || null,
-          project_id: payload.project_id || null,
+          type: valid.type,
+          resident_type: valid.resident_type || 'citizen',
+          name: valid.name,
+          phone: valid.phone,
+          email: valid.email || null,
+          subject: valid.subject || null,
+          message: valid.message || null,
+          property_id: valid.property_id || null,
+          project_id: valid.project_id || null,
           status: 'new'
         }
       ]);

@@ -1,11 +1,13 @@
 // src/app/algharbia-cp/settings/page.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import AdminBreadcrumb from '../../../components/admin/layout/AdminBreadcrumb';
 import { uploadFile, deleteFile } from '../../../lib/supabase/storage';
 import { compressImageToWebP } from '../../../lib/image';
+import { getSiteSettingsAdmin, saveSiteSettingsAdmin } from '@/app/actions/settings';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 import { toast } from 'sonner';
 import {
   Image as ImageIcon,
@@ -37,19 +39,47 @@ export default function SettingsPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
-  // Mock form states
+  // Persisted site_settings states loaded from Supabase
   const [heroTitle, setHeroTitle] = useState('نعتمد أحدث التقنيات');
   const [heroSubtitle, setHeroSubtitle] = useState('لنربطكم بأفضل الفرص السكنية والاستثمارية');
   const [statProjects, setStatProjects] = useState('75');
   const [statUnits, setStatUnits] = useState('850');
   const [statClients, setStatClients] = useState('1200');
   const [statYears, setStatYears] = useState('14');
-  const [unifiedNumber, setUnifiedNumber] = useState('920016581');
-  const [mobileNumber, setMobileNumber] = useState('+966554498018');
-  const [companyEmail, setCompanyEmail] = useState('info@alghrbiagolde.com');
-  const [address, setAddress] = useState('جدة، حي الصفا، شارع الأمير سلطان');
-  const [seoTitle, setSeoTitle] = useState('شركة الغربية الذهبية | عقارات فاخرة بالسعودية');
-  const [seoDescription, setSeoDescription] = useState('حرفية تشييد وتميّز عقاري — نعتمد أحدث التقنيات لربط عملائنا بأفضل الفرص السكنية والاستثمارية');
+  const [unifiedNumber, setUnifiedNumber] = useState<string>(SITE_CONFIG.contact.unifiedNumber);
+  const [mobileNumber, setMobileNumber] = useState<string>(SITE_CONFIG.contact.mobileNumber);
+  const [companyEmail, setCompanyEmail] = useState<string>(SITE_CONFIG.contact.email);
+  const [address, setAddress] = useState<string>(SITE_CONFIG.address.full);
+  const [seoTitle, setSeoTitle] = useState('');
+  const [seoDescription, setSeoDescription] = useState('');
+  const [seoOgImage, setSeoOgImage] = useState('');
+
+  useEffect(() => {
+    getSiteSettingsAdmin().then((map) => {
+      if (typeof map.hero_title?.ar === 'string') setHeroTitle(map.hero_title.ar);
+      if (typeof map.hero_subtitle?.ar === 'string') setHeroSubtitle(map.hero_subtitle.ar);
+      if (Array.isArray(map.hero_images?.images) && map.hero_images.images.length > 0) {
+        setSliderImages(map.hero_images.images as string[]);
+      }
+      if (map.stats) {
+        if (map.stats.projects !== undefined) setStatProjects(String(map.stats.projects));
+        if (map.stats.units !== undefined) setStatUnits(String(map.stats.units));
+        if (map.stats.clients !== undefined) setStatClients(String(map.stats.clients));
+        if (map.stats.years !== undefined) setStatYears(String(map.stats.years));
+      }
+      if (map.contact_info) {
+        if (typeof map.contact_info.unified_number === 'string') setUnifiedNumber(map.contact_info.unified_number);
+        if (typeof map.contact_info.mobile === 'string') setMobileNumber(map.contact_info.mobile);
+        if (typeof map.contact_info.email === 'string') setCompanyEmail(map.contact_info.email);
+        if (typeof map.contact_info.address === 'string') setAddress(map.contact_info.address);
+      }
+      if (map.seo_home) {
+        if (typeof map.seo_home.title === 'string') setSeoTitle(map.seo_home.title);
+        if (typeof map.seo_home.description === 'string') setSeoDescription(map.seo_home.description);
+        if (typeof map.seo_home.ogImage === 'string') setSeoOgImage(map.seo_home.ogImage);
+      }
+    });
+  }, []);
 
   // Slider Images State & Logic
   const [sliderImages, setSliderImages] = useState<string[]>([
@@ -109,13 +139,41 @@ export default function SettingsPage() {
     }
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     setSaving(true);
-    setTimeout(() => {
+    try {
+      const res = await saveSiteSettingsAdmin({
+        heroTitle,
+        heroSubtitle,
+        sliderImages,
+        stats: {
+          projects: Number(statProjects) || 0,
+          units: Number(statUnits) || 0,
+          clients: Number(statClients) || 0,
+          years: Number(statYears) || 0,
+        },
+        contactInfo: {
+          unified_number: unifiedNumber,
+          mobile: mobileNumber,
+          email: companyEmail,
+          address,
+        },
+        seoHome: {
+          title: seoTitle,
+          description: seoDescription,
+          ogImage: seoOgImage,
+        },
+      });
+      if (res.success) {
+        setSaved(true);
+        toast.success('تم حفظ إعدادات الموقع والـ SEO بنجاح');
+        setTimeout(() => setSaved(false), 2000);
+      } else {
+        toast.error(res.error || 'فشل حفظ الإعدادات');
+      }
+    } finally {
       setSaving(false);
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2000);
-    }, 1000);
+    }
   };
 
   return (

@@ -3,7 +3,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 interface Option {
   value: string;
@@ -92,50 +91,42 @@ export default function CustomSelect({
       </button>
 
       {/* Dropdown Panel */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute z-50 w-full top-full mt-2 left-0"
+      {isOpen && (
+        <div className="absolute z-50 w-full top-full mt-2 left-0 transition-all duration-200">
+          <ul
+            ref={listRef}
+            role="listbox"
+            aria-label={title}
+            aria-activedescendant={`${id}-opt-${value}`}
+            className="w-full bg-bg-midnight/95 backdrop-blur-2xl border border-border-gold/30 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] max-h-60 overflow-y-auto py-2 focus:outline-none"
           >
-            <ul
-              ref={listRef}
-              role="listbox"
-              aria-label={title}
-              aria-activedescendant={`${id}-opt-${value}`}
-              className="w-full bg-bg-midnight/95 backdrop-blur-2xl border border-border-gold/30 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] max-h-60 overflow-y-auto py-2 focus:outline-none"
-            >
-              {options.map((opt) => {
-                const isSelected = opt.value === value;
-                return (
-                  <li
-                    key={opt.value}
-                    id={`${id}-opt-${opt.value}`}
-                    role="option"
-                    onClick={() => {
-                      onChange(opt.value);
-                      setIsOpen(false);
-                    }}
-                    className={`flex items-center justify-between px-4 py-3 text-sm cursor-pointer transition-colors duration-200 ${
- isSelected 
- ? 'bg-gold-primary/20 text-gold-light font-bold' 
- : 'text-text-secondary hover:bg-white/5 hover:text-white'
- }`}
-                  >
-                    <span className="truncate">{opt.label}</span>
-                    {isSelected && (
-                      <Check className="w-3.5 h-3.5 text-gold-primary shrink-0 ms-2" />
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {options.map((opt) => {
+              const isSelected = opt.value === value;
+              return (
+                <li
+                  key={opt.value}
+                  id={`${id}-opt-${opt.value}`}
+                  role="option"
+                  onClick={() => {
+                    onChange(opt.value);
+                    setIsOpen(false);
+                  }}
+                  className={`flex items-center justify-between px-4 py-3 text-sm cursor-pointer transition-colors duration-200 ${
+                    isSelected
+                      ? 'bg-gold-primary/20 text-gold-light font-bold'
+                      : 'text-text-secondary hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  <span className="truncate">{opt.label}</span>
+                  {isSelected && (
+                    <Check className="w-3.5 h-3.5 text-gold-primary shrink-0 ms-2" />
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

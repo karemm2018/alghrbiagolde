@@ -1,40 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Search, MapPin, Building, Layers, DollarSign, X } from 'lucide-react';
-import CustomSelect from '@/components/ui/CustomSelect';
+import React, { useState, lazy, Suspense } from 'react';
+import { NavSearchIcon, NavCloseIcon } from '@/components/ui/NavIcons';
 
-const CITY_OPTIONS = [
-  { value: 'all', label: 'كل المدن' },
-  { value: 'جدة', label: 'جدة' },
-  { value: 'الرياض', label: 'الرياض' },
-  { value: 'مكه', label: 'مكة المكرمة' }
-];
-
-const TYPE_OPTIONS = [
-  { value: 'all', label: 'كل الفئات' },
-  { value: 'flat', label: 'شقة سكنية' },
-  { value: 'villa', label: 'فيلا مستقلة' },
-  { value: 'roof', label: 'ملحق روف / بنتهاوس' },
-  { value: 'investment', label: 'فرص استثمارية' }
-];
-
-const ROOMS_OPTIONS = [
-  { value: 'all', label: 'أي عدد' },
-  { value: '4', label: '4 غرف' },
-  { value: '5', label: '5 غرف' },
-  { value: '6', label: '6 غرف' }
-];
-
-const PRICE_OPTIONS = [
-  { value: 'all', label: 'أي سعر' },
-  { value: '600000', label: 'حتى 600,000 ر.س' },
-  { value: '800000', label: 'حتى 800,000 ر.س' },
-  { value: '1000000', label: 'حتى 1,000,000 ر.س' },
-  { value: '2000000', label: 'حتى 2,000,000 ر.س' },
-  { value: '20000000', label: 'حتى 20,000,000 ر.س' }
-];
+const SearchBarFiltersPanel = lazy(() => import('@/components/home/SearchBarFiltersPanel'));
 
 interface SearchBarSectionProps {
   searchQuery: string;
@@ -64,17 +33,15 @@ export default function SearchBarSection({
   handleSearch,
 }: SearchBarSectionProps) {
   const [showMobileFilters, setShowMobileFilters] = useState<boolean>(false);
-  const [isFiltersOpenComplete, setIsFiltersOpenComplete] = useState<boolean>(false);
 
   return (
     <section id="search-filter-section" className="relative z-40 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto -mt-20">
       <form onSubmit={handleSearch} className="relative w-full max-w-[54rem] mx-auto">
-        {/* Sleek single-layer smoked Liquid Glass search bar — matches outer radius & border of filter card */}
         <div className="w-full relative z-50">
           <div className="liquid-glass-search w-full rounded-2xl p-2 flex items-center justify-between gap-2">
             {/* Search Input */}
             <div className="flex-1 flex items-center gap-3 ps-4 pe-1 min-w-0">
-              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gold-light shrink-0 drop-shadow-[0_1px_3px_rgba(6,13,26,0.65)]" aria-hidden="true" />
+              <NavSearchIcon className="w-4 h-4 sm:w-5 sm:h-5 text-gold-light shrink-0 drop-shadow-[0_1px_3px_rgba(6,13,26,0.65)]" />
               <input
                 id="hero-search-input"
                 type="text"
@@ -85,7 +52,6 @@ export default function SearchBarSection({
               />
             </div>
 
-            {/* Clear Query button */}
             {searchQuery && (
               <button
                 type="button"
@@ -94,22 +60,19 @@ export default function SearchBarSection({
                 title="مسح البحث"
                 aria-label="مسح حقل البحث"
               >
-                <X className="w-4 h-4" />
+                <NavCloseIcon className="w-4 h-4" />
               </button>
             )}
 
-            {/* Action buttons group */}
             <div className="flex items-center gap-2 shrink-0">
-              {/* Search Submit Button — matches filter card button radius */}
               <button
                 type="submit"
                 className="h-10 sm:h-11 px-4 sm:px-6 text-sm font-bold btn-premium-gold shrink-0 flex items-center justify-center gap-2 cursor-pointer font-el-messiri rounded-xl whitespace-nowrap shadow-[0_6px_18px_rgba(201,169,110,0.26),inset_0_1px_1px_rgba(255,255,255,0.42)]"
               >
-                <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+                <NavSearchIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>بحث</span>
               </button>
 
-              {/* Advanced Filter Toggle Trigger Button */}
               <button
                 type="button"
                 onClick={() => setShowMobileFilters(!showMobileFilters)}
@@ -129,112 +92,21 @@ export default function SearchBarSection({
           </div>
         </div>
 
-        {/* Collapsible Advanced Filters Card — exact same width as Search Bar */}
-        <AnimatePresence>
-          {showMobileFilters && (
-            <motion.div
-              initial={{ opacity: 0, height: 0, y: -10 }}
-              animate={{ opacity: 1, height: 'auto', y: 0 }}
-              exit={{ opacity: 0, height: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              onAnimationStart={() => setIsFiltersOpenComplete(false)}
-              onAnimationComplete={() => {
-                if (showMobileFilters) setIsFiltersOpenComplete(true);
-              }}
-              className={`w-full mt-4 relative z-40 ${isFiltersOpenComplete ? 'overflow-visible' : 'overflow-hidden'}`}
-            >
-              <div className="p-4 sm:p-6 bg-[#071224]/92 backdrop-blur-2xl border border-gold-primary/30 rounded-2xl shadow-[0_24px_56px_rgba(6,13,26,0.72),inset_0_1px_1px_rgba(255,255,255,0.14)] flex flex-col gap-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
-                  {/* City */}
-                  <div className="space-y-2">
-                    <label htmlFor="filter-city" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
-                      <MapPin className="w-3.5 h-3.5 text-gold-primary" /> المدينة
-                    </label>
-                    <CustomSelect
-                      id="filter-city"
-                      title="تصفية بالمدينة"
-                      options={CITY_OPTIONS}
-                      value={selectedCity}
-                      onChange={setSelectedCity}
-                    />
-                  </div>
-
-                  {/* Type */}
-                  <div className="space-y-2">
-                    <label htmlFor="filter-type" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
-                      <Building className="w-3.5 h-3.5 text-gold-primary" /> نوع العقار
-                    </label>
-                    <CustomSelect
-                      id="filter-type"
-                      title="تصفية بنوع العقار"
-                      options={TYPE_OPTIONS}
-                      value={selectedType}
-                      onChange={setSelectedType}
-                    />
-                  </div>
-
-                  {/* Rooms */}
-                  <div className="space-y-2">
-                    <label htmlFor="filter-rooms" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
-                      <Layers className="w-3.5 h-3.5 text-gold-primary" /> عدد الغرف
-                    </label>
-                    <CustomSelect
-                      id="filter-rooms"
-                      title="تصفية بعدد الغرف"
-                      options={ROOMS_OPTIONS}
-                      value={selectedRooms}
-                      onChange={setSelectedRooms}
-                    />
-                  </div>
-
-                  {/* Max Price */}
-                  <div className="space-y-2">
-                    <label htmlFor="filter-price" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
-                      <DollarSign className="w-3.5 h-3.5 text-gold-primary" /> السعر الأقصى
-                    </label>
-                    <CustomSelect
-                      id="filter-price"
-                      title="تصفية بالحد الأقصى للسعر"
-                      options={PRICE_OPTIONS}
-                      value={maxPrice}
-                      onChange={setMaxPrice}
-                    />
-                  </div>
-
-                  {/* Search & Apply CTA Button - Matches CustomSelect height (46px) & rounded style */}
-                  <div className="space-y-2">
-                    <span aria-hidden="true" className="text-sm font-bold invisible mb-2 hidden lg:block select-none pointer-events-none">&nbsp;</span>
-                    <button
-                      type="submit"
-                      className="w-full h-[2.875rem] text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri rounded-xl sm:rounded-2xl whitespace-nowrap shadow-md"
-                    >
-                      <Search className="w-4 h-4 shrink-0" />
-                      <span>تطبيق الفلاتر</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Reset filters */}
-                {(selectedCity !== 'all' || selectedType !== 'all' || selectedRooms !== 'all' || maxPrice !== 'all') && (
-                  <div className="flex justify-end pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedCity('all');
-                        setSelectedType('all');
-                        setSelectedRooms('all');
-                        setMaxPrice('all');
-                      }}
-                      className="text-sm text-text-muted hover:text-white transition-colors duration-200 underline cursor-pointer font-el-messiri min-h-[2.75rem] px-2 flex items-center"
-                    >
-                      إعادة تعيين الفلاتر
-                    </button>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* T26: Lazy-loads CustomSelect & 5 filter icons strictly when filter toggle is opened */}
+        {showMobileFilters && (
+          <Suspense fallback={null}>
+            <SearchBarFiltersPanel
+              selectedCity={selectedCity}
+              setSelectedCity={setSelectedCity}
+              selectedType={selectedType}
+              setSelectedType={setSelectedType}
+              selectedRooms={selectedRooms}
+              setSelectedRooms={setSelectedRooms}
+              maxPrice={maxPrice}
+              setMaxPrice={setMaxPrice}
+            />
+          </Suspense>
+        )}
       </form>
     </section>
   );

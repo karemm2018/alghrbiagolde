@@ -1,20 +1,20 @@
 // src/lib/compareUtils.ts
 import type { Property, Project } from '@/lib/mockData';
+import {
+  CANONICAL_UNIT_TYPE_AR,
+  PROPERTY_STATUS_LABELS,
+  DIRECTION_LABELS,
+  computeReconciledPricePerMeter,
+  formatAreaWithUnit,
+  type AmenityTriState,
+} from '@/lib/propertyFormat';
 
-export const PROPERTY_TYPE_AR: Record<Property['type'], string> = {
-  apartment: 'شقة سكنية',
-  villa: 'فيلا فاخرة',
-  penthouse: 'روف / بنتهاوس',
-  annex: 'ملحق علوي',
-  duplex: 'دوبلكس',
-};
+export const MAX_COMPARE_ITEMS = 4;
 
-export const PROPERTY_STATUS_AR: Record<Property['status'], string> = {
-  available: 'متاح للبيع',
-  reserved: 'محجوز',
-  sold: 'مباع',
-  coming_soon: 'قريباً',
-};
+// T15: Unified canonical unit-type vocabulary matching cards, detail pages, and filters exactly
+export const PROPERTY_TYPE_AR: Record<Property['type'], string> = CANONICAL_UNIT_TYPE_AR;
+
+export const PROPERTY_STATUS_AR: Record<Property['status'], string> = PROPERTY_STATUS_LABELS;
 
 export const PROJECT_STATUS_AR: Record<Project['status'], string> = {
   completed: 'مكتمل وجاهز',
@@ -23,12 +23,11 @@ export const PROJECT_STATUS_AR: Record<Project['status'], string> = {
 };
 
 export const DIRECTION_AR: Record<string, string> = {
-  north: 'شمالية',
-  south: 'جنوبية',
-  east: 'شرقية',
-  west: 'غربية',
+  ...DIRECTION_LABELS,
   corner: 'زاوية (واجهتان)',
 };
+
+export { formatAreaWithUnit, computeReconciledPricePerMeter };
 
 export function getPropertyFallbackImage(type: Property['type']): string {
   switch (type) {
@@ -47,17 +46,16 @@ export function formatNumberAr(value: number): string {
   return new Intl.NumberFormat('en-US').format(Math.round(value));
 }
 
-/**
- * Returns the slug of the strictly unique minimum numeric value among items.
- * Returns null if fewer than 2 valid numeric items exist OR if there is a tie.
- */
 export function getUniqueMinSlug<T extends { slug: string }>(
   items: T[],
   extractor: (item: T) => number | undefined | null
 ): string | null {
   const valid = items
     .map((item) => ({ slug: item.slug, val: extractor(item) }))
-    .filter((entry): entry is { slug: string; val: number } => typeof entry.val === 'number' && Number.isFinite(entry.val) && entry.val > 0);
+    .filter(
+      (entry): entry is { slug: string; val: number } =>
+        typeof entry.val === 'number' && Number.isFinite(entry.val) && entry.val > 0
+    );
 
   if (valid.length < 2) return null;
   const minVal = Math.min(...valid.map((v) => v.val));
@@ -65,17 +63,16 @@ export function getUniqueMinSlug<T extends { slug: string }>(
   return winners.length === 1 ? winners[0].slug : null;
 }
 
-/**
- * Returns the slug of the strictly unique maximum numeric value among items.
- * Returns null if fewer than 2 valid numeric items exist OR if there is a tie.
- */
 export function getUniqueMaxSlug<T extends { slug: string }>(
   items: T[],
   extractor: (item: T) => number | undefined | null
 ): string | null {
   const valid = items
     .map((item) => ({ slug: item.slug, val: extractor(item) }))
-    .filter((entry): entry is { slug: string; val: number } => typeof entry.val === 'number' && Number.isFinite(entry.val) && entry.val > 0);
+    .filter(
+      (entry): entry is { slug: string; val: number } =>
+        typeof entry.val === 'number' && Number.isFinite(entry.val) && entry.val > 0
+    );
 
   if (valid.length < 2) return null;
   const maxVal = Math.max(...valid.map((v) => v.val));
@@ -93,7 +90,9 @@ export interface PropertyWinners {
 export function computePropertyWinners(items: Property[]): PropertyWinners {
   return {
     lowestPrice: getUniqueMinSlug(items, (p) => p.pricing.price),
-    lowestPerMeter: getUniqueMinSlug(items, (p) => p.pricing.pricePerMeter),
+    lowestPerMeter: getUniqueMinSlug(items, (p) =>
+      computeReconciledPricePerMeter(p.pricing.price, p.specs.area)
+    ),
     largestArea: getUniqueMaxSlug(items, (p) => p.specs.area),
     mostBedrooms: getUniqueMaxSlug(items, (p) => p.specs.bedrooms),
   };
@@ -113,8 +112,22 @@ export function computeProjectWinners(items: Project[]): ProjectWinners {
   };
 }
 
-export function valuesDiffer(values: Array<string | number | boolean | undefined | null>): boolean {
+export function valuesDiffer(
+  values: Array<string | number | boolean | undefined | null>
+): boolean {
   if (values.length < 2) return false;
-  const normalized = values.map((v) => (v === undefined || v === null || v === '' ? '—' : String(v).trim()));
+  const normalized = values.map((v) =>
+    v === undefined || v === null || v === '' ? '—' : String(v).trim()
+  );
   return new Set(normalized).size > 1;
+}
+
+/**
+ * T13: Tri-state difference evaluator.
+ * A row where EVERY column is null (unknown) never counts as a difference and disappears under "الاختلافات فقط".
+ */
+export function triStateValuesDiffer(values: AmenityTriState[]): boolean {
+  if (values.length < 2) return false;
+  if (values.every((v) => v === null)) return false;
+  return new Set(values.map((v) => (v === null ? 'unknown' : String(v)))).size > 1;
 }

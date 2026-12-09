@@ -3,12 +3,18 @@
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { MapPin, Building, Building2, DollarSign, Layers, Bed, Bath, Ruler, ArrowLeft, Car, ShieldCheck, Waves, Trees, Wind, CheckCircle2 } from 'lucide-react';
 import type { Property } from '@/lib/mockData';
+import {
+  formatAreaWithUnit,
+  getUnitTypeLabel,
+  getUnitDisplayAmenities,
+  getInstallmentBasisLabel,
+  UNIT_TYPE_FILTER_OPTIONS,
+} from '@/lib/propertyFormat';
 import CustomSelect from '@/components/ui/CustomSelect';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
-import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
 import { useSectionPreload } from '@/hooks/useSectionPreload';
 import CompareToggleButton from '@/components/compare/CompareToggleButton';
 import InteractiveMarqueeCarousel from '@/components/ui/InteractiveMarqueeCarousel';
@@ -20,13 +26,7 @@ const CITY_OPTIONS = [
   { value: 'مكه', label: 'مكة المكرمة' }
 ];
 
-const TYPE_OPTIONS = [
-  { value: 'all', label: 'كل الفئات' },
-  { value: 'flat', label: 'شقة سكينة' },
-  { value: 'villa', label: 'فيلا مستقلة' },
-  { value: 'roof', label: 'ملحق روف / بنتهاوس' },
-  { value: 'investment', label: 'فرص استثمارية' }
-];
+const TYPE_OPTIONS = [...UNIT_TYPE_FILTER_OPTIONS];
 
 const ROOMS_OPTIONS = [
   { value: 'all', label: 'أي عدد' },
@@ -43,10 +43,6 @@ const PRICE_OPTIONS = [
   { value: '2000000', label: 'حتى 2,000,000 ر.س' },
   { value: '20000000', label: 'حتى 20,000,000 ر.س' }
 ];
-
-const formatArea = (area: number) => {
-  return `${new Intl.NumberFormat('en-US').format(area)} م²`;
-};
 
 const getPropertyImage = (type: Property['type']) => {
   switch (type) {
@@ -119,7 +115,8 @@ const renderFeatureIcon = (feature: string) => {
 };
 
 function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; preloadMedia: boolean }) {
-  const topFeatures = (property.specs.features || []).slice(0, 3);
+  const topFeatures = getUnitDisplayAmenities(property.specs.features, property.specs.parking).slice(0, 3);
+  const installmentBasis = getInstallmentBasisLabel(property.pricing);
   const featureGridCols =
     topFeatures.length === 1 ? 'grid-cols-1' : topFeatures.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
 
@@ -152,7 +149,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
           {/* Property type badge on bottom left (end in RTL) */}
           <div className="absolute bottom-3.5 end-3.5 sm:bottom-5 sm:end-5 z-20">
             <span className="px-3 py-1 sm:px-4 sm:py-2 text-xs font-bold text-gold-light bg-bg-deep/80 backdrop-blur-md border border-border-gold/20 rounded-md">
-              {property.type === 'annex' ? 'ملحق روف' : property.type === 'villa' ? 'فيلا مستقلة' : property.type === 'penthouse' ? 'بنتهاوس' : 'شقة سكنية'}
+              {getUnitTypeLabel(property.type)}
             </span>
           </div>
 
@@ -225,7 +222,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
                 <span className="text-xs text-text-muted font-el-messiri">المساحة</span>
                 <div className="flex items-center gap-1">
                   <Ruler className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-primary shrink-0" />
-                  <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs sm:text-sm">{formatArea(property.specs.area)}</span>
+                  <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs sm:text-sm">{formatAreaWithUnit(property.specs.area)}</span>
                 </div>
               </div>
             </div>
@@ -233,7 +230,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
 
           {/* Price & Action Buttons */}
           <div className="pt-4 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 sm:gap-4 min-w-0">
-            {/* Mobile (<640px): Clean 2-Row Key-Value Pricing (Row 1: السعر الإجمالي <-> السعر، Row 2: القسط الشهري <-> القسط) */}
+            {/* Mobile (<640px): Clean 2-Row Key-Value Pricing (Row 1: السعر الإجمالي <-> السعر، Row 2: القسط الشهري مع الأساس <-> القسط) */}
             <div className="w-full sm:hidden rounded-xl bg-white/[0.02] border border-white/10 px-4 py-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-text-muted font-el-messiri">السعر الإجمالي</span>
@@ -241,9 +238,9 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
                   <PriceDisplay amount={property.pricing.price} />
                 </span>
               </div>
-              {property.pricing.monthlyInstallment && (
+              {installmentBasis && property.pricing.monthlyInstallment && (
                 <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                  <span className="text-xs font-semibold text-text-muted font-el-messiri">القسط الشهري</span>
+                  <span className="text-xs font-semibold text-text-muted font-el-messiri">{installmentBasis}</span>
                   <strong className="text-sm font-bold text-white font-el-messiri tabular-nums whitespace-nowrap">
                     <PriceDisplay amount={property.pricing.monthlyInstallment} />
                   </strong>
@@ -257,9 +254,9 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
               <p className="pf-type-lead font-bold text-gold-primary font-el-messiri whitespace-nowrap tabular-nums">
                 <PriceDisplay amount={property.pricing.price} />
               </p>
-              {property.pricing.monthlyInstallment && (
+              {installmentBasis && property.pricing.monthlyInstallment && (
                 <p className="text-xs text-text-muted mt-1 font-el-messiri whitespace-nowrap">
-                  قسط: <strong className="text-white font-el-messiri tabular-nums"><PriceDisplay amount={property.pricing.monthlyInstallment} /></strong>
+                  {installmentBasis}: <strong className="text-white font-el-messiri tabular-nums"><PriceDisplay amount={property.pricing.monthlyInstallment} /></strong>
                 </p>
               )}
             </div>
@@ -279,6 +276,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
               />
               <Link
                 href={`/property/${property.slug}`}
+                prefetch={false}
                 className="w-full sm:w-auto h-11 pf-control text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 group/btn cursor-pointer font-el-messiri shrink-0 whitespace-nowrap rounded-full shadow-md"
               >
                 <span>
@@ -313,7 +311,7 @@ function SimplifiedPropertyCard({ property, preloadMedia }: { property: Property
         )}
         <div className="absolute top-3 end-3 z-20">
           <span className="px-3 py-1 text-xs font-bold text-bg-midnight bg-gold-primary rounded font-el-messiri">
-            {property.type === 'annex' ? 'ملحق' : property.type === 'villa' ? 'فيلا' : property.type === 'penthouse' ? 'روف' : 'شقة'}
+            {getUnitTypeLabel(property.type)}
           </span>
         </div>
       </div>
@@ -342,7 +340,7 @@ function SimplifiedPropertyCard({ property, preloadMedia }: { property: Property
           </span>
           <span className="flex items-center justify-center gap-2 font-el-messiri tabular-nums text-center px-1 min-w-0 border-s border-white/15">
             <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-            <span className="truncate">{formatArea(property.specs.area)}</span>
+            <span className="truncate">{formatAreaWithUnit(property.specs.area)}</span>
           </span>
         </div>
 
@@ -368,6 +366,7 @@ function SimplifiedPropertyCard({ property, preloadMedia }: { property: Property
             />
             <Link
               href={`/property/${property.slug}`}
+              prefetch={false}
               className="py-2 px-6 min-w-[6.75rem] h-9 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri whitespace-nowrap"
             >
               <span>عرض</span>
@@ -403,7 +402,6 @@ export default function PropertyListingsSection({
   maxPrice,
   setMaxPrice,
 }: PropertyListingsSectionProps) {
-  const shouldReduceMotion = useReducedMotion();
   const { ref: preloadRef, shouldLoad: preloadMedia } = useSectionPreload<HTMLDivElement>();
   const [showLocalFilters, setShowLocalFilters] = useState<boolean>(false);
   const [propertiesViewMode, setPropertiesViewMode] = useState<'grid' | 'table'>('grid');
@@ -438,10 +436,10 @@ export default function PropertyListingsSection({
         <div role="group" aria-label="تصفية حسب نوع العقار" className="grid w-full grid-cols-6 gap-2 rounded-2xl border border-border-gold/15 bg-bg-royal/20 p-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
           {[
             { id: 'all', label: 'الكل' },
-            { id: 'flat', label: 'شقق سكنية' },
-            { id: 'villa', label: 'فلل فخمة' },
-            { id: 'roof', label: 'أروف / بنتهاوس' },
-            { id: 'investment', label: 'عروض الاستثمار' },
+            { id: 'apartment', label: 'شقة' },
+            { id: 'villa', label: 'فيلا' },
+            { id: 'annex', label: 'ملحق روف' },
+            { id: 'penthouse', label: 'بنتهاوس' },
           ].map((tab, index) => (
             <button
               key={tab.id}
@@ -620,11 +618,7 @@ export default function PropertyListingsSection({
                   </thead>
                   <tbody className="divide-y divide-border-gold/15 text-white bg-[#0F2342]/40">
                     {properties.map((property) => {
-                      let typeLabel = 'شقة';
-                      if (property.type === 'villa') typeLabel = 'فيلا';
-                      else if (property.type === 'annex') typeLabel = 'ملحق';
-                      else if (property.type === 'penthouse') typeLabel = 'بنتهاوس';
-                      else if (property.type === 'duplex') typeLabel = 'دوبلكس';
+                      const typeLabel = getUnitTypeLabel(property.type);
 
                       return (
                         <tr key={property.id} className="odd:bg-[#0F2342]/40 even:bg-[#142B4E]/60 hover:bg-gold-primary/[0.08] transition-colors duration-150 border-b border-border-gold/10">
@@ -643,7 +637,7 @@ export default function PropertyListingsSection({
                             {property.location.city}، {property.location.district}
                           </td>
                           <td className="py-3 px-4 font-el-messiri tabular-nums text-gold-primary border-x border-border-gold/10 font-semibold text-start whitespace-nowrap">
-                            {property.specs.area} م²
+                            {formatAreaWithUnit(property.specs.area)}
                           </td>
                           <td className="py-3 px-4 text-text-secondary border-x border-border-gold/10 text-start whitespace-nowrap">
                             {property.specs.bedrooms} غرف / {property.specs.bathrooms} حمام
@@ -652,7 +646,7 @@ export default function PropertyListingsSection({
                             <PriceDisplay amount={property.pricing.price} />
                           </td>
                           <td className="py-3 px-4 text-center border-x border-border-gold/10">
-                            <Link href={`/property/${property.slug}`} className="py-2 px-6 h-9 text-sm font-bold btn-premium-gold rounded-full font-el-messiri whitespace-nowrap min-w-[8.5rem] flex items-center justify-center">
+                            <Link href={`/property/${property.slug}`} prefetch={false} className="py-2 px-6 h-9 text-sm font-bold btn-premium-gold rounded-full font-el-messiri whitespace-nowrap min-w-[8.5rem] flex items-center justify-center">
                               عرض كامل التفاصيل
                             </Link>
                           </td>
@@ -665,14 +659,9 @@ export default function PropertyListingsSection({
             ) : (
               <>
                 {featuredProperty && (
-                  <motion.div
-                    initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={SECTION_VIEWPORT}
-                    transition={{ duration: shouldReduceMotion ? 0.05 : 1.05, ease: LUXURY_EASE }}
-                  >
+                  <ScrollReveal>
                     <FeaturedPropertyCard property={featuredProperty} preloadMedia={preloadMedia} />
-                  </motion.div>
+                  </ScrollReveal>
                 )}
                 {carouselProperties.length > 0 && (
                   <InteractiveMarqueeCarousel

@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Star, Quote, ChevronRight, ChevronLeft } from 'lucide-react';
-import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 const TESTIMONIALS = [
   {
@@ -49,7 +48,6 @@ const TESTIMONIALS = [
 ];
 
 export default function TestimonialsSection() {
-  const shouldReduceMotion = useReducedMotion();
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
@@ -84,16 +82,14 @@ export default function TestimonialsSection() {
   const onTouchEnd = () => {
     if (!touchStart || !touchEnd) return;
     const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-    if (isLeftSwipe) {
+    if (distance > minSwipeDistance) {
       handleNext();
-    } else if (isRightSwipe) {
+    } else if (distance < -minSwipeDistance) {
       handlePrev();
     }
   };
 
-  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
+  const activeItem = TESTIMONIALS[currentTestimonialIndex];
 
   return (
     <section className="relative w-full overflow-hidden py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 z-10" data-pf-full-bleed>
@@ -101,26 +97,18 @@ export default function TestimonialsSection() {
       <div className="absolute bottom-0 start-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
       <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={SECTION_VIEWPORT}
-          variants={createStaggerContainer(0.16, 0.06)}
-          className="flex flex-col items-center text-center mb-12 sm:mb-16"
-        >
-          <motion.span variants={fadeUpVariants} className="inline-block py-2 px-4 text-xs font-bold text-gold-primary bg-bg-royal/60 border border-border-gold/20 rounded-full uppercase mb-4">
+        <ScrollReveal className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <span className="inline-block py-2 px-4 text-xs font-bold text-gold-primary bg-bg-royal/60 border border-border-gold/20 rounded-full uppercase mb-4">
             آراء عملائنا
-          </motion.span>
-          <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-text-primary liquid-gold-heading leading-tight font-el-messiri">
+          </span>
+          <h2 className="pf-type-h2 font-bold text-text-primary liquid-gold-heading leading-tight font-el-messiri">
             تجارب عملائنا
-          </motion.h2>
-        </motion.div>
+          </h2>
+        </ScrollReveal>
 
         <div className="relative max-w-4xl mx-auto px-0 sm:px-12">
-          <motion.div
-            whileHover={shouldReduceMotion ? {} : { scale: 1.01, y: -4 }}
-            transition={{ type: "spring", stiffness: 400, damping: 22 }}
-            className="relative bg-[#081427]/88 backdrop-blur-2xl border border-gold-primary/45 rounded-2xl p-8 sm:p-12 md:p-16 shadow-[0_32px_72px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] hover:shadow-[0_40px_84px_rgba(201,169,110,0.16)] transition-all duration-500 overflow-hidden text-center min-h-[23.75rem] sm:min-h-[21.25rem] flex flex-col justify-between cursor-pointer"
+          <div
+            className="relative bg-[#081427]/88 backdrop-blur-2xl border border-gold-primary/45 rounded-2xl p-8 sm:p-12 md:p-16 shadow-[0_32px_72px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] hover:shadow-[0_40px_84px_rgba(201,169,110,0.16)] hover:-translate-y-1 transition-all duration-500 overflow-hidden text-center min-h-[23.75rem] sm:min-h-[21.25rem] flex flex-col justify-between cursor-pointer"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
@@ -133,44 +121,38 @@ export default function TestimonialsSection() {
               <Quote className="w-24 h-24 rotate-180" />
             </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentTestimonialIndex}
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="flex flex-col items-center justify-center flex-1"
-              >
-                <div className="flex gap-1 text-gold-primary mb-6 drop-shadow-[0_2px_8px_rgba(201,169,110,0.45)]">
-                  {[...Array(TESTIMONIALS[currentTestimonialIndex].rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-current" />
-                  ))}
-                </div>
+            <div
+              key={currentTestimonialIndex}
+              className="flex flex-col items-center justify-center flex-1 transition-opacity duration-300"
+            >
+              <div className="flex gap-1 text-gold-primary mb-6 drop-shadow-[0_2px_8px_rgba(201,169,110,0.45)]">
+                {[...Array(activeItem.rating)].map((_, i) => (
+                  <Star key={i} className="w-5 h-5 fill-current" />
+                ))}
+              </div>
 
-                <p className="pf-type-body text-slate-100 leading-relaxed font-medium mb-8 max-w-[28rem] px-2">
-                  "{TESTIMONIALS[currentTestimonialIndex].quote}"
-                </p>
+              <p className="pf-type-body text-slate-100 leading-relaxed font-medium mb-8 max-w-[28rem] px-2">
+                &laquo;{activeItem.quote}&raquo;
+              </p>
 
-                <div className="flex flex-col items-center gap-4 mt-2">
-                  <div className="relative">
-                    <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-gold-deep via-gold-primary to-gold-light opacity-40 blur-[2px]"></div>
-                    <div className="relative w-14 h-14 rounded-full bg-bg-royal border border-gold-primary/30 flex items-center justify-center font-bold text-gold-primary text-sm shadow-md">
-                      {TESTIMONIALS[currentTestimonialIndex].initials}
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-sm sm:text-base font-bold text-white">
-                      {TESTIMONIALS[currentTestimonialIndex].author}
-                    </h3>
-                    <p className="pf-type-caption text-text-muted font-normal mt-1">
-                      {TESTIMONIALS[currentTestimonialIndex].project}
-                    </p>
+              <div className="flex flex-col items-center gap-4 mt-2">
+                <div className="relative">
+                  <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-gold-deep via-gold-primary to-gold-light opacity-40 blur-[2px]"></div>
+                  <div className="relative w-14 h-14 rounded-full bg-bg-royal border border-gold-primary/30 flex items-center justify-center font-bold text-gold-primary text-sm shadow-md">
+                    {activeItem.initials}
                   </div>
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-white">
+                    {activeItem.author}
+                  </h3>
+                  <p className="pf-type-caption text-text-muted font-normal mt-1">
+                    {activeItem.project}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* Navigation Controls with 44x44px touch targets */}
           <div className="flex justify-center md:block mt-8 md:mt-0">
@@ -208,10 +190,10 @@ export default function TestimonialsSection() {
                   <span
                     aria-hidden="true"
                     className={`h-2 rounded-full transition-all duration-300 ${
- idx === currentTestimonialIndex
- ? 'w-5 bg-gold-primary shadow-[0_0_8px_rgba(201,169,110,0.45)]'
- : 'w-2 bg-gold-primary/55 group-hover:bg-gold-primary/80'
- }`}
+                      idx === currentTestimonialIndex
+                        ? 'w-5 bg-gold-primary shadow-[0_0_8px_rgba(201,169,110,0.45)]'
+                        : 'w-2 bg-gold-primary/55 group-hover:bg-gold-primary/80'
+                    }`}
                   />
                 </button>
               ))}

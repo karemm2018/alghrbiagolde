@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 interface InteractiveMarqueeCarouselProps {
   /** Render function for one logical loop sequence; invoked twice with copy keys 'a' and 'b' for seamless infinite wrapping. */
@@ -27,7 +27,7 @@ export default function InteractiveMarqueeCarousel({
   speedPxPerSec = 42,
   className = '',
 }: InteractiveMarqueeCarouselProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
 
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const copyARef = useRef<HTMLDivElement | null>(null);

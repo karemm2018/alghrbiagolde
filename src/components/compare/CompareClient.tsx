@@ -13,7 +13,7 @@ import {
   X,
   Building2,
   Home,
-  Sparkles,
+  Zap,
   Phone,
   Download,
   ExternalLink,
@@ -37,6 +37,13 @@ import {
 } from '@/store/useCompareStore';
 import { useInquiryStore } from '@/store/useInquiryStore';
 import { buildWhatsAppUrl } from '@/lib/contact';
+import { resolveProjectBrochure } from '@/lib/brochures';
+import {
+  getNormalizedNonParkingAmenities,
+  getAmenityTriState,
+  formatAreaWithUnit,
+  computeReconciledPricePerMeter,
+} from '@/lib/propertyFormat';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 import ComparePickerModal from '@/components/compare/ComparePickerModal';
 import {
@@ -49,25 +56,58 @@ import {
   computePropertyWinners,
   computeProjectWinners,
   valuesDiffer,
+  triStateValuesDiffer,
 } from '@/lib/compareUtils';
 
 interface CompareClientProps {
   allProperties: Property[];
   allProjects: Project[];
   initialType: CompareType;
-  initialSlugs: string[];
+  initialPropertySlugs: string[];
+  initialProjectSlugs: string[];
   hasUrlItems: boolean;
+  initialClamped: boolean;
 }
 
 interface CompareRowDef {
   id: string;
   label: string;
   differs: boolean;
+  hasData?: boolean;
   cells: Array<{
     slug: string;
     content: React.ReactNode;
     badge?: string | null;
   }>;
+}
+
+function buildCompareRelativeUrl(
+  type: CompareType,
+  propSlugs: string[],
+  projSlugs: string[]
+): string {
+  const params = new URLSearchParams();
+  params.set('type', type);
+  if (propSlugs.length > 0) params.set('props', propSlugs.join(','));
+  if (projSlugs.length > 0) params.set('projects', projSlugs.join(','));
+  return `/compare?${params.toString()}`;
+}
+
+function formatProjectInventoryCell(project: Project, kind: 'total' | 'available'): string {
+  const published = project.specs.publishedUnits ?? project.specs.totalUnits;
+  const available = project.specs.availableUnits;
+  if (kind === 'total') {
+    const declared = project.specs.declaredTotalUnits;
+    if (declared && declared > published && published > 0) {
+      return `${published} معروضة من ${declared}`;
+    }
+    return `${published} وحدة`;
+  }
+  const declaredAvail = project.specs.declaredAvailableUnits;
+  if (declaredAvail && declaredAvail > available && available > 0) {
+    return `${available} معروضة من ${declaredAvail}`;
+  }
+  return `${available} وحدة`;
 }
 
 interface CompareSectionDef {
@@ -123,8 +163,10 @@ export default function CompareClient({
   allProperties,
   allProjects,
   initialType,
-  initialSlugs,
+  initialPropertySlugs,
+  initialProjectSlugs,
   hasUrlItems,
+  initialClamped,
 }: CompareClientProps) {
   const openInquiry = useInquiryStore((s) => s.open);
 
@@ -137,17 +179,18 @@ export default function CompareClient({
 
   // SSR-safe local state initialized strictly from server props to prevent hydration mismatches
   const [activeTab, setActiveTab] = useState<CompareType>(initialType);
-  const [propertySlugs, setPropertySlugs] = useState<string[]>(
-    initialType === 'properties' ? initialSlugs : []
-  );
-  const [projectSlugs, setProjectSlugs] = useState<string[]>(
-    initialType === 'projects' ? initialSlugs : []
-  );
+  const [propertySlugs, setPropertySlugs] = useState<string[]>(initialPropertySlugs);
+  const [projectSlugs, setProjectSlugs] = useState<string[]>(initialProjectSlugs);
   const [syncedFromClient, setSyncedFromClient] = useState(false);
 
   const [onlyDifferences, setOnlyDifferences] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
+  const [limitNotice, setLimitNotice] = useState<string | null>(
+    initialClamped
+      ? `الحد الأقصى للمقارنة هو ${MAX_COMPARE_ITEMS} عناصر — تم عرض أول ${MAX_COMPARE_ITEMS} عناصر فقط.`
+      : null
+  );
 
   // Reveal slim column-aligned desktop & mobile ribbons ONLY after scrolling past the showcase cards
   const desktopShowcaseRef = useRef<HTMLDivElement | null>(null);
@@ -259,38 +302,62 @@ export default function CompareClient({
     };
   }, []);
 
-  // Synchronize with persisted Zustand store once mounted on client
+  // Synchronize with persisted Zustand store once mounted on client (T18 dual-mode state preservation)
   useEffect(() => {
     if (syncedFromClient) return;
     if (hasUrlItems) {
-      if (initialType === 'properties') {
-        const valid = initialSlugs.filter((s) => allProperties.some((p) => p.slug === s));
-        const previews = valid
-          .map((slug) => allProperties.find((p) => p.slug === slug))
-          .filter((p): p is Property => Boolean(p))
-          .map((p) => ({
-            slug: p.slug,
-            title: p.title,
-            thumbnail: p.media.thumbnail || getPropertyFallbackImage(p.type),
-            subtitle: p.location.district,
-          }));
-        setPropertySlugs(valid);
-        setSlugsInStore('properties', valid, previews);
-        setProjectSlugs(storeProjectSlugs);
-      } else {
-        const valid = initialSlugs.filter((s) => allProjects.some((p) => p.slug === s));
-        const previews = valid
-          .map((slug) => allProjects.find((p) => p.slug === slug))
-          .filter((p): p is Project => Boolean(p))
-          .map((p) => ({
-            slug: p.slug,
-            title: p.name,
-            thumbnail: p.media.hero || '/projects/amal-stars-showcase.webp',
-            subtitle: p.location.district,
-          }));
-        setProjectSlugs(valid);
-        setSlugsInStore('projects', valid, previews);
-        setPropertySlugs(storePropertySlugs);
+      const validUrlProps = initialPropertySlugs.filter((s) =>
+        allProperties.some((p) => p.slug === s)
+      );
+      const validUrlProjs = initialProjectSlugs.filter((s) =>
+        allProjects.some((p) => p.slug === s)
+      );
+
+      const nextProps =
+        validUrlProps.length > 0
+          ? validUrlProps
+          : initialProjectSlugs.length > 0
+            ? storePropertySlugs.filter((s) => allProperties.some((p) => p.slug === s))
+            : [];
+      const nextProjs =
+        validUrlProjs.length > 0
+          ? validUrlProjs
+          : initialPropertySlugs.length > 0
+            ? storeProjectSlugs.filter((s) => allProjects.some((p) => p.slug === s))
+            : [];
+
+      setPropertySlugs(nextProps);
+      setProjectSlugs(nextProjs);
+
+      if (validUrlProps.length > 0) {
+        setSlugsInStore(
+          'properties',
+          validUrlProps,
+          validUrlProps
+            .map((slug) => allProperties.find((p) => p.slug === slug))
+            .filter((p): p is Property => Boolean(p))
+            .map((p) => ({
+              slug: p.slug,
+              title: p.title,
+              thumbnail: p.media.thumbnail || getPropertyFallbackImage(p.type),
+              subtitle: p.location.district,
+            }))
+        );
+      }
+      if (validUrlProjs.length > 0) {
+        setSlugsInStore(
+          'projects',
+          validUrlProjs,
+          validUrlProjs
+            .map((slug) => allProjects.find((p) => p.slug === slug))
+            .filter((p): p is Project => Boolean(p))
+            .map((p) => ({
+              slug: p.slug,
+              title: p.name,
+              thumbnail: p.media.hero || '/projects/amal-stars-showcase.webp',
+              subtitle: p.location.district,
+            }))
+        );
       }
     } else {
       const validProps = storePropertySlugs.filter((s) => allProperties.some((p) => p.slug === s));
@@ -306,7 +373,8 @@ export default function CompareClient({
     syncedFromClient,
     hasUrlItems,
     initialType,
-    initialSlugs,
+    initialPropertySlugs,
+    initialProjectSlugs,
     allProperties,
     allProjects,
     storePropertySlugs,
@@ -314,16 +382,10 @@ export default function CompareClient({
     setSlugsInStore,
   ]);
 
-  // Keep browser URL cleanly synced & directly shareable
+  // T18: Keep browser URL cleanly synced with BOTH modes so switching tabs never drops the other mode
   useEffect(() => {
     if (!syncedFromClient || typeof window === 'undefined') return;
-    const currentSlugs = activeTab === 'properties' ? propertySlugs : projectSlugs;
-    const params = new URLSearchParams();
-    params.set('type', activeTab);
-    if (currentSlugs.length > 0) {
-      params.set('items', currentSlugs.join(','));
-    }
-    const nextUrl = `/compare?${params.toString()}`;
+    const nextUrl = buildCompareRelativeUrl(activeTab, propertySlugs, projectSlugs);
     window.history.replaceState(null, '', nextUrl);
   }, [syncedFromClient, activeTab, propertySlugs, projectSlugs]);
 
@@ -399,6 +461,11 @@ export default function CompareClient({
       thumbnail: prop.media.thumbnail || getPropertyFallbackImage(prop.type),
       subtitle: prop.location.district,
     };
+    const isAlreadyIn = propertySlugs.includes(prop.slug);
+    if (!isAlreadyIn && propertySlugs.length >= MAX_COMPARE_ITEMS) {
+      setLimitNotice(`الحد الأقصى للمقارنة هو ${MAX_COMPARE_ITEMS} عناصر.`);
+      return;
+    }
     toggleItemInStore('properties', preview);
     setPropertySlugs((prev) => {
       if (prev.includes(prop.slug)) return prev.filter((s) => s !== prop.slug);
@@ -414,6 +481,11 @@ export default function CompareClient({
       thumbnail: proj.media.hero || '/projects/amal-stars-showcase.webp',
       subtitle: proj.location.district,
     };
+    const isAlreadyIn = projectSlugs.includes(proj.slug);
+    if (!isAlreadyIn && projectSlugs.length >= MAX_COMPARE_ITEMS) {
+      setLimitNotice(`الحد الأقصى للمقارنة هو ${MAX_COMPARE_ITEMS} عناصر.`);
+      return;
+    }
     toggleItemInStore('projects', preview);
     setProjectSlugs((prev) => {
       if (prev.includes(proj.slug)) return prev.filter((s) => s !== proj.slug);
@@ -473,9 +545,30 @@ export default function CompareClient({
     }
   };
 
+  // T17: Suggest adding a project column when 2+ compared units belong to the same project
+  const suggestedProjectsToAdd = useMemo(() => {
+    if (projectSlugs.length >= MAX_COMPARE_ITEMS) return [];
+    const counts = new Map<string, number>();
+    for (const prop of selectedProperties) {
+      if (prop.project.slug) {
+        counts.set(prop.project.slug, (counts.get(prop.project.slug) || 0) + 1);
+      }
+    }
+    const suggestions: Project[] = [];
+    counts.forEach((count, projSlug) => {
+      if (count >= 2 && !projectSlugs.includes(projSlug)) {
+        const found = allProjects.find((pr) => pr.slug === projSlug);
+        if (found) suggestions.push(found);
+      }
+    });
+    return suggestions;
+  }, [selectedProperties, projectSlugs, allProjects]);
+
+  // T18: Build share URL directly from state keeping BOTH properties and projects modes intact
   const handleShareCompare = async () => {
     if (typeof window === 'undefined') return;
-    const url = window.location.href;
+    const relativeShareUrl = buildCompareRelativeUrl(activeTab, propertySlugs, projectSlugs);
+    const url = `${window.location.origin}${relativeShareUrl}`;
     if (navigator.share) {
       try {
         await navigator.share({
@@ -496,312 +589,447 @@ export default function CompareClient({
     }
   };
 
-  // Build structured comparison sections for Properties
+  // Check if any selected property lacks interactive media (T16 WhatsApp notice below table)
+  const missingInteractiveMediaNotice = useMemo(() => {
+    if (activeTab !== 'properties' || selectedProperties.length === 0) return null;
+    const anyTour = selectedProperties.some((p) => Boolean(p.media.virtualTour));
+    const anyPlan = selectedProperties.some((p) => Boolean(p.media.floorPlan));
+    if (anyTour && anyPlan) return null;
+    if (!anyTour && !anyPlan) {
+      return 'الجولة الافتراضية 360° والمخططات الهندسية لهذه الوحدات متوفرة عند الطلب.';
+    }
+    if (!anyTour) {
+      return 'الجولة الافتراضية 360° لهذه الوحدات متوفرة عند الطلب.';
+    }
+    return 'المخططات الهندسية لهذه الوحدات متوفرة عند الطلب.';
+  }, [activeTab, selectedProperties]);
+
+  // Build structured comparison sections for Properties (T12, T13, T14, T15, T16, T20)
   const propertySections = useMemo<CompareSectionDef[]>(() => {
     if (selectedProperties.length === 0) return [];
     const winners = computePropertyWinners(selectedProperties);
 
-    const allFeatures = Array.from(
-      new Set(selectedProperties.flatMap((p) => p.specs.features || []))
-    );
+    // T14: Collect normalized non-parking amenities + any explicit tri-state keys
+    const featureSet = new Set<string>();
+    for (const p of selectedProperties) {
+      getNormalizedNonParkingAmenities(p.specs.features).forEach((f) => featureSet.add(f));
+      if (p.specs.amenitiesMap) {
+        Object.keys(p.specs.amenitiesMap).forEach((k) => featureSet.add(k));
+      }
+    }
+    const allFeatures = Array.from(featureSet);
 
-    const sections: CompareSectionDef[] = [
+    // T20: Only include instalment row when at least one unit has a recorded financing basis
+    const unitsWithInstallmentBasis = selectedProperties.filter(
+      (p) =>
+        Boolean(p.pricing.monthlyInstallment && p.pricing.monthlyInstallment > 0) &&
+        Boolean(p.pricing.downPaymentPct && p.pricing.downPaymentPct > 0)
+    );
+    const uniqueDownPayments = Array.from(
+      new Set(unitsWithInstallmentBasis.map((p) => p.pricing.downPaymentPct!))
+    );
+    const installmentRowLabel =
+      uniqueDownPayments.length === 1
+        ? `القسط الشهري التقديري (دفعة أولى ${uniqueDownPayments[0]}%)`
+        : 'القسط الشهري التقديري (حسب نسبة الدفعة الأولى المسجلة)';
+
+    const pricingRows: CompareRowDef[] = [
       {
-        id: 'pricing',
-        title: 'الأسعار والتمويل',
-        rows: [
-          {
-            id: 'price',
-            label: 'السعر الإجمالي',
-            differs: valuesDiffer(selectedProperties.map((p) => p.pricing.price)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              badge: winners.lowestPrice === p.slug ? 'أقل سعر' : null,
-              content:
-                p.pricing.price > 0 ? (
-                  <span className="font-bold text-gold-light font-el-messiri tabular-nums">
-                    <PriceDisplay amount={p.pricing.price} />
-                  </span>
-                ) : (
-                  <span className="font-semibold text-slate-300 font-el-messiri">عند التواصل</span>
-                ),
-            })),
-          },
-          {
-            id: 'pricePerMeter',
-            label: 'سعر المتر المربع',
-            differs: valuesDiffer(selectedProperties.map((p) => p.pricing.pricePerMeter)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              badge: winners.lowestPerMeter === p.slug ? 'أفضل سعر للمتر' : null,
-              content:
-                p.pricing.pricePerMeter > 0 ? (
-                  <span className="font-bold text-white font-el-messiri tabular-nums inline-flex items-center gap-1 flex-wrap justify-center">
-                    <PriceDisplay amount={p.pricing.pricePerMeter} />
-                    <span className="text-slate-300">/ م²</span>
-                  </span>
-                ) : (
-                  <span className="text-slate-400">—</span>
-                ),
-            })),
-          },
-          {
-            id: 'installment',
-            label: 'القسط الشهري التقديري',
-            differs: valuesDiffer(selectedProperties.map((p) => p.pricing.monthlyInstallment || 0)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: p.pricing.monthlyInstallment ? (
-                <span className="font-semibold text-white font-el-messiri tabular-nums">
-                  <PriceDisplay amount={p.pricing.monthlyInstallment} />
-                </span>
-              ) : (
-                <span className="text-slate-400">عند الطلب</span>
-              ),
-            })),
-          },
-          {
-            id: 'negotiable',
-            label: 'قابلية التفاوض',
-            differs: valuesDiffer(selectedProperties.map((p) => p.pricing.isNegotiable)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: (
-                <span className={p.pricing.isNegotiable ? 'text-emerald-300 font-bold' : 'text-white font-semibold'}>
-                  {p.pricing.isNegotiable ? 'قابل للتفاوض' : 'السعر نهائي'}
-                </span>
-              ),
-            })),
-          },
-          {
-            id: 'status',
-            label: 'حالة التوفر',
-            differs: valuesDiffer(selectedProperties.map((p) => p.status)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: (
-                <span
-                  className={`inline-block px-3 py-1 rounded-full text-xs font-bold text-white ${
-                    p.status === 'available'
-                      ? 'bg-status-available'
-                      : p.status === 'reserved'
-                        ? 'bg-status-reserved'
-                        : p.status === 'sold'
-                          ? 'bg-status-sold'
-                          : 'bg-status-soon'
-                  }`}
-                >
-                  {PROPERTY_STATUS_AR[p.status]}
-                </span>
-              ),
-            })),
-          },
-        ],
-      },
-      {
-        id: 'location',
-        title: 'الموقع والتصنيف',
-        rows: [
-          {
-            id: 'type',
-            label: 'نوع الوحدة',
-            differs: valuesDiffer(selectedProperties.map((p) => p.type)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: <span className="font-semibold text-white">{PROPERTY_TYPE_AR[p.type]}</span>,
-            })),
-          },
-          {
-            id: 'cityDistrict',
-            label: 'المدينة والحي',
-            differs: valuesDiffer(selectedProperties.map((p) => `${p.location.city}-${p.location.district}`)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: (
-                <span className="text-slate-200 font-medium">
-                  {p.location.district}، {p.location.city}
-                </span>
-              ),
-            })),
-          },
-          {
-            id: 'project',
-            label: 'المشروع التابع له',
-            differs: valuesDiffer(selectedProperties.map((p) => p.project.name)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: <span className="text-gold-light font-semibold">{p.project.name}</span>,
-            })),
-          },
-        ],
-      },
-      {
-        id: 'specs',
-        title: 'المساحة والتوزيع الداخلي',
-        rows: [
-          {
-            id: 'area',
-            label: 'المساحة الإجمالية',
-            differs: valuesDiffer(selectedProperties.map((p) => p.specs.area)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              badge: winners.largestArea === p.slug ? 'أكبر مساحة' : null,
-              content: (
-                <span className="font-bold text-white tabular-nums">
-                  {formatNumberAr(p.specs.area)} م²
-                </span>
-              ),
-            })),
-          },
-          {
-            id: 'bedrooms',
-            label: 'غرف النوم',
-            differs: valuesDiffer(selectedProperties.map((p) => p.specs.bedrooms)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              badge: winners.mostBedrooms === p.slug ? 'الأكثر غرفاً' : null,
-              content: <span className="font-bold text-white tabular-nums">{p.specs.bedrooms} غرف</span>,
-            })),
-          },
-          {
-            id: 'bathrooms',
-            label: 'دورات المياه',
-            differs: valuesDiffer(selectedProperties.map((p) => p.specs.bathrooms)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: <span className="font-semibold text-white tabular-nums">{p.specs.bathrooms} حمامات</span>,
-            })),
-          },
-          {
-            id: 'livingRooms',
-            label: 'الصالات',
-            differs: valuesDiffer(selectedProperties.map((p) => p.specs.livingRooms || 0)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: p.specs.livingRooms ? (
-                <span className="font-semibold text-white tabular-nums">{p.specs.livingRooms} صالة</span>
-              ) : (
-                <span className="text-slate-400">—</span>
-              ),
-            })),
-          },
-          {
-            id: 'floor',
-            label: 'الدور',
-            differs: valuesDiffer(selectedProperties.map((p) => p.specs.floor ?? '')),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content:
-                p.specs.floor !== undefined && p.specs.floor !== null ? (
-                  <span className="font-semibold text-white tabular-nums">الدور {p.specs.floor}</span>
-                ) : (
-                  <span className="text-slate-400">—</span>
-                ),
-            })),
-          },
-          {
-            id: 'parking',
-            label: 'مواقف السيارات',
-            differs: valuesDiffer(selectedProperties.map((p) => p.specs.parking || 0)),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: p.specs.parking ? (
-                <span className="font-semibold text-emerald-300 tabular-nums">{p.specs.parking} موقف خاص</span>
-              ) : (
-                <span className="text-slate-400">غير محدد</span>
-              ),
-            })),
-          },
-          {
-            id: 'direction',
-            label: 'الواجهة',
-            differs: valuesDiffer(selectedProperties.map((p) => p.specs.direction || '')),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: p.specs.direction ? (
-                <span className="font-semibold text-white">
-                  {DIRECTION_AR[p.specs.direction] || p.specs.direction}
-                </span>
-              ) : (
-                <span className="text-slate-400">—</span>
-              ),
-            })),
-          },
-        ],
-      },
-      {
-        id: 'features',
-        title: 'المرافق والوسائط التفاعلية',
-        rows: [
-          ...allFeatures.map((feat) => ({
-            id: `feat-${feat}`,
-            label: feat,
-            differs: valuesDiffer(
-              selectedProperties.map((p) => Boolean(p.specs.features?.includes(feat)))
+        id: 'price',
+        label: 'السعر الإجمالي',
+        hasData: selectedProperties.some((p) => p.pricing.price > 0),
+        differs: valuesDiffer(selectedProperties.map((p) => p.pricing.price)),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          badge: winners.lowestPrice === p.slug ? 'أقل سعر' : null,
+          content:
+            p.pricing.price > 0 ? (
+              <span className="font-bold text-gold-light font-el-messiri tabular-nums">
+                <PriceDisplay amount={p.pricing.price} />
+              </span>
+            ) : (
+              <span className="font-semibold text-slate-300 font-el-messiri">عند التواصل</span>
             ),
-            cells: selectedProperties.map((p) => {
-              const has = Boolean(p.specs.features?.includes(feat));
-              return {
-                slug: p.slug,
-                content: has ? (
-                  <span className="inline-flex items-center gap-1 text-emerald-300 font-bold">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>متوفر</span>
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-slate-400">
-                    <Minus className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>غير مدرج</span>
-                  </span>
-                ),
-              };
-            }),
-          })),
-          {
-            id: 'virtualTour',
-            label: 'جولة افتراضية 360°',
-            differs: valuesDiffer(selectedProperties.map((p) => Boolean(p.media.virtualTour))),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: p.media.virtualTour ? (
-                <span className="inline-flex items-center gap-1 text-emerald-300 font-bold">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>متوفرة</span>
+        })),
+      },
+      {
+        id: 'pricePerMeter',
+        label: 'سعر المتر المربع',
+        hasData: selectedProperties.some(
+          (p) => computeReconciledPricePerMeter(p.pricing.price, p.specs.area) > 0
+        ),
+        differs: valuesDiffer(
+          selectedProperties.map((p) =>
+            computeReconciledPricePerMeter(p.pricing.price, p.specs.area)
+          )
+        ),
+        cells: selectedProperties.map((p) => {
+          const ppm = computeReconciledPricePerMeter(p.pricing.price, p.specs.area);
+          return {
+            slug: p.slug,
+            badge: winners.lowestPerMeter === p.slug ? 'أفضل سعر للمتر' : null,
+            content:
+              ppm > 0 ? (
+                <span className="font-bold text-white font-el-messiri tabular-nums inline-flex items-center gap-1 flex-wrap justify-center">
+                  <PriceDisplay amount={ppm} />
+                  <span className="text-slate-300">/ م²</span>
                 </span>
               ) : (
                 <span className="text-slate-400">—</span>
               ),
-            })),
-          },
-          {
-            id: 'floorPlan',
-            label: 'مخطط هندسي للوحدة',
-            differs: valuesDiffer(selectedProperties.map((p) => Boolean(p.media.floorPlan))),
-            cells: selectedProperties.map((p) => ({
-              slug: p.slug,
-              content: p.media.floorPlan ? (
+          };
+        }),
+      },
+      ...(unitsWithInstallmentBasis.length > 0
+        ? [
+            {
+              id: 'installment',
+              label: installmentRowLabel,
+              hasData: true,
+              differs: valuesDiffer(
+                selectedProperties.map((p) =>
+                  p.pricing.monthlyInstallment && p.pricing.downPaymentPct
+                    ? `${p.pricing.monthlyInstallment}-${p.pricing.downPaymentPct}`
+                    : ''
+                )
+              ),
+              cells: selectedProperties.map((p) => {
+                const hasBasis =
+                  Boolean(p.pricing.monthlyInstallment && p.pricing.monthlyInstallment > 0) &&
+                  Boolean(p.pricing.downPaymentPct && p.pricing.downPaymentPct > 0);
+                return {
+                  slug: p.slug,
+                  content: hasBasis ? (
+                    <div className="flex flex-col items-center">
+                      <span className="font-semibold text-white font-el-messiri tabular-nums">
+                        <PriceDisplay amount={p.pricing.monthlyInstallment!} />
+                      </span>
+                      {uniqueDownPayments.length > 1 && (
+                        <span className="text-xs text-slate-300 mt-1">
+                          دفعة أولى {p.pricing.downPaymentPct}%
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <span className="text-slate-400">—</span>
+                  ),
+                };
+              }),
+            },
+          ]
+        : []),
+      {
+        id: 'negotiable',
+        label: 'قابلية التفاوض',
+        hasData: true,
+        differs: valuesDiffer(selectedProperties.map((p) => p.pricing.isNegotiable)),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: (
+            <span
+              className={
+                p.pricing.isNegotiable ? 'text-emerald-300 font-bold' : 'text-white font-semibold'
+              }
+            >
+              {p.pricing.isNegotiable ? 'قابل للتفاوض' : 'السعر نهائي'}
+            </span>
+          ),
+        })),
+      },
+      {
+        id: 'status',
+        label: 'حالة التوفر',
+        hasData: true,
+        differs: valuesDiffer(selectedProperties.map((p) => p.status)),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: (
+            <span
+              className={`inline-block px-3 py-1 rounded-full text-xs font-bold text-white ${
+                p.status === 'available'
+                  ? 'bg-status-available'
+                  : p.status === 'reserved'
+                    ? 'bg-status-reserved'
+                    : p.status === 'sold'
+                      ? 'bg-status-sold'
+                      : 'bg-status-soon'
+              }`}
+            >
+              {PROPERTY_STATUS_AR[p.status]}
+            </span>
+          ),
+        })),
+      },
+    ];
+
+    const locationRows: CompareRowDef[] = [
+      {
+        id: 'type',
+        label: 'نوع الوحدة',
+        hasData: true,
+        differs: valuesDiffer(selectedProperties.map((p) => p.type)),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: <span className="font-semibold text-white">{PROPERTY_TYPE_AR[p.type]}</span>,
+        })),
+      },
+      {
+        id: 'cityDistrict',
+        label: 'المدينة والحي',
+        hasData: selectedProperties.some((p) => Boolean(p.location.district || p.location.city)),
+        differs: valuesDiffer(
+          selectedProperties.map((p) => `${p.location.city}-${p.location.district}`)
+        ),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: (
+            <span className="text-slate-200 font-medium">
+              {p.location.district}، {p.location.city}
+            </span>
+          ),
+        })),
+      },
+      {
+        id: 'project',
+        label: 'المشروع التابع له',
+        hasData: selectedProperties.some((p) => Boolean(p.project.name)),
+        differs: valuesDiffer(selectedProperties.map((p) => p.project.name)),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: p.project.slug ? (
+            <Link
+              href={`/projects/${p.project.slug}`}
+              prefetch={false}
+              className="text-gold-light font-semibold hover:underline"
+            >
+              {p.project.name}
+            </Link>
+          ) : (
+            <span className="text-slate-300 font-medium">{p.project.name}</span>
+          ),
+        })),
+      },
+    ];
+
+    const specRows: CompareRowDef[] = [
+      {
+        id: 'area',
+        label: 'المساحة الإجمالية',
+        hasData: selectedProperties.some((p) => p.specs.area > 0),
+        differs: valuesDiffer(selectedProperties.map((p) => formatAreaWithUnit(p.specs.area))),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          badge: winners.largestArea === p.slug ? 'أكبر مساحة' : null,
+          content: (
+            <span className="font-bold text-white tabular-nums">
+              {formatAreaWithUnit(p.specs.area)}
+            </span>
+          ),
+        })),
+      },
+      {
+        id: 'bedrooms',
+        label: 'غرف النوم',
+        hasData: selectedProperties.some((p) => p.specs.bedrooms > 0),
+        differs: valuesDiffer(selectedProperties.map((p) => p.specs.bedrooms)),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          badge: winners.mostBedrooms === p.slug ? 'الأكثر غرفاً' : null,
+          content: (
+            <span className="font-bold text-white tabular-nums">{p.specs.bedrooms} غرف</span>
+          ),
+        })),
+      },
+      {
+        id: 'bathrooms',
+        label: 'دورات المياه',
+        hasData: selectedProperties.some((p) => p.specs.bathrooms > 0),
+        differs: valuesDiffer(selectedProperties.map((p) => p.specs.bathrooms)),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: (
+            <span className="font-semibold text-white tabular-nums">
+              {p.specs.bathrooms} حمامات
+            </span>
+          ),
+        })),
+      },
+      {
+        id: 'livingRooms',
+        label: 'الصالات',
+        hasData: selectedProperties.some((p) => Boolean(p.specs.livingRooms && p.specs.livingRooms > 0)),
+        differs: valuesDiffer(selectedProperties.map((p) => p.specs.livingRooms || '')),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: p.specs.livingRooms ? (
+            <span className="font-semibold text-white tabular-nums">
+              {p.specs.livingRooms} صالة
+            </span>
+          ) : (
+            <span className="text-slate-400">—</span>
+          ),
+        })),
+      },
+      {
+        id: 'floor',
+        label: 'الدور',
+        hasData: selectedProperties.some(
+          (p) => p.specs.floor !== undefined && p.specs.floor !== null
+        ),
+        differs: valuesDiffer(selectedProperties.map((p) => p.specs.floor ?? '')),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content:
+            p.specs.floor !== undefined && p.specs.floor !== null ? (
+              <span className="font-semibold text-white tabular-nums">
+                {p.specs.floor === 0 ? 'الأرضي' : `الدور ${p.specs.floor}`}
+              </span>
+            ) : (
+              <span className="text-slate-400">—</span>
+            ),
+        })),
+      },
+      {
+        id: 'parking',
+        label: 'مواقف السيارات',
+        hasData: selectedProperties.some(
+          (p) => typeof p.specs.parking === 'number' && p.specs.parking >= 0
+        ),
+        differs: valuesDiffer(selectedProperties.map((p) => p.specs.parking ?? '')),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content:
+            typeof p.specs.parking === 'number' && p.specs.parking > 0 ? (
+              <span className="font-semibold text-emerald-300 tabular-nums">
+                {p.specs.parking} موقف خاص
+              </span>
+            ) : p.specs.parking === 0 ? (
+              <span className="text-rose-300 font-semibold">غير متوفر</span>
+            ) : (
+              <span className="text-slate-400">غير محدد</span>
+            ),
+        })),
+      },
+      {
+        id: 'direction',
+        label: 'الواجهة',
+        hasData: selectedProperties.some((p) => Boolean(p.specs.direction?.trim())),
+        differs: valuesDiffer(selectedProperties.map((p) => p.specs.direction || '')),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: p.specs.direction?.trim() ? (
+            <span className="font-semibold text-white">
+              {DIRECTION_AR[p.specs.direction] || p.specs.direction}
+            </span>
+          ) : (
+            <span className="text-slate-400">—</span>
+          ),
+        })),
+      },
+    ];
+
+    // T13: Tri-state amenity rows (true -> متوفر, false -> غير متوفر, null -> غير محدد)
+    const amenityRows: CompareRowDef[] = allFeatures.map((feat) => {
+      const states = selectedProperties.map((p) => getAmenityTriState(p, feat));
+      return {
+        id: `feat-${feat}`,
+        label: feat,
+        hasData: states.some((s) => s !== null),
+        differs: triStateValuesDiffer(states),
+        cells: selectedProperties.map((p, idx) => {
+          const state = states[idx];
+          return {
+            slug: p.slug,
+            content:
+              state === true ? (
                 <span className="inline-flex items-center gap-1 text-emerald-300 font-bold">
                   <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>متوفر</span>
                 </span>
+              ) : state === false ? (
+                <span className="inline-flex items-center gap-1 text-rose-300 font-semibold">
+                  <X className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>غير متوفر</span>
+                </span>
               ) : (
-                <span className="text-slate-400">—</span>
+                <span className="inline-flex items-center gap-1 text-slate-400">
+                  <Minus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>غير محدد</span>
+                </span>
               ),
-            })),
-          },
-        ],
+          };
+        }),
+      };
+    });
+
+    // T16: Media rows render ONLY when at least one column actually has data
+    const mediaRows: CompareRowDef[] = [
+      {
+        id: 'virtualTour',
+        label: 'جولة افتراضية 360°',
+        hasData: selectedProperties.some((p) => Boolean(p.media.virtualTour)),
+        differs: valuesDiffer(selectedProperties.map((p) => Boolean(p.media.virtualTour))),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: p.media.virtualTour ? (
+            <a
+              href={p.media.virtualTour}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-emerald-300 hover:text-white font-bold transition-colors"
+            >
+              <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>استعراض الجولة</span>
+            </a>
+          ) : (
+            <span className="text-slate-400">—</span>
+          ),
+        })),
+      },
+      {
+        id: 'floorPlan',
+        label: 'مخطط هندسي للوحدة',
+        hasData: selectedProperties.some((p) => Boolean(p.media.floorPlan)),
+        differs: valuesDiffer(selectedProperties.map((p) => Boolean(p.media.floorPlan))),
+        cells: selectedProperties.map((p) => ({
+          slug: p.slug,
+          content: p.media.floorPlan ? (
+            <a
+              href={p.media.floorPlan}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-emerald-300 hover:text-white font-bold transition-colors"
+            >
+              <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>عرض المخطط</span>
+            </a>
+          ) : (
+            <span className="text-slate-400">—</span>
+          ),
+        })),
       },
     ];
 
-    return sections;
+    const sections: CompareSectionDef[] = [
+      { id: 'pricing', title: 'الأسعار والتمويل', rows: pricingRows.filter((r) => r.hasData !== false) },
+      { id: 'location', title: 'الموقع والتصنيف', rows: locationRows.filter((r) => r.hasData !== false) },
+      { id: 'specs', title: 'المساحة والتوزيع الداخلي', rows: specRows.filter((r) => r.hasData !== false) },
+      {
+        id: 'features',
+        title: 'المرافق والوسائط التفاعلية',
+        rows: [...amenityRows, ...mediaRows].filter((r) => r.hasData !== false),
+      },
+    ];
+
+    return sections.filter((s) => s.rows.length > 0);
   }, [selectedProperties]);
 
-  // Build structured comparison sections for Projects
+  // Build structured comparison sections for Projects (T1, T3, T16)
   const projectSections = useMemo<CompareSectionDef[]>(() => {
     if (selectedProjects.length === 0) return [];
     const winners = computeProjectWinners(selectedProjects);
 
-    return [
+    const sections: CompareSectionDef[] = [
       {
         id: 'proj-pricing',
         title: 'الأسعار وحالة المشروع',
@@ -809,6 +1037,7 @@ export default function CompareClient({
           {
             id: 'minPrice',
             label: 'الأسعار تبدأ من',
+            hasData: selectedProjects.some((p) => p.priceRange.min > 0),
             differs: valuesDiffer(selectedProjects.map((p) => p.priceRange.min)),
             cells: selectedProjects.map((p) => ({
               slug: p.slug,
@@ -826,6 +1055,7 @@ export default function CompareClient({
           {
             id: 'maxPrice',
             label: 'أعلى سعر للوحدات',
+            hasData: selectedProjects.some((p) => p.priceRange.max > 0),
             differs: valuesDiffer(selectedProjects.map((p) => p.priceRange.max)),
             cells: selectedProjects.map((p) => ({
               slug: p.slug,
@@ -842,6 +1072,7 @@ export default function CompareClient({
           {
             id: 'projStatus',
             label: 'حالة المشروع',
+            hasData: true,
             differs: valuesDiffer(selectedProjects.map((p) => p.status)),
             cells: selectedProjects.map((p) => ({
               slug: p.slug,
@@ -863,13 +1094,18 @@ export default function CompareClient({
           {
             id: 'completion',
             label: 'تاريخ التسليم',
+            hasData: selectedProjects.some((p) => Boolean(p.specs.completionDate?.trim())),
             differs: valuesDiffer(selectedProjects.map((p) => p.specs.completionDate)),
             cells: selectedProjects.map((p) => ({
               slug: p.slug,
-              content: <span className="font-semibold text-white tabular-nums">{p.specs.completionDate}</span>,
+              content: (
+                <span className="font-semibold text-white tabular-nums">
+                  {p.specs.completionDate || '—'}
+                </span>
+              ),
             })),
           },
-        ],
+        ].filter((r) => r.hasData !== false),
       },
       {
         id: 'proj-location',
@@ -878,7 +1114,10 @@ export default function CompareClient({
           {
             id: 'projCity',
             label: 'المدينة والحي',
-            differs: valuesDiffer(selectedProjects.map((p) => `${p.location.city}-${p.location.district}`)),
+            hasData: true,
+            differs: valuesDiffer(
+              selectedProjects.map((p) => `${p.location.city}-${p.location.district}`)
+            ),
             cells: selectedProjects.map((p) => ({
               slug: p.slug,
               content: (
@@ -890,24 +1129,30 @@ export default function CompareClient({
           },
           {
             id: 'totalUnits',
-            label: 'إجمالي الوحدات',
+            label: 'الوحدات المعروضة',
+            hasData: true,
             differs: valuesDiffer(selectedProjects.map((p) => p.specs.totalUnits)),
             cells: selectedProjects.map((p) => ({
               slug: p.slug,
               badge: winners.mostTotalUnits === p.slug ? 'الأكبر عدداً' : null,
-              content: <span className="font-bold text-white tabular-nums">{p.specs.totalUnits} وحدة</span>,
+              content: (
+                <span className="font-bold text-white tabular-nums">
+                  {formatProjectInventoryCell(p, 'total')}
+                </span>
+              ),
             })),
           },
           {
             id: 'availableUnits',
             label: 'الوحدات المتاحة الآن',
+            hasData: true,
             differs: valuesDiffer(selectedProjects.map((p) => p.specs.availableUnits)),
             cells: selectedProjects.map((p) => ({
               slug: p.slug,
               badge: winners.mostAvailable === p.slug ? 'الأكثر توفراً' : null,
               content: (
                 <span className="font-bold text-emerald-300 tabular-nums">
-                  {p.specs.availableUnits} وحدة
+                  {formatProjectInventoryCell(p, 'available')}
                 </span>
               ),
             })),
@@ -921,27 +1166,31 @@ export default function CompareClient({
           {
             id: 'brochure',
             label: 'بروشور المشروع (PDF)',
-            differs: valuesDiffer(selectedProjects.map((p) => Boolean(p.brochureUrl))),
-            cells: selectedProjects.map((p) => ({
-              slug: p.slug,
-              content: p.brochureUrl ? (
-                <a
-                  href={p.brochureUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-gold-light hover:text-white transition-colors"
-                >
-                  <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>تحميل البروشور</span>
-                </a>
-              ) : (
-                <span className="text-slate-400">عند الطلب</span>
-              ),
-            })),
+            hasData: true,
+            differs: valuesDiffer(selectedProjects.map((p) => resolveProjectBrochure(p).isPdf)),
+            cells: selectedProjects.map((p) => {
+              const brochure = resolveProjectBrochure(p);
+              return {
+                slug: p.slug,
+                content: (
+                  <a
+                    href={brochure.href}
+                    target={brochure.external ? '_blank' : undefined}
+                    rel={brochure.external ? 'noopener noreferrer' : undefined}
+                    download={brochure.downloadName}
+                    className="inline-flex items-center gap-2 text-sm font-bold text-gold-light hover:text-white transition-colors"
+                  >
+                    <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{brochure.isPdf ? 'تحميل البروشور' : 'طلب عبر واتساب'}</span>
+                  </a>
+                ),
+              };
+            }),
           },
           {
             id: 'plansCount',
             label: 'المخططات الهندسية',
+            hasData: selectedProjects.some((p) => Boolean(p.media.floorPlans?.length)),
             differs: valuesDiffer(selectedProjects.map((p) => p.media.floorPlans?.length || 0)),
             cells: selectedProjects.map((p) => ({
               slug: p.slug,
@@ -955,9 +1204,11 @@ export default function CompareClient({
                 ),
             })),
           },
-        ],
+        ].filter((r) => r.hasData !== false),
       },
     ];
+
+    return sections.filter((s) => s.rows.length > 0);
   }, [selectedProjects]);
 
   const activeSections = activeTab === 'properties' ? propertySections : projectSections;
@@ -1015,7 +1266,7 @@ export default function CompareClient({
           statusClass: propertyStatusClass(p.status),
           location: `${p.location.district}، ${p.location.city}`,
           specs: [
-            { key: 'area', Icon: Ruler, text: `${formatNumberAr(p.specs.area)} م²` },
+            { key: 'area', Icon: Ruler, text: formatAreaWithUnit(p.specs.area) },
             { key: 'beds', Icon: Bed, text: `${p.specs.bedrooms} غرف` },
             { key: 'baths', Icon: Bath, text: `${p.specs.bathrooms} حمامات` },
           ],
@@ -1042,7 +1293,7 @@ export default function CompareClient({
         }));
 
   return (
-    <main className="min-h-screen bg-[#060D1A] text-white relative overflow-x-clip" dir="rtl">
+    <main className="compare-page-root min-h-screen bg-[#060D1A] text-white relative overflow-x-clip" dir="rtl">
       {/* 1. Cinematic Full-Bleed Architectural Hero */}
       <section className="relative w-full bg-[#060D1A] pt-20 pb-16 sm:pb-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none select-none">
@@ -1177,6 +1428,44 @@ export default function CompareClient({
               )}
             </div>
           </div>
+
+          {/* T19: Visible maximum limit notice right near counter */}
+          {limitNotice && (
+            <div
+              role="status"
+              className="mt-4 flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-amber-200 text-sm font-semibold font-el-messiri"
+            >
+              <span>{limitNotice}</span>
+              <button
+                type="button"
+                onClick={() => setLimitNotice(null)}
+                aria-label="إغلاق التنبيه"
+                className="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center shrink-0 cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          {/* T17: One-click chip to carry shared project into Projects tab when 2+ units belong to the same project */}
+          {activeTab === 'properties' && suggestedProjectsToAdd.length > 0 && (
+            <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-slate-300 font-el-messiri">
+                مقارنة المشروع أيضاً:
+              </span>
+              {suggestedProjectsToAdd.map((proj) => (
+                <button
+                  key={proj.slug}
+                  type="button"
+                  onClick={() => handleToggleProject(proj)}
+                  className="h-11 px-4 rounded-xl bg-gold-primary/15 hover:bg-gold-primary/25 border border-gold-primary/45 text-gold-light text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors font-el-messiri"
+                >
+                  <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>أضف «{proj.name}» إلى مقارنة المشاريع</span>
+                </button>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* 3. Empty State (Helpful 1-click starter) */}
@@ -1195,11 +1484,11 @@ export default function CompareClient({
                 اختر حتى 4 {activeTab === 'properties' ? 'وحدات سكنية' : 'مشاريع عقارية'} لمقارنة الأسعار والمساحات والمواصفات جنباً إلى جنب.
               </p>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 w-full max-w-[36rem] mx-auto">
               <button
                 type="button"
                 onClick={() => setPickerOpen(true)}
-                className="h-11 pf-control text-sm sm:text-base font-bold btn-premium-gold rounded-full flex items-center gap-2 cursor-pointer font-el-messiri"
+                className="w-full h-11 pf-control text-sm sm:text-base font-bold btn-premium-gold rounded-full flex items-center justify-center gap-2 cursor-pointer font-el-messiri whitespace-nowrap"
               >
                 <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{activeTab === 'properties' ? 'اختر وحدات للمقارنة' : 'اختر مشاريع للمقارنة'}</span>
@@ -1207,9 +1496,9 @@ export default function CompareClient({
               <button
                 type="button"
                 onClick={handleQuickCompareDefaults}
-                className="h-11 pf-control text-sm sm:text-base font-bold btn-premium-glass rounded-full flex items-center gap-2 cursor-pointer font-el-messiri"
+                className="w-full h-11 pf-control text-sm sm:text-base font-bold btn-premium-glass rounded-full flex items-center justify-center gap-2 cursor-pointer font-el-messiri whitespace-nowrap"
               >
-                <Sparkles className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
+                <Zap className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
                 <span>مقارنة سريعة لأبرز الخيارات</span>
               </button>
             </div>
@@ -1481,6 +1770,26 @@ export default function CompareClient({
                   </div>
                 </section>
               ))}
+
+              {/* T16: Honest on-request notice when interactive tour/plans are not yet uploaded */}
+              {missingInteractiveMediaNotice && (
+                <div className="bg-[#081427] border border-gold-primary/30 rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <p className="text-sm font-semibold text-slate-200 font-el-messiri text-center sm:text-start">
+                    {missingInteractiveMediaNotice}
+                  </p>
+                  <a
+                    href={buildWhatsAppUrl(
+                      `السلام عليكم، أرغب في طلب الجولة الافتراضية أو المخططات الهندسية للوحدات المقارنة: ${selectedProperties.map((p) => p.title).join(' ، ')}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-11 pf-control px-4 text-sm font-bold bg-[#137347] hover:bg-[#0F5D39] text-white rounded-xl inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap font-el-messiri transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
+                    <span>اطلبها عبر واتساب</span>
+                  </a>
+                </div>
+              )}
 
               {/* Desktop Conversion CTA Row */}
               <section className="bg-[#081427] border border-gold-primary/40 rounded-2xl p-6 shadow-xl">
@@ -1769,6 +2078,26 @@ export default function CompareClient({
                   </div>
                 </section>
               ))}
+
+              {/* T16: Honest on-request notice on mobile when interactive tour/plans are not yet uploaded */}
+              {missingInteractiveMediaNotice && (
+                <div className="bg-[#081427] border border-gold-primary/30 rounded-2xl p-4 flex flex-col items-center gap-3 text-center">
+                  <p className="text-sm font-semibold text-slate-200 font-el-messiri">
+                    {missingInteractiveMediaNotice}
+                  </p>
+                  <a
+                    href={buildWhatsAppUrl(
+                      `السلام عليكم، أرغب في طلب الجولة الافتراضية أو المخططات الهندسية للوحدات المقارنة: ${selectedProperties.map((p) => p.title).join(' ، ')}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full h-11 pf-control text-sm font-bold bg-[#137347] hover:bg-[#0F5D39] text-white rounded-xl inline-flex items-center justify-center gap-2 font-el-messiri transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
+                    <span>اطلبها عبر واتساب</span>
+                  </a>
+                </div>
+              )}
 
               {/* Synced Final Track: Mobile Decision & Conversion CTAs */}
               <section className="space-y-3 pt-2">

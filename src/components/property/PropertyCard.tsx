@@ -4,45 +4,19 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { Property } from '@/lib/mockData';
+import { formatAreaWithUnit, getUnitTypeLabel } from '@/lib/propertyFormat';
 import { Bed, Bath, Ruler, MapPin, ArrowLeft, Building2 } from 'lucide-react';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
-import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
 import CompareToggleButton from '@/components/compare/CompareToggleButton';
 
 interface PropertyCardProps {
   property: Property;
+  loadMedia?: boolean;
 }
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 1.0,
-      ease: LUXURY_EASE,
-      staggerChildren: 0.1
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.85, ease: LUXURY_EASE }
-  }
-};
-
-export default function PropertyCard({ property }: PropertyCardProps) {
-  // Format area with English numerals
-  const formatArea = (area: number) => {
-    return `${new Intl.NumberFormat('en-US').format(area)} م²`;
-  };
-
+export default function PropertyCard({ property, loadMedia = true }: PropertyCardProps) {
   // Get realistic property image based on type
   const getPropertyImage = (type: Property['type']) => {
     switch (type) {
@@ -90,11 +64,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
   };
 
   return (
-    <motion.div 
-      variants={cardVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={SECTION_VIEWPORT}
+    <ScrollReveal
       className="group relative flex flex-col h-full bg-[#081427]/88 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/30 transition-all duration-500 shadow-[0_14px_38px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.1)] hover:-translate-y-2 hover:border-gold-primary/60 hover:bg-[#0B1B34]/92 hover:shadow-[0_24px_50px_rgba(0,0,0,0.6),0_0_20px_rgba(201,169,110,0.12)]"
     >
       {/* Top Gold Shimmer Bar */}
@@ -117,7 +87,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
 
           <div className="flex items-center justify-between gap-2">
             <span className="px-3 py-1 text-xs font-bold text-white bg-slate-900/85 backdrop-blur-md border border-white/10 rounded-md uppercase">
-              {property.type === 'annex' ? 'ملحق روف' : property.type === 'villa' ? 'فيلا مستقلة' : property.type === 'penthouse' ? 'بنتهاوس' : 'شقة سكنية'}
+              {getUnitTypeLabel(property.type)}
             </span>
             <div className="pointer-events-auto">
               <CompareToggleButton
@@ -136,31 +106,34 @@ export default function PropertyCard({ property }: PropertyCardProps) {
         </div>
 
         {/* Premium Image with slow pan/scale effect on hover */}
-        <Image 
-          src={property.media.thumbnail || getPropertyImage(property.type)} 
-          alt={property.title}
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition-transform duration-[6000ms] ease-luxury group-hover:scale-112 z-0"
-        />
+        {loadMedia && (
+          <Image 
+            src={property.media.thumbnail || getPropertyImage(property.type)} 
+            alt={property.title}
+            fill
+            loading="lazy"
+            sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 28vw"
+            className="object-cover transition-transform duration-[6000ms] ease-luxury group-hover:scale-112 z-0"
+          />
+        )}
       </div>
 
       {/* Card Body */}
       <div className="flex flex-col flex-1 p-4 text-start justify-between min-w-0">
         <div>
           {/* Project Name */}
-          <motion.div variants={itemVariants} className="flex items-center gap-2 mb-2 text-base font-semibold text-text-muted">
+          <div className="flex items-center gap-2 mb-2 text-base font-semibold text-text-muted">
             <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span className="line-clamp-1">{property.project.name}</span>
-          </motion.div>
+          </div>
 
           {/* Title */}
-          <motion.h3 variants={itemVariants} className="text-base font-bold text-text-primary mb-3 line-clamp-1 leading-snug group-hover:text-gold-light transition-colors">
+          <h3 className="text-base font-bold text-text-primary mb-3 line-clamp-1 leading-snug group-hover:text-gold-light transition-colors">
             {property.title}
-          </motion.h3>
+          </h3>
 
           {/* Key Specs Icons (Always 3 columns in a single compact row) */}
-          <motion.div variants={itemVariants} className="grid grid-cols-3 gap-1 py-2 px-1 sm:px-2 rounded-xl bg-white/[0.04] border border-white/10 mb-3 text-sm text-text-secondary">
+          <div className="grid grid-cols-3 gap-1 py-2 px-1 sm:px-2 rounded-xl bg-white/[0.04] border border-white/10 mb-3 text-sm text-text-secondary">
             <div className="flex flex-col items-center justify-center gap-1 text-center min-w-0">
               <span className="text-xs text-text-muted uppercase">الغرف</span>
               <div className="flex items-center gap-1">
@@ -179,14 +152,14 @@ export default function PropertyCard({ property }: PropertyCardProps) {
               <span className="text-xs text-text-muted uppercase">المساحة</span>
               <div className="flex items-center gap-1">
                 <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{formatArea(property.specs.area)}</span>
+                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{formatAreaWithUnit(property.specs.area)}</span>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Bottom Row: Price and Button (Wraps cleanly on ultra-narrow screens) */}
-        <motion.div variants={itemVariants} className="border-t border-white/10 pt-3 mt-auto flex flex-wrap items-center justify-between gap-2 min-w-0">
+        <div className="border-t border-white/10 pt-3 mt-auto flex flex-wrap items-center justify-between gap-2 min-w-0">
           <div className="text-start min-w-0">
             <span className="text-sm text-text-muted block leading-none mb-1">السعر الإجمالي</span>
             <span className="text-base font-bold text-gold-primary font-el-messiri whitespace-nowrap leading-none block">
@@ -195,13 +168,14 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           </div>
           <Link
             href={`/property/${property.slug}`}
+            prefetch={false}
             className="shrink-0 flex items-center justify-center gap-2 py-2 px-6 h-9 text-base font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md whitespace-nowrap"
           >
             <span>عرض التفاصيل</span>
             <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300" />
           </Link>
-        </motion.div>
+        </div>
       </div>
-    </motion.div>
+    </ScrollReveal>
   );
 }

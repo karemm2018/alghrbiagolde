@@ -14,7 +14,6 @@ import {
   MapPin,
   CircleDollarSign,
   Layers,
-  Sparkles,
   Eye,
   Loader2,
   Check,

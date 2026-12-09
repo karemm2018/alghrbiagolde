@@ -1,14 +1,13 @@
-'use client';
-
+// src/components/home/WhyUsSection.tsx (Zero-JS Server Component, T26)
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Award, ShieldCheck, Clock, Wrench } from 'lucide-react';
-import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
+import {
+  NavAwardIcon as Award,
+  NavShieldCheckIcon as ShieldCheck,
+  NavClockIcon as Clock,
+  NavWrenchIcon as Wrench,
+} from '@/components/ui/NavIcons';
 
 export default function WhyUsSection() {
-  const shouldReduceMotion = useReducedMotion();
-  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
-
   const CARDS = [
     {
       icon: Award,
@@ -46,45 +45,25 @@ export default function WhyUsSection() {
       <div className="absolute bottom-0 end-1/4 w-[25rem] h-[25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none" />
 
       <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={SECTION_VIEWPORT}
-          variants={createStaggerContainer(0.16, 0.06)}
-          className="flex flex-col items-center text-center mb-12"
-        >
-          <motion.span
-            variants={fadeUpVariants}
-            className="inline-block py-2 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-4"
-          >
+        <div className="flex flex-col items-center text-center mb-12">
+          <span className="inline-block py-2 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-4">
             سر تميزنا
-          </motion.span>
-          <motion.h2
-            variants={fadeUpVariants}
-            className="pf-type-h2 font-bold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri"
-          >
+          </span>
+          <h2 className="pf-type-h2 font-bold text-[#060D1A] liquid-gold-heading leading-tight font-el-messiri">
             لماذا الغربية الذهبية؟
-          </motion.h2>
-        </motion.div>
+          </h2>
+        </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={SECTION_VIEWPORT}
-          variants={createStaggerContainer(0.16, 0.08)}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-start"
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-start">
           {CARDS.map((card, idx) => {
             const IconComp = card.icon;
             return (
-              <motion.article
+              <article
                 key={idx}
-                variants={fadeUpVariants}
                 className="group relative p-6 bg-white border border-gold-primary/35 hover:border-gold-primary/70 rounded-2xl shadow-[0_14px_36px_rgba(6,13,26,0.06)] hover:shadow-[0_22px_50px_rgba(201,169,110,0.16)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-start text-start h-full"
               >
                 <div className="absolute top-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-gold-primary/70 to-transparent" />
 
-                {/* Top Bar: Icon on Start + Smart Key Highlight Badge on End */}
                 <div className="w-full flex items-center justify-between gap-3 mb-6">
                   <div className="w-12 h-12 rounded-xl bg-gold-primary/10 border border-gold-primary/30 flex items-center justify-center text-gold-deep shrink-0 group-hover:bg-gold-primary/15 transition-colors duration-300">
                     <IconComp className="w-6 h-6 text-gold-deep" aria-hidden="true" />
@@ -101,10 +80,10 @@ export default function WhyUsSection() {
                 <p className="pf-type-caption text-slate-600 leading-relaxed font-el-messiri">
                   {card.desc}
                 </p>
-              </motion.article>
+              </article>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

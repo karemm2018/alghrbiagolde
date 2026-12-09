@@ -25,6 +25,7 @@ export interface Property {
     view?: string;
     direction?: 'north' | 'south' | 'east' | 'west' | 'corner';
     features?: string[];
+    amenitiesMap?: Record<string, true | false | null>;
   };
   pricing: {
     price: number;
@@ -33,6 +34,7 @@ export interface Property {
     isNegotiable: boolean;
     downPaymentPct?: number;
     monthlyInstallment?: number;
+    financingTermYears?: number;
   };
   media: {
     images: string[];
@@ -43,7 +45,13 @@ export interface Property {
   };
   description: string;
   publishedAt: string;
+  updatedAt?: string;
   featured: boolean;
+  seo?: {
+    title?: string;
+    description?: string;
+    ogImage?: string;
+  };
 }
 
 export interface Project {
@@ -68,10 +76,19 @@ export interface Project {
   specs: {
     totalUnits: number;
     availableUnits: number;
+    publishedUnits?: number;
+    declaredTotalUnits?: number;
+    declaredAvailableUnits?: number;
     completionDate: string;
   };
   featured: boolean;
   brochureUrl?: string;
+  updatedAt?: string;
+  seo?: {
+    title?: string;
+    description?: string;
+    ogImage?: string;
+  };
 }
 
 export const PROJECTS: Project[] = [

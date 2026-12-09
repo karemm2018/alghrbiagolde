@@ -767,3 +767,10 @@ html { font-size: 100%; }
     display: inline;
   }
 }
+
+/* Hide floating contact medallions on /compare mobile (<1024px) via pure CSS so FloatingContact stays zero-JS */
+@media (max-width: 63.99rem) {
+  body:has(.compare-page-root) .floating-contact-fab {
+    display: none !important;
+  }
+}

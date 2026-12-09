@@ -1,23 +1,24 @@
 // src/components/layout/Footer.tsx
 import React from 'react';
-import Image from 'next/image';
+import ServerImage from '@/components/ui/ServerImage';
 import Link from 'next/link';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 import { CONTACT_INFO, buildWhatsAppUrl } from '@/lib/contact';
 import {
-  Phone,
-  Mail,
-  MapPin,
-  Building2,
-  Home,
-  Building,
-  Layers,
-  Info,
-  PhoneCall,
-} from 'lucide-react';
+  NavPhoneIcon as Phone,
+  NavMailIcon as Mail,
+  NavMapPinIcon as MapPin,
+  NavBuilding2Icon as Building2,
+  NavHomeIcon as Home,
+  NavBuildingIcon as Building,
+  NavLayersIcon as Layers,
+  NavInfoIcon as Info,
+  NavPhoneCallIcon as PhoneCall,
+  NavCompareIcon as ArrowLeftRight,
+} from '@/components/ui/NavIcons';
 import {
   InstagramIcon,
   LinkedinIcon,
-  FacebookIcon,
   YoutubeIcon,
 } from '@/components/ui/SocialIcons';
 
@@ -25,6 +26,7 @@ const QUICK_LINKS = [
   { href: '/', label: 'الرئيسية', Icon: Home },
   { href: '/properties', label: 'الوحدات العقارية', Icon: Building },
   { href: '/projects', label: 'مشاريعنا', Icon: Layers },
+  { href: '/compare', label: 'المقارنة الذكية', Icon: ArrowLeftRight },
   { href: '/about', label: 'من نحن', Icon: Info },
   { href: '/contact', label: 'تواصل معنا', Icon: PhoneCall },
 ];
@@ -34,6 +36,17 @@ const FEATURED_PROJECTS = [
   { href: '/property/saeed-plan-premium-villa', label: 'فيلا مخطط السعيد' },
   { href: '/projects/amal-stars', label: 'مشروع أمل ستارز' },
 ];
+
+const SOCIAL_ICON_MAP = {
+  instagram: <InstagramIcon className="w-4 h-4" />,
+  x: (
+    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  ),
+  linkedin: <LinkedinIcon className="w-4 h-4" />,
+  youtube: <YoutubeIcon className="w-4 h-4" />,
+} as const;
 
 const SOCIAL_LINKS = [
   {
@@ -46,40 +59,12 @@ const SOCIAL_LINKS = [
       </svg>
     ),
   },
-  {
-    href: 'https://instagram.com/alghrbiagolden',
-    label: 'Instagram',
-    external: true,
-    icon: <InstagramIcon className="w-4 h-4" />,
-  },
-  {
-    href: 'https://x.com/alghrbiagolden',
-    label: 'X (Twitter)',
-    external: true,
-    icon: (
-      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    ),
-  },
-  {
-    href: 'https://linkedin.com/company/alghrbiagolden',
-    label: 'LinkedIn',
-    external: true,
-    icon: <LinkedinIcon className="w-4 h-4" />,
-  },
-  {
-    href: '#',
-    label: 'Facebook',
-    external: false,
-    icon: <FacebookIcon className="w-4 h-4" />,
-  },
-  {
-    href: 'https://youtube.com/@alghrbiagolden',
-    label: 'YouTube',
-    external: true,
-    icon: <YoutubeIcon className="w-4 h-4" />,
-  },
+  ...SITE_CONFIG.socials.map((s) => ({
+    href: s.href,
+    label: s.label,
+    external: s.external,
+    icon: SOCIAL_ICON_MAP[s.id],
+  })),
 ];
 
 export default function Footer() {
@@ -103,12 +88,12 @@ export default function Footer() {
             <div className="inline-flex items-center gap-3 w-fit group">
               <Link
                 href="/"
-                aria-label="الغربية الذهبية - الرئيسية"
+                aria-label={`${SITE_CONFIG.brandName} - الرئيسية`}
                 className="relative w-11 h-11 flex items-center justify-center shrink-0"
               >
-                <Image
-                  src="/logo-new.webp"
-                  alt="الغربية الذهبية"
+                <ServerImage
+                  src={SITE_CONFIG.logoPath}
+                  alt={SITE_CONFIG.brandName}
                   width={44}
                   height={44}
                   className="object-contain"
@@ -119,10 +104,10 @@ export default function Footer() {
                   href="/"
                   className="block text-base font-bold text-white group-hover:text-gold-light transition-colors leading-tight font-el-messiri"
                 >
-                  الغربية الذهبية
+                  {SITE_CONFIG.brandName}
                 </Link>
                 <p className="text-xs text-gold-primary/85 tracking-[0.2em] font-serif uppercase font-medium mt-1">
-                  GOLDEN WESTERN
+                  {SITE_CONFIG.brandNameEn}
                 </p>
               </div>
             </div>
@@ -135,7 +120,7 @@ export default function Footer() {
             <div className="grid grid-cols-2 gap-3 pt-2 w-full max-w-[24rem]">
               <div className="min-h-[8.5rem] h-full flex flex-col justify-between gap-3 p-4 rounded-lg bg-[#081427]/92 border border-gold-primary/40 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)]">
                 <div className="w-full h-12 bg-white rounded-md px-3 py-2 flex items-center justify-center shadow-sm">
-                  <Image
+                  <ServerImage
                     src="/fal.webp"
                     alt="ترخيص فال العقاري"
                     width={96}
@@ -146,14 +131,14 @@ export default function Footer() {
                 <div className="min-w-0 text-center">
                   <span className="block text-xs text-slate-300 leading-snug">الترخيص العقاري (فال)</span>
                   <span className="block text-sm font-bold text-gold-light font-el-messiri tabular-nums mt-1">
-                    1200021665
+                    {SITE_CONFIG.licences.fal}
                   </span>
                 </div>
               </div>
 
               <div className="min-h-[8.5rem] h-full flex flex-col justify-between gap-3 p-4 rounded-lg bg-[#081427]/92 border border-gold-primary/40 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)]">
                 <div className="w-full h-12 bg-white rounded-md px-3 py-2 flex items-center justify-center shadow-sm">
-                  <Image
+                  <ServerImage
                     src="/rega_logo.webp"
                     alt="الهيئة العامة للعقار"
                     width={112}
@@ -164,7 +149,7 @@ export default function Footer() {
                 <div className="min-w-0 text-center">
                   <span className="block text-xs text-slate-300 leading-snug">الهيئة العامة للعقار</span>
                   <span className="block text-sm font-bold text-gold-light font-el-messiri tabular-nums mt-1">
-                    1100018593
+                    {SITE_CONFIG.licences.rega}
                   </span>
                 </div>
               </div>
@@ -243,14 +228,14 @@ export default function Footer() {
               </a>
 
               <a
-                href="tel:0558837846"
+                href={CONTACT_INFO.mobileTelHref}
                 className="flex items-center gap-3 h-12 pf-control rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
                 <span className="font-normal text-white font-el-messiri tabular-nums truncate" dir="ltr">
-                  0558837846
+                  {CONTACT_INFO.mobileNumber}
                 </span>
               </a>
 
@@ -259,19 +244,19 @@ export default function Footer() {
                   <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
                 <span className="text-slate-200 font-el-messiri leading-snug">
-                  جدة، حي السلامة، طريق الأمير سلطان
+                  {SITE_CONFIG.address.full}
                 </span>
               </div>
 
               <a
-                href="mailto:info@alghrbia.sa"
+                href={CONTACT_INFO.emailHref}
                 className="flex items-center gap-3 h-12 pf-control rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
                 <span className="text-slate-200 font-el-messiri truncate" dir="ltr">
-                  info@alghrbia.sa
+                  {CONTACT_INFO.email}
                 </span>
               </a>
             </div>
@@ -284,14 +269,14 @@ export default function Footer() {
         <div className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-6 text-center md:text-start">
           <div className="space-y-1 font-el-messiri">
             <ul className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 text-base text-slate-200 list-none p-0 m-0">
-              <li className="font-semibold text-white">شركة الغربية الذهبية للتطوير العقاري</li>
+              <li className="font-semibold text-white">{SITE_CONFIG.legalName}</li>
               <li aria-hidden="true" className="text-gold-primary/60">•</li>
               <li className="text-slate-300">
-                سجل تجاري: <bdi dir="ltr" className="tabular-nums text-gold-light">4030489953</bdi>
+                سجل تجاري: <bdi dir="ltr" className="tabular-nums text-gold-light">{SITE_CONFIG.licences.commercialRegister}</bdi>
               </li>
             </ul>
             <p className="text-xs text-slate-400">
-              &copy; {new Date().getFullYear()} الغربية الذهبية. جميع الحقوق محفوظة.
+              &copy; {new Date().getFullYear()} {SITE_CONFIG.brandName}. جميع الحقوق محفوظة.
             </p>
           </div>
 

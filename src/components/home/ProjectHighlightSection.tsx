@@ -3,16 +3,26 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { MapPin, Download, ArrowLeft, Building2, Layers, Calendar, Tag, CheckCircle2, Compass } from 'lucide-react';
 import { Project } from '@/lib/mockData';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
-import { SECTION_VIEWPORT, createFadeUpVariants, createStaggerContainer } from '@/lib/motion';
 import { useSectionPreload } from '@/hooks/useSectionPreload';
 import CompareToggleButton from '@/components/compare/CompareToggleButton';
 import InteractiveMarqueeCarousel from '@/components/ui/InteractiveMarqueeCarousel';
+import { resolveProjectBrochure } from '@/lib/brochures';
+
+function formatProjectUnitsSummary(project: Project): string {
+  const published = project.specs.publishedUnits ?? project.specs.availableUnits;
+  const declared = project.specs.declaredAvailableUnits;
+  if (declared && declared > published && published > 0) {
+    return `${published} معروضة من ${declared}`;
+  }
+  return `${project.specs.availableUnits} وحدة`;
+}
 
 function FeaturedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
+  const brochure = resolveProjectBrochure(project);
   return (
     <div className="group relative w-full bg-[#081427]/88 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/45 shadow-[0_18px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-gold-primary/75 transition-all duration-500 mb-12">
       <div className="absolute top-0 start-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
@@ -73,7 +83,7 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
                 </div>
               </div>
               <div className="min-w-0">
-                <span className="block text-text-muted mb-1 text-xs">إجمالي الوحدات</span>
+                <span className="block text-text-muted mb-1 text-xs">إجمالي الوحدات المعروضة</span>
                 <div className="flex items-center gap-2">
                   <Layers className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
                   <span className="font-bold text-text-primary font-el-messiri tabular-nums text-xs sm:text-sm truncate">{project.specs.totalUnits} وحدة</span>
@@ -84,8 +94,14 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
                 <div className="flex items-center gap-2">
                   <Tag className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
                   <span className="font-bold text-gold-primary font-el-messiri tabular-nums text-xs sm:text-sm inline-flex items-center gap-1 flex-wrap">
-                    <span>تبدأ من</span>
-                    <PriceDisplay amount={project.priceRange.min} />
+                    {project.priceRange.min > 0 ? (
+                      <>
+                        <span>تبدأ من</span>
+                        <PriceDisplay amount={project.priceRange.min} />
+                      </>
+                    ) : (
+                      <span>عند التواصل</span>
+                    )}
                   </span>
                 </div>
               </div>
@@ -93,7 +109,7 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
                 <span className="block text-text-muted mb-1 text-xs">الوحدات المتاحة</span>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" aria-hidden="true" />
-                  <span className="font-bold text-emerald-300 font-el-messiri tabular-nums text-xs sm:text-sm truncate">{project.specs.availableUnits} وحدة</span>
+                  <span className="font-bold text-emerald-300 font-el-messiri tabular-nums text-xs sm:text-sm truncate">{formatProjectUnitsSummary(project)}</span>
                 </div>
               </div>
             </div>
@@ -101,19 +117,20 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
 
           <div className="flex flex-col min-[720px]:flex-row min-[720px]:items-center gap-3 pt-2 w-full">
             <a
-              href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
-              target={project.brochureUrl ? "_blank" : undefined}
-              rel={project.brochureUrl ? "noopener noreferrer" : undefined}
-              download={!project.brochureUrl}
+              href={brochure.href}
+              target={brochure.external ? "_blank" : undefined}
+              rel={brochure.external ? "noopener noreferrer" : undefined}
+              download={brochure.isPdf && !brochure.external ? brochure.downloadName : undefined}
               className="w-full min-[720px]:w-auto min-[720px]:flex-1 h-11 pf-control text-sm font-bold btn-premium-gold flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>تحميل البروفايل (PDF)</span>
+              <span>{brochure.isPdf ? 'تحميل البروفايل (PDF)' : 'اطلب البروفايل عبر واتساب'}</span>
             </a>
 
             <div className="flex items-center gap-3 w-full min-[720px]:w-auto min-[720px]:flex-1">
               <Link
                 href={`/projects/${project.slug}`}
+                prefetch={false}
                 className="flex-1 h-11 pf-control text-sm font-bold btn-premium-glass flex items-center justify-center text-center gap-2 leading-tight cursor-pointer font-el-messiri rounded-full whitespace-nowrap"
               >
                 <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -139,6 +156,7 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
 }
 
 function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
+  const brochure = resolveProjectBrochure(project);
   return (
     <div className="group relative flex flex-col h-full bg-[#081427]/85 backdrop-blur-md rounded-2xl overflow-hidden border border-gold-primary/25 shadow-[0_12px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-500 hover:border-gold-primary/55 hover:bg-[#0B1B34]/90 hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
       <div className="absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
@@ -164,19 +182,19 @@ function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; pr
 
       <div className="p-4 sm:p-6 flex flex-col flex-1 text-start">
         <div className="flex items-center justify-between gap-2 mb-2 min-w-0">
-          <Link href={`/projects/${project.slug}`} className="flex items-center gap-2 group/title min-w-0 flex-1">
+          <Link href={`/projects/${project.slug}`} prefetch={false} className="flex items-center gap-2 group/title min-w-0 flex-1">
             <Building2 className="w-4 h-4 text-gold-primary shrink-0" aria-hidden="true" />
             <h4 className="text-base font-bold text-text-primary line-clamp-1 group-hover:text-gold-light transition-colors duration-300 font-el-messiri">
               {project.name}
             </h4>
           </Link>
           <a
-            href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
-            target={project.brochureUrl ? "_blank" : undefined}
-            rel={project.brochureUrl ? "noopener noreferrer" : undefined}
-            download={!project.brochureUrl}
-            title="تحميل البروفايل PDF"
-            aria-label={`تحميل بروفايل ${project.name} PDF`}
+            href={brochure.href}
+            target={brochure.external ? "_blank" : undefined}
+            rel={brochure.external ? "noopener noreferrer" : undefined}
+            download={brochure.isPdf && !brochure.external ? brochure.downloadName : undefined}
+            title={brochure.isPdf ? 'تحميل البروفايل PDF' : 'اطلب البروفايل عبر واتساب'}
+            aria-label={brochure.isPdf ? `تحميل بروفايل ${project.name} PDF` : `طلب بروفايل ${project.name} عبر واتساب`}
             className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/15 hover:border-gold-primary/50 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
           >
             <Download className="w-4 h-4" />
@@ -203,7 +221,7 @@ function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; pr
           <div className="min-w-0">
             <p className="text-xs text-text-muted font-el-messiri whitespace-nowrap">يبدأ من</p>
             <p className="text-xs sm:text-sm font-bold text-gold-primary font-el-messiri tabular-nums whitespace-nowrap">
-              <PriceDisplay amount={project.priceRange.min} />
+              {project.priceRange.min > 0 ? <PriceDisplay amount={project.priceRange.min} /> : 'عند التواصل'}
             </p>
           </div>
 
@@ -221,6 +239,7 @@ function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; pr
             />
             <Link
               href={`/projects/${project.slug}`}
+              prefetch={false}
               className="py-2 px-5 min-w-[5.75rem] h-10 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri text-center whitespace-nowrap"
             >
               <span>استعرض</span>
@@ -238,12 +257,9 @@ interface ProjectHighlightSectionProps {
 }
 
 export default function ProjectHighlightSection({ projects }: ProjectHighlightSectionProps) {
-  const shouldReduceMotion = useReducedMotion();
   const { ref: preloadRef, shouldLoad: preloadMedia } = useSectionPreload<HTMLElement>();
   const [projectsViewMode, setProjectsViewMode] = useState<'grid' | 'table'>('grid');
   const projectsTableRef = useRef<HTMLDivElement>(null);
-
-  const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
 
   const featuredProject = useMemo(() => {
     return projects.find(p => p.featured) || projects[0];
@@ -277,15 +293,9 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
   return (
     <section ref={preloadRef} id="projects-section" data-pf-full-bleed className="bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 py-20">
       <div className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={SECTION_VIEWPORT}
-          variants={createStaggerContainer(0.16, 0.06)}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <motion.span variants={fadeUpVariants} className="block text-xs font-semibold text-gold-primary uppercase">مشاريعنا العقارية الكبرى</motion.span>
-          <motion.h2 variants={fadeUpVariants} className="pf-type-h2 font-bold text-text-primary mt-1 liquid-gold-heading">مجتمعات سكنية متكاملة</motion.h2>
+        <ScrollReveal className="text-center mb-12 sm:mb-16">
+          <span className="block text-xs font-semibold text-gold-primary uppercase">مشاريعنا العقارية الكبرى</span>
+          <h2 className="pf-type-h2 font-bold text-text-primary mt-1 liquid-gold-heading">مجتمعات سكنية متكاملة</h2>
 
           <div className="flex justify-center mt-6">
             <div className="flex items-center bg-bg-royal/40 border border-border-gold/15 rounded-lg p-1 shrink-0">
@@ -293,10 +303,10 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
                 type="button"
                 onClick={() => setProjectsViewMode('grid')}
                 className={`px-4 py-2 rounded-md transition-all duration-300 cursor-pointer text-sm font-semibold font-el-messiri min-h-[2.75rem] flex items-center ${
- projectsViewMode === 'grid'
- ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
- : 'text-text-muted hover:text-white'
- }`}
+                  projectsViewMode === 'grid'
+                    ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
+                    : 'text-text-muted hover:text-white'
+                }`}
               >
                 كروت العرض
               </button>
@@ -304,16 +314,16 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
                 type="button"
                 onClick={() => setProjectsViewMode('table')}
                 className={`px-4 py-2 rounded-md transition-all duration-300 cursor-pointer text-sm font-semibold font-el-messiri min-h-[2.75rem] flex items-center ${
- projectsViewMode === 'table'
- ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
- : 'text-text-muted hover:text-white'
- }`}
+                  projectsViewMode === 'table'
+                    ? 'bg-gold-primary text-bg-midnight font-bold shadow-md shadow-gold-primary/10'
+                    : 'text-text-muted hover:text-white'
+                }`}
               >
                 جدول التفاصيل
               </button>
             </div>
           </div>
-        </motion.div>
+        </ScrollReveal>
 
         {projectsViewMode === 'table' ? (
           <div ref={projectsTableRef} className="custom-table-wrapper w-full max-h-[60vh] overflow-auto rounded-2xl border-2 border-gold-primary/50 bg-[#0F2342]/90 backdrop-blur-xl shadow-2xl mb-12" dir="rtl">
@@ -362,19 +372,25 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
                     </td>
                     <td className="py-3 px-4 text-center border-x border-border-gold/10">
                       <div className="flex items-center justify-center gap-2">
-                        <a
-                          href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
-                          target={project.brochureUrl ? "_blank" : undefined}
-                          rel={project.brochureUrl ? "noopener noreferrer" : undefined}
-                          download={!project.brochureUrl}
-                          title="تحميل البروفايل PDF"
-                          aria-label="تحميل البروفايل PDF"
-                          className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/10 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
-                        >
-                          <Download className="w-4 h-4" />
-                        </a>
+                        {(() => {
+                          const tableBrochure = resolveProjectBrochure(project);
+                          return (
+                            <a
+                              href={tableBrochure.href}
+                              target={tableBrochure.external ? "_blank" : undefined}
+                              rel={tableBrochure.external ? "noopener noreferrer" : undefined}
+                              download={tableBrochure.isPdf && !tableBrochure.external ? tableBrochure.downloadName : undefined}
+                              title={tableBrochure.isPdf ? 'تحميل البروفايل PDF' : 'اطلب البروفايل عبر واتساب'}
+                              aria-label={tableBrochure.isPdf ? 'تحميل البروفايل PDF' : 'اطلب البروفايل عبر واتساب'}
+                              className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-primary/10 border border-white/10 text-text-secondary hover:text-gold-primary transition-all cursor-pointer flex items-center justify-center shrink-0"
+                            >
+                              <Download className="w-4 h-4" />
+                            </a>
+                          );
+                        })()}
                         <Link
                           href={`/projects/${project.slug}`}
+                          prefetch={false}
                           className="py-2 px-6 h-9 text-sm font-bold btn-premium-gold rounded-full font-el-messiri whitespace-nowrap min-w-[8.5rem] flex items-center justify-center"
                         >
                           عرض كامل التفاصيل

@@ -40,6 +40,12 @@ function scheduleClearNotice(clearFn: () => void) {
   }, 2600);
 }
 
+function emitCompareActivity() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('ugw-compare-active'));
+  }
+}
+
 export const useCompareStore = create<CompareState>()(
   persist(
     (set, get) => ({
@@ -81,6 +87,7 @@ export const useCompareStore = create<CompareState>()(
           activeType: type,
           notice: `تمت الإضافة للمقارنة (${current.length + 1}/${MAX_COMPARE_ITEMS})`,
         }));
+        emitCompareActivity();
         scheduleClearNotice(() => get().clearNotice());
       },
 
@@ -101,6 +108,7 @@ export const useCompareStore = create<CompareState>()(
           },
           activeType: type,
         }));
+        emitCompareActivity();
       },
 
       removeItem: (type, slug) => {

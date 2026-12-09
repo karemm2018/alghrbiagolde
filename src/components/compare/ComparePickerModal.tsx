@@ -7,7 +7,7 @@ import { X, Search, Plus, Check, MapPin, Bed, Ruler, Layers } from 'lucide-react
 import type { Property, Project } from '@/lib/mockData';
 import type { CompareType } from '@/store/useCompareStore';
 import { MAX_COMPARE_ITEMS } from '@/store/useCompareStore';
-import { getPropertyFallbackImage, formatNumberAr } from '@/lib/compareUtils';
+import { getPropertyFallbackImage, formatAreaWithUnit } from '@/lib/compareUtils';
 import { PriceDisplay } from '@/components/ui/SaudiRiyal';
 
 interface ComparePickerModalProps {
@@ -165,7 +165,7 @@ export default function ComparePickerModal({
                           </span>
                           <span className="inline-flex items-center gap-1 tabular-nums">
                             <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-                            <span>{formatNumberAr(prop.specs.area)} م²</span>
+                            <span>{formatAreaWithUnit(prop.specs.area)}</span>
                           </span>
                         </div>
                         <span className="block text-sm font-bold text-gold-light mt-1 font-el-messiri tabular-nums">

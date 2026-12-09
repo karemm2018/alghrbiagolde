@@ -1,9 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
-import { z } from 'zod';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { createSubmission } from '@/app/actions/submissions';
 import { SaudiRiyalIcon } from '@/components/ui/SaudiRiyal';
 import CustomSelect from '@/components/ui/CustomSelect';
@@ -55,18 +53,25 @@ const BATHROOMS_OPTIONS = [
   { value: '5+', label: '5+ حمامات' },
 ];
 
-const contactSchema = z.object({
-  title: z.string().min(1, 'الرجاء اختيار اللقب'),
-  fullName: z.string().trim().min(2, 'الرجاء إدخال الاسم'),
-  phone: z.string().trim().min(8, 'رقم التليفون يجب أن يكون 8 أرقام على الأقل'),
-  propertyType: z.string().min(1, 'الرجاء اختيار نوع العقار أو المشروع'),
-  city: z.string().optional(),
-  bedrooms: z.string().optional(),
-  bathrooms: z.string().optional(),
-  budget: z.string().optional(),
-});
+interface ContactFormData {
+  title: string;
+  fullName: string;
+  phone: string;
+  propertyType: string;
+  city?: string;
+  bedrooms?: string;
+  bathrooms?: string;
+  budget?: string;
+}
 
-type ContactFormData = z.infer<typeof contactSchema>;
+function validateContactForm(data: ContactFormData): Partial<Record<keyof ContactFormData, string>> {
+  const fieldErrors: Partial<Record<keyof ContactFormData, string>> = {};
+  if (!data.title.trim()) fieldErrors.title = 'الرجاء اختيار اللقب';
+  if (data.fullName.trim().length < 2) fieldErrors.fullName = 'الرجاء إدخال الاسم';
+  if (data.phone.trim().length < 8) fieldErrors.phone = 'رقم التليفون يجب أن يكون 8 أرقام على الأقل';
+  if (!data.propertyType.trim()) fieldErrors.propertyType = 'الرجاء اختيار نوع العقار أو المشروع';
+  return fieldErrors;
+}
 
 const initialFormData: ContactFormData = {
   title: 'السيد',
@@ -101,7 +106,6 @@ function FieldLabel({ htmlFor, icon: Icon, children, required = false, tone = 't
 }
 
 export default function ContactFormSection() {
-  const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState<ContactFormData>(initialFormData);
 
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({});
@@ -126,14 +130,8 @@ export default function ContactFormSection() {
     setSubmitError(null);
     setSubmitSuccess(false);
 
-    const validation = contactSchema.safeParse(formData);
-    if (!validation.success) {
-      const fieldErrors: Partial<Record<keyof ContactFormData, string>> = {};
-      validation.error.issues.forEach(issue => {
-        if (issue.path[0]) {
-          fieldErrors[issue.path[0] as keyof ContactFormData] = issue.message;
-        }
-      });
+    const fieldErrors = validateContactForm(formData);
+    if (Object.keys(fieldErrors).length > 0) {
       setErrors(fieldErrors);
       return;
     }
@@ -142,7 +140,11 @@ export default function ContactFormSection() {
     setIsSubmitting(true);
 
     try {
-      const data = validation.data;
+      const data = {
+        ...formData,
+        fullName: formData.fullName.trim(),
+        phone: formData.phone.trim(),
+      };
       const fullName = `${data.title} ${data.fullName}`.trim();
       const messageNotes = `نوع العقار: ${data.propertyType} | المدينة: ${data.city || 'غير محدد'} | الغرف: ${data.bedrooms || 'غير محدد'} | الحمامات: ${data.bathrooms || 'غير محدد'} | الميزانية: ${data.budget || 'غير محدد'}`;
 
@@ -186,13 +188,7 @@ export default function ContactFormSection() {
           </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={SECTION_VIEWPORT}
-          transition={{ duration: shouldReduceMotion ? 0.05 : 1.1, ease: LUXURY_EASE }}
-          className="w-full max-w-4xl mx-auto mt-8 sm:mt-12 z-10"
-        >
+        <ScrollReveal className="w-full max-w-4xl mx-auto mt-8 sm:mt-12 z-10">
           <div className="relative bg-[#071224]/92 backdrop-blur-2xl border border-gold-primary/35 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-[0_28px_68px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.14)]">
             <div className="absolute top-0 start-10 end-10 h-[1.5px] bg-gradient-to-r from-transparent via-gold-light/70 to-transparent pointer-events-none"></div>
 
@@ -378,7 +374,7 @@ export default function ContactFormSection() {
               </form>
             )}
           </div>
-        </motion.div>
+        </ScrollReveal>
       </div>
     </section>
   );

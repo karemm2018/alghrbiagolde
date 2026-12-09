@@ -34,11 +34,12 @@ export function normalizeProperty(prop: any): Property {
       livingRooms: prop.living_rooms || 0,
       kitchen: true,
       parking: prop.parking || 0,
-      floor: prop.floor || undefined,
-      totalFloors: prop.total_floors || undefined,
+      floor: prop.floor !== null && prop.floor !== undefined ? prop.floor : undefined,
+      totalFloors: prop.total_floors !== null && prop.total_floors !== undefined ? prop.total_floors : undefined,
       view: prop.view || '',
       direction: prop.direction || undefined,
-      features: prop.features || []
+      features: prop.features || [],
+      amenitiesMap: prop.amenities_map || undefined,
     },
     pricing: {
       price: prop.price || 0,
@@ -46,7 +47,8 @@ export function normalizeProperty(prop: any): Property {
       currency: 'SAR',
       isNegotiable: prop.is_negotiable || false,
       downPaymentPct: prop.down_payment_pct || undefined,
-      monthlyInstallment: prop.monthly_installment || undefined
+      monthlyInstallment: prop.monthly_installment || undefined,
+      financingTermYears: prop.financing_term_years || undefined,
     },
     media: {
       images: prop.images || [],
@@ -57,7 +59,13 @@ export function normalizeProperty(prop: any): Property {
     },
     description: prop.description || '',
     publishedAt: prop.published_at || '',
-    featured: prop.featured || false
+    updatedAt: prop.updated_at || prop.published_at || '',
+    featured: prop.featured || false,
+    seo: {
+      title: prop.seo_title || undefined,
+      description: prop.seo_description || undefined,
+      ogImage: prop.og_image || undefined,
+    },
   };
 }
 
@@ -92,6 +100,12 @@ export function normalizeProject(proj: any): Project {
       completionDate: proj.completion_date || ''
     },
     featured: proj.featured || false,
-    brochureUrl: proj.brochure_url || ''
+    brochureUrl: proj.brochure_url || '',
+    updatedAt: proj.updated_at || proj.created_at || '',
+    seo: {
+      title: proj.seo_title || undefined,
+      description: proj.seo_description || undefined,
+      ogImage: proj.og_image || undefined,
+    },
   };
 }
