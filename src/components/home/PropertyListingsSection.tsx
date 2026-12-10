@@ -121,7 +121,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
     topFeatures.length === 1 ? 'grid-cols-1' : topFeatures.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
 
   return (
-    <div className="group relative w-full bg-[#081427]/88 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/45 shadow-[0_18px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-gold-primary/75 transition-all duration-500 mb-8 sm:mb-12">
+    <div className="group relative w-full glass-card-elevated glass-card-interactive rounded-2xl overflow-hidden mb-8 sm:mb-12">
       <div className="absolute top-0 start-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
@@ -294,7 +294,7 @@ function FeaturedPropertyCard({ property, preloadMedia }: { property: Property; 
 
 function SimplifiedPropertyCard({ property, preloadMedia }: { property: Property; preloadMedia: boolean }) {
   return (
-    <div className="group relative flex flex-col h-full bg-[#081427]/85 backdrop-blur-md rounded-2xl overflow-hidden border border-gold-primary/25 shadow-[0_12px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-300 hover:border-gold-primary/55 hover:bg-[#0B1B34]/90 md:hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
+    <div className="group relative flex flex-col h-full glass-card glass-card-interactive rounded-2xl overflow-hidden md:hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
       <div className="absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
 
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-deep">
@@ -367,10 +367,10 @@ function SimplifiedPropertyCard({ property, preloadMedia }: { property: Property
             <Link
               href={`/property/${property.slug}`}
               prefetch={false}
-              className="py-2 px-6 min-w-[6.75rem] h-9 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri whitespace-nowrap"
+              className="group/btn py-2 px-6 min-w-[6.75rem] h-9 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri whitespace-nowrap"
             >
               <span>عرض</span>
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:-translate-x-1" />
             </Link>
           </div>
         </div>
@@ -430,9 +430,9 @@ export default function PropertyListingsSection({
   };
 
   return (
-    <div ref={preloadRef} className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-b border-border-gold/15 pb-16" data-pf-full-bleed>
+    <div ref={preloadRef} className="relative overflow-x-clip w-full glass-section-ambient-dark border-b border-border-gold/15 pb-16" data-pf-full-bleed>
       {/* Category Tabs */}
-      <section className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto pb-6 pt-4 sm:pb-8 sm:pt-8">
+      <section data-pf-reveal="up" className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto pb-6 pt-4 sm:pb-8 sm:pt-8">
         <div role="group" aria-label="تصفية حسب نوع العقار" className="grid w-full grid-cols-6 gap-2 rounded-2xl border border-border-gold/15 bg-bg-royal/20 p-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
           {[
             { id: 'all', label: 'الكل' },
@@ -461,14 +461,14 @@ export default function PropertyListingsSection({
 
       {/* Main Listings Section */}
       <section id="listings-section" className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto scroll-mt-28">
-        <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mb-6 sm:mb-8">
+        <div data-pf-stagger className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mb-6 sm:mb-8">
           <div className="w-full md:w-auto text-center md:text-start">
-            <span className="block text-xs font-semibold text-gold-primary uppercase">قائمتنا المحدثة</span>
-            <h2 className="pf-type-h2 font-bold text-text-primary mt-1 font-el-messiri">
+            <span data-pf-item className="block text-xs font-semibold text-gold-primary uppercase">قائمتنا المحدثة</span>
+            <h2 data-pf-item className="pf-type-h2 font-bold text-text-primary mt-1 font-el-messiri liquid-gold-heading">
               آخر العروض
             </h2>
           </div>
-          <div className="w-full md:w-auto text-xs sm:text-sm text-text-muted">
+          <div data-pf-item className="w-full md:w-auto text-xs sm:text-sm text-text-muted">
             <div role="group" aria-label="أدوات عرض العقارات" className="flex flex-col w-full gap-3 md:flex-row md:items-center md:gap-3 md:w-auto">
               {/* Row 1 on mobile (1 item): Local Filter Toggle */}
               <button
@@ -524,8 +524,9 @@ export default function PropertyListingsSection({
         </div>
 
         {/* Local Filter Card */}
-        <div id="property-local-filters" hidden={!showLocalFilters} className="w-full mb-8 relative z-30">
-          <div className="p-6 bg-[#081427]/90 backdrop-blur-xl border border-gold-primary/35 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col gap-4">
+        {showLocalFilters && (
+          <div id="property-local-filters" className="w-full mb-8 relative z-30 pf-panel-in">
+            <div className="p-6 glass-card-elevated rounded-2xl flex flex-col gap-4">
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
               <div className="space-y-2 text-start">
                 <label htmlFor="local-filter-city" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">
@@ -596,13 +597,14 @@ export default function PropertyListingsSection({
                 </button>
               </div>
             )}
+            </div>
           </div>
-        </div>
+        )}
 
         {properties.length > 0 ? (
           <div id="property-results" className="space-y-8 sm:space-y-12">
             {propertiesViewMode === 'table' ? (
-              <div className="custom-table-wrapper w-full max-h-[60vh] overflow-auto rounded-2xl border-2 border-gold-primary/50 bg-[#0F2342]/90 backdrop-blur-xl shadow-2xl" dir="rtl">
+              <div className="custom-table-wrapper w-full max-h-[60vh] overflow-auto rounded-2xl border-2 border-gold-primary/50 glass-card-elevated" dir="rtl">
                 <table className="w-full min-w-[59.375rem] text-start text-xs sm:text-sm table-auto border-collapse" dir="rtl">
                   <thead className="sticky top-0 z-20 shadow-md">
                     <tr className="border-b border-border-gold/30 text-gold-primary font-el-messiri bg-[#18325C]">
@@ -681,7 +683,7 @@ export default function PropertyListingsSection({
             <div className="text-center mt-6">
               <Link
                 href="/properties"
-                className="py-4 px-8 text-sm font-bold btn-premium-gold inline-flex items-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem]"
+                className="group py-4 px-8 text-sm font-bold btn-premium-gold inline-flex items-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem]"
               >
                 <span>عرض جميع الوحدات العقارية</span>
                 <ArrowLeft className="w-4 h-4 transition-transform duration-300 -translate-x-0.5 group-hover:-translate-x-1.5" />

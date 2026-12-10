@@ -17,6 +17,8 @@ export default function LazyPanoramaFrame() {
   return (
     <div
       ref={ref}
+      data-pf-reveal="scale-up"
+      style={{ '--pf-delay': '160ms' } as React.CSSProperties}
       className="lg:col-span-7 xl:col-span-8 w-full z-10 rounded-2xl overflow-hidden border border-gold-primary/40 shadow-[0_25px_60px_rgba(0,0,0,0.5)] bg-bg-royal/20 p-1 hover:border-gold-primary/65 transition-all duration-500"
     >
       {shouldLoad ? (

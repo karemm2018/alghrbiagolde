@@ -127,7 +127,7 @@ export default function AboutPageClient() {
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2 py-2 px-6 text-xs sm:text-sm font-semibold text-gold-pale bg-white/[0.08] backdrop-blur-md border border-gold-primary/40 rounded-full mb-6 font-el-messiri shadow-[0_6px_20px_rgba(6,13,26,0.35),inset_0_1px_1px_rgba(255,255,255,0.22)] whitespace-nowrap"
+            className="inline-flex items-center gap-2 py-2 px-6 text-xs sm:text-sm font-semibold text-gold-pale glass-card-subtle border-gold-primary/40 rounded-full mb-6 font-el-messiri whitespace-nowrap"
           >
             <span>منذ 2012</span>
             <span className="w-1 h-1 rounded-full bg-gold-primary" aria-hidden="true" />
@@ -207,7 +207,7 @@ export default function AboutPageClient() {
               {/* Stat 1 */}
               <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-b border-e border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
                 <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  {statsInView ? <CountUp end={15} duration={3.2} /> : 0}+
+                  {statsInView ? <CountUp end={15} duration={shouldReduceMotion ? 0.1 : 3.2} /> : 0}+
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
                   عاماً من الخبرة العقارية
@@ -217,7 +217,7 @@ export default function AboutPageClient() {
               {/* Stat 2 */}
               <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-b border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
                 <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  {statsInView ? <CountUp end={5} duration={3.2} /> : 0}K+
+                  {statsInView ? <CountUp end={5} duration={shouldReduceMotion ? 0.1 : 3.2} /> : 0}K+
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
                   وحدة سكنية واستثمارية
@@ -227,7 +227,7 @@ export default function AboutPageClient() {
               {/* Stat 3 */}
               <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-e border-white/15 lg:border-e lg:border-gold-primary/25">
                 <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  {statsInView ? <CountUp end={2.5} decimals={1} duration={3.2} /> : '0.0'}B+
+                  {statsInView ? <CountUp end={2.5} decimals={1} duration={shouldReduceMotion ? 0.1 : 3.2} /> : '0.0'}B+
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
                   ريال حجم الاستثمارات
@@ -237,7 +237,7 @@ export default function AboutPageClient() {
               {/* Stat 4 */}
               <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6">
                 <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  {statsInView ? <CountUp end={98} duration={3.2} /> : 0}%
+                  {statsInView ? <CountUp end={98} duration={shouldReduceMotion ? 0.1 : 3.2} /> : 0}%
                 </span>
                 <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
                   نسبة رضا وسعادة العملاء
@@ -248,9 +248,9 @@ export default function AboutPageClient() {
         </div>
 
         {/* Our Story section */}
-        <section className="relative w-full overflow-hidden pt-12 pb-20" data-pf-full-bleed>
+        <section className="relative w-full overflow-hidden pt-12 pb-20 glass-section-ambient-light" data-pf-full-bleed>
           {/* Soft Gold glows to enhance light theme luxury */}
-          <div className="absolute top-10 left-1/4 w-[21.875rem] h-[21.875rem] bg-gold-primary/5 rounded-full blur-3xl -z-10 pointer-events-none" />
+          <div className="absolute top-10 left-1/4 w-[21.875rem] h-[21.875rem] bg-gold-primary/14 rounded-full blur-3xl -z-10 pointer-events-none" />
           
           <div className="relative w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
             <motion.div
@@ -296,7 +296,7 @@ export default function AboutPageClient() {
                 {/* Quote Card updated for Light background */}
                 <motion.div
                   variants={fadeUpVariants}
-                  className="p-6 bg-white border border-slate-200/80 border-s-4 border-s-gold-primary rounded-2xl relative overflow-hidden my-6 shadow-lg group/quote cursor-default"
+                  className="p-6 glass-card-light border-s-4 border-s-gold-primary rounded-2xl relative overflow-hidden my-6 group/quote cursor-default"
                 >
                   <div className="absolute top-0 right-0 w-24 h-24 bg-gold-primary/5 blur-xl pointer-events-none rounded-full" />
                   <Quote className="absolute top-4 left-6 w-14 h-14 text-gold-primary/10 select-none pointer-events-none group-hover/quote:scale-110 transition-transform duration-500" />
@@ -347,9 +347,9 @@ export default function AboutPageClient() {
                     <div className="absolute inset-0 bg-slate-900/10 group-hover/img2:opacity-0 transition-opacity duration-300" />
                   </motion.div>
 
-                  {/* Architectural Experience Plaque — Anchored cleanly in top-start corner with dark midnight glass */}
+                  {/* Architectural Experience Plaque — Anchored cleanly in top-start corner with frosted midnight glass */}
                   <div
-                    className="absolute top-4 start-4 bg-[#060D1A] border border-gold-primary/50 rounded-2xl px-4 py-3 z-25 flex items-center gap-3 shadow-[0_14px_36px_rgba(6,13,26,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] pointer-events-none"
+                    className="absolute top-4 start-4 glass-card-elevated border-gold-primary/50 rounded-2xl px-4 py-3 z-25 flex items-center gap-3 pointer-events-none"
                   >
                     <span className="pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none" dir="ltr">
                       15+
@@ -369,9 +369,9 @@ export default function AboutPageClient() {
       {/* ----------------------------------------------------
          3. Vision & Mission Section - Dark Theme
          ---------------------------------------------------- */}
-      <section className="py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 relative z-10" data-pf-full-bleed>
+      <section className="py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep glass-section-ambient-dark border-y border-border-gold/15 relative overflow-hidden z-10" data-pf-full-bleed>
         {/* Glow leaks */}
-        <div className="absolute top-[20%] left-[10%] w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-brand-royal/8 via-transparent to-transparent rounded-full blur-[140px] pointer-events-none -z-10" />
+        <div className="absolute top-[20%] left-[10%] w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-brand-royal/20 via-transparent to-transparent rounded-full blur-[140px] pointer-events-none -z-10" />
 
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
           <motion.div
@@ -381,11 +381,11 @@ export default function AboutPageClient() {
             variants={containerVariants}
             className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch"
           >
-            {/* Vision Card (Cream Colored inverted card) */}
+            {/* Vision Card (Frosted Ivory Glass card) */}
             <motion.div
               variants={fadeUpVariants}
               whileHover={{ y: -8, scale: 1.015 }}
-              className="p-6 bg-[#FAF8F5] border border-gold-primary/45 rounded-2xl shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
+              className="p-6 bg-[rgba(250,248,245,0.92)] backdrop-blur-xl border border-gold-primary/45 rounded-2xl shadow-[0_24px_60px_rgba(6,13,26,0.42),inset_0_1.5px_0_rgba(255,255,255,0.9)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
             >
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
@@ -408,11 +408,11 @@ export default function AboutPageClient() {
               </div>
             </motion.div>
 
-            {/* Mission Card (Cream Colored inverted card) */}
+            {/* Mission Card (Frosted Ivory Glass card) */}
             <motion.div
               variants={fadeUpVariants}
               whileHover={{ y: -8, scale: 1.015 }}
-              className="p-6 bg-[#FAF8F5] border border-gold-primary/45 rounded-2xl shadow-[0_30px_70px_rgba(201,169,110,0.15)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
+              className="p-6 bg-[rgba(250,248,245,0.92)] backdrop-blur-xl border border-gold-primary/45 rounded-2xl shadow-[0_24px_60px_rgba(6,13,26,0.42),inset_0_1.5px_0_rgba(255,255,255,0.9)] flex flex-col justify-between relative overflow-hidden group cursor-default transition-all duration-500"
             >
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
@@ -441,7 +441,7 @@ export default function AboutPageClient() {
       {/* ----------------------------------------------------
          4. Dynamic Interactive Legacy Timeline - Light Theme
          ---------------------------------------------------- */}
-      <section className="py-20 relative z-10 bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50" data-pf-full-bleed>
+      <section className="py-20 relative z-10 bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] glass-section-ambient-light border-y border-slate-200/50" data-pf-full-bleed>
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
           
           {/* Section Header */}
@@ -502,12 +502,12 @@ export default function AboutPageClient() {
                       </div>
                     </div>
 
-                    {/* Timeline card — centered typography & opaque surface hiding vertical spine behind card */}
+                    {/* Timeline card — centered typography & frosted surface masking vertical spine cleanly */}
                     <motion.div
                       className={`relative z-10 p-6 rounded-2xl border transition-all duration-500 text-center w-full min-h-[10.625rem] flex flex-col justify-between flex-1 ${
                         isActive
-                          ? 'bg-[#060D1A] border-gold-primary shadow-[0_20px_45px_rgba(0,0,0,0.3)] text-white scale-[1.015]'
-                          : 'bg-white border-slate-200/90 shadow-sm text-[#060D1A]'
+                          ? 'glass-card-elevated border-gold-primary text-white scale-[1.015]'
+                          : 'bg-[rgba(255,255,255,0.88)] backdrop-blur-md border-gold-primary/25 shadow-[0_12px_30px_rgba(6,13,26,0.06),inset_0_1px_0_rgba(255,255,255,0.92)] text-[#060D1A]'
                       }`}
                     >
                       <div>
@@ -546,7 +546,7 @@ export default function AboutPageClient() {
       {/* ----------------------------------------------------
          5. Core Values Section - Dark Theme
          ---------------------------------------------------- */}
-      <section className="py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 relative z-10" data-pf-full-bleed>
+      <section className="py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep glass-section-ambient-dark border-y border-border-gold/15 relative overflow-hidden z-10" data-pf-full-bleed>
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
           
           {/* Section Header */}
@@ -586,7 +586,7 @@ export default function AboutPageClient() {
                   variants={fadeUpVariants}
                   whileHover={{ y: -10, scale: 1.03 }}
                   transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                  className="group relative p-6 bg-gradient-to-br from-bg-navy/80 to-bg-deep/95 border border-gold-primary/30 hover:border-gold-primary/75 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col justify-between h-full cursor-pointer overflow-hidden text-center"
+                  className="group relative p-6 glass-card glass-card-interactive rounded-2xl transition-all duration-300 flex flex-col justify-between h-full cursor-pointer overflow-hidden text-center"
                 >
                   {/* Card top gold line */}
                   <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent rounded-t-full opacity-100"></div>
@@ -619,7 +619,7 @@ export default function AboutPageClient() {
       {/* ----------------------------------------------------
          7. Operational System & Partners Section - Light Theme
          ---------------------------------------------------- */}
-      <section className="py-20 relative z-10 bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F7F3EB] border-b border-slate-200/40" data-pf-full-bleed>
+      <section className="py-20 relative z-10 bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F7F3EB] glass-section-ambient-light border-b border-slate-200/40" data-pf-full-bleed>
         <div className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
           <motion.div
             initial="hidden"
@@ -675,7 +675,7 @@ export default function AboutPageClient() {
             <div className="min-w-0 space-y-6 order-1 lg:order-2">
               <motion.div
                 variants={scaleUpVariants}
-                className="p-6 bg-white border border-slate-200 shadow-md rounded-2xl text-start relative overflow-hidden group cursor-default"
+                className="p-6 glass-card-light rounded-2xl text-start relative overflow-hidden group cursor-default"
               >
                 <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
                 
@@ -689,19 +689,19 @@ export default function AboutPageClient() {
 
                 {/* Grid of Partners */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="min-w-0 p-4 bg-[#FAF8F5] border border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
+                  <div className="min-w-0 p-4 bg-[rgba(250,248,245,0.75)] backdrop-blur-sm border border-gold-primary/25 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
                     <span className="block text-base font-bold text-slate-800 font-el-messiri transition-colors duration-300 group-hover/part:text-gold-deep">وزارة الإسكان</span>
                     <span className="block text-xs text-slate-600 font-el-messiri tracking-wider mt-1 break-words">MINISTRY OF HOUSING</span>
                   </div>
-                  <div className="min-w-0 p-4 bg-[#FAF8F5] border border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
+                  <div className="min-w-0 p-4 bg-[rgba(250,248,245,0.75)] backdrop-blur-sm border border-gold-primary/25 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
                     <span className="block text-base font-bold text-slate-800 font-el-messiri transition-colors duration-300 group-hover/part:text-gold-deep">الهيئة العامة للعقار</span>
                     <span className="block text-xs text-slate-600 font-el-messiri tracking-wider mt-1 break-words">REAL ESTATE AUTHORITY</span>
                   </div>
-                  <div className="min-w-0 p-4 bg-[#FAF8F5] border border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
+                  <div className="min-w-0 p-4 bg-[rgba(250,248,245,0.75)] backdrop-blur-sm border border-gold-primary/25 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
                     <span className="block text-base font-bold text-slate-800 font-el-messiri transition-colors duration-300 group-hover/part:text-gold-deep">برنامج وافي</span>
                     <span className="block text-xs text-slate-600 font-el-messiri tracking-wider mt-1 break-words">WAFI APPROVED</span>
                   </div>
-                  <div className="min-w-0 p-4 bg-[#FAF8F5] border border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
+                  <div className="min-w-0 p-4 bg-[rgba(250,248,245,0.75)] backdrop-blur-sm border border-gold-primary/25 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm hover:border-gold-primary hover:shadow-md transition-all duration-300 group/part">
                     <span className="block text-base font-bold text-slate-800 font-el-messiri transition-colors duration-300 group-hover/part:text-gold-deep">سكني</span>
                     <span className="block text-xs text-slate-600 font-el-messiri tracking-wider mt-1 break-words">SAKANI COMPATIBLE</span>
                   </div>

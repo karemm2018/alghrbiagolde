@@ -1293,7 +1293,7 @@ export default function CompareClient({
         }));
 
   return (
-    <main className="compare-page-root min-h-screen bg-[#060D1A] text-white relative overflow-x-clip" dir="rtl">
+    <main className="compare-page-root min-h-screen bg-[#060D1A] glass-section-ambient-dark text-white relative overflow-x-clip" dir="rtl">
       {/* 1. Cinematic Full-Bleed Architectural Hero */}
       <section className="relative w-full bg-[#060D1A] pt-20 pb-16 sm:pb-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none select-none">
@@ -1310,14 +1310,23 @@ export default function CompareClient({
         </div>
 
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto pt-12 pb-6 text-center flex flex-col items-center">
-          <span className="inline-flex items-center gap-2 py-2 px-4 text-xs font-bold text-gold-light bg-[#060D1A]/85 backdrop-blur-md border border-gold-primary/45 rounded-full mb-4 font-el-messiri shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+          <span
+            style={{ '--pf-delay': '0ms' } as React.CSSProperties}
+            className="pf-hero-rise inline-flex items-center gap-2 py-2 px-4 text-xs font-bold text-gold-light glass-card-subtle border-gold-primary/45 rounded-full mb-4 font-el-messiri"
+          >
             <ArrowLeftRight className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
             <span>أداة القرار العقاري</span>
           </span>
-          <h1 className="pf-type-h1 font-bold text-white font-el-messiri drop-shadow-[0_6px_24px_rgba(0,0,0,0.7)]">
+          <h1
+            style={{ '--pf-delay': '120ms' } as React.CSSProperties}
+            className="pf-hero-rise pf-type-h1 font-bold text-white font-el-messiri drop-shadow-[0_6px_24px_rgba(0,0,0,0.7)]"
+          >
             المقارنة <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient">الذكية</span>
           </h1>
-          <p className="text-base text-slate-200 mt-3 max-w-[26rem] leading-relaxed font-el-messiri drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+          <p
+            style={{ '--pf-delay': '240ms' } as React.CSSProperties}
+            className="pf-hero-rise text-base text-slate-200 mt-3 max-w-[26rem] leading-relaxed font-el-messiri drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]"
+          >
             قارن بين الوحدات والمشاريع في السعر والمساحة والمواصفات لاختيار الأنسب لك بثقة.
           </p>
         </div>
@@ -1327,10 +1336,10 @@ export default function CompareClient({
 
       <div className="relative z-10 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto -mt-8 pb-20">
         {/* 2. Unified Smoked-Glass Toolbar */}
-        <section className="relative z-30 bg-[#081427]/95 backdrop-blur-xl border border-gold-primary/40 rounded-2xl p-4 sm:p-6 shadow-[0_20px_54px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] mb-8">
+        <section data-pf-reveal="up" className="relative z-30 glass-card-elevated rounded-2xl p-4 sm:p-6 mb-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             {/* Mode Switcher Tabs */}
-            <div className="grid grid-cols-2 sm:inline-grid sm:grid-cols-2 gap-2 p-1 bg-[#060D1A] border border-white/10 rounded-xl">
+            <div className="grid grid-cols-2 sm:inline-grid sm:grid-cols-2 gap-2 p-1 bg-[#060D1A]/60 backdrop-blur-md border border-white/10 rounded-xl">
               <button
                 type="button"
                 onClick={() => {
@@ -1373,7 +1382,7 @@ export default function CompareClient({
                   className={`h-11 pf-control rounded-xl text-sm font-bold border flex items-center gap-2 cursor-pointer transition-all font-el-messiri ${
                     onlyDifferences
                       ? 'bg-gold-primary/20 border-gold-primary text-gold-light'
-                      : 'bg-[#060D1A] border-white/15 text-slate-200 hover:border-gold-primary/50'
+                      : 'glass-card-subtle text-slate-200 hover:border-gold-primary/50'
                   }`}
                 >
                   <SlidersHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -1400,7 +1409,7 @@ export default function CompareClient({
                     className={`h-11 pf-control rounded-xl text-sm font-bold border flex items-center gap-2 cursor-pointer transition-all font-el-messiri ${
                       copiedShare
                         ? 'bg-[#137347] border-emerald-400/50 text-white'
-                        : 'bg-[#060D1A] border-white/15 text-slate-200 hover:border-gold-primary/50'
+                        : 'glass-card-subtle text-slate-200 hover:border-gold-primary/50'
                     }`}
                   >
                     {copiedShare ? (
@@ -1419,7 +1428,7 @@ export default function CompareClient({
                   <button
                     type="button"
                     onClick={handleClearActive}
-                    className="h-11 pf-control rounded-xl text-sm font-bold bg-[#060D1A] border border-rose-400/35 text-rose-300 hover:bg-rose-500/15 flex items-center gap-2 cursor-pointer transition-all font-el-messiri"
+                    className="h-11 pf-control rounded-xl text-sm font-bold bg-[#060D1A]/65 backdrop-blur-md border border-rose-400/35 text-rose-300 hover:bg-rose-500/15 flex items-center gap-2 cursor-pointer transition-all font-el-messiri"
                   >
                     <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>مسح</span>
@@ -1470,7 +1479,7 @@ export default function CompareClient({
 
         {/* 3. Empty State (Helpful 1-click starter) */}
         {activeItemsCount === 0 ? (
-          <section className="bg-[#081427] border border-gold-primary/35 rounded-2xl p-8 sm:p-12 text-center flex flex-col items-center justify-center space-y-6 shadow-2xl">
+          <section data-pf-reveal="up" className="glass-card-elevated rounded-2xl p-8 sm:p-12 text-center flex flex-col items-center justify-center space-y-6">
             <div className="w-16 h-16 rounded-2xl bg-gold-primary/15 border border-gold-primary/40 flex items-center justify-center text-gold-light">
               <ArrowLeftRight className="w-8 h-8" aria-hidden="true" />
             </div>
@@ -1510,11 +1519,13 @@ export default function CompareClient({
                ===================================================== */}
             <div className="hidden lg:block space-y-6">
               {/* Sleek Panoramic Showcase Cards (Compact Height, Wide Landscape Photo, Text Blended Below) */}
-              <div ref={desktopShowcaseRef} className={`grid ${desktopShowcaseGridClass} items-stretch`}>
+              <div ref={desktopShowcaseRef} data-pf-stagger className={`grid ${desktopShowcaseGridClass} items-stretch`}>
                 {showcaseItems.map((item, index) => (
                   <article
                     key={item.slug}
-                    className="group relative bg-[#081427] border border-gold-primary/40 hover:border-gold-primary/70 rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300 flex flex-col min-w-0"
+                    data-pf-item
+                    style={{ '--pf-i': index } as React.CSSProperties}
+                    className="group relative glass-card glass-card-interactive rounded-2xl overflow-hidden transition-all duration-300 flex flex-col min-w-0"
                   >
                     {/* Compact Panoramic Architectural Image */}
                     <div className="relative w-full h-36 xl:h-40 bg-[#060D1A] overflow-hidden shrink-0">
@@ -1596,7 +1607,7 @@ export default function CompareClient({
 
                 {/* If only 1 item is selected on desktop, show an inviting compact Add-2nd card beside it */}
                 {activeItemsCount === 1 && (
-                  <div className="bg-[#081427]/75 border-2 border-dashed border-gold-primary/40 rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-3">
+                  <div data-pf-item style={{ '--pf-i': 1 } as React.CSSProperties} className="glass-card border-2 border-dashed border-gold-primary/40 rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-3">
                     <div className="w-12 h-12 rounded-2xl bg-gold-primary/15 border border-gold-primary/40 flex items-center justify-center text-gold-light">
                       <Plus className="w-6 h-6" aria-hidden="true" />
                     </div>
@@ -1622,9 +1633,9 @@ export default function CompareClient({
 
               {/* Scroll-Triggered Slim Column-Aligned Header Ribbon (Strictly inside top 25% header band) */}
               {showCompactDesktopBar && (
-                <div className="fixed top-[4.5rem] left-1/2 -translate-x-1/2 w-[var(--pf-framed-width)] z-20 bg-[#060D1A] py-1 border-b border-gold-primary/30 shadow-[0_-96px_0_#060D1A,0_12px_28px_rgba(6,13,26,0.92)]">
+                <div className="pf-panel-in fixed top-[4.5rem] left-1/2 -translate-x-1/2 w-[var(--pf-framed-width)] z-20 bg-[#060D1A]/85 backdrop-blur-xl py-1 border-b border-gold-primary/30 shadow-[0_-96px_0_#060D1A,0_12px_28px_rgba(6,13,26,0.92)]">
                   <div className={`grid ${desktopGridClass} gap-3 items-stretch`}>
-                    <div className="h-16 bg-[#081427] border border-gold-primary/30 rounded-2xl px-4 flex flex-col justify-center text-start">
+                    <div className="h-16 bg-[#0B1A33]/82 backdrop-blur-lg border border-gold-primary/35 rounded-2xl px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] flex flex-col justify-center text-start">
                       <span className="text-xs font-bold text-gold-light uppercase font-el-messiri leading-tight">
                         المقارنة الجارية
                       </span>
@@ -1637,7 +1648,7 @@ export default function CompareClient({
                       ? selectedProperties.map((prop) => (
                           <div
                             key={prop.slug}
-                            className="h-16 bg-[#081427] border border-gold-primary/40 rounded-2xl px-2 flex items-center justify-between gap-2 shadow-lg min-w-0"
+                            className="h-16 bg-[#0B1A33]/82 backdrop-blur-lg border border-gold-primary/40 rounded-2xl px-2 flex items-center justify-between gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)] min-w-0"
                           >
                             <div className="flex items-center gap-2 min-w-0 flex-1">
                               <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-bg-deep shrink-0 border border-white/10">
@@ -1674,7 +1685,7 @@ export default function CompareClient({
                       : selectedProjects.map((proj) => (
                           <div
                             key={proj.slug}
-                            className="h-16 bg-[#081427] border border-gold-primary/40 rounded-2xl px-2 flex items-center justify-between gap-2 shadow-lg min-w-0"
+                            className="h-16 bg-[#0B1A33]/82 backdrop-blur-lg border border-gold-primary/40 rounded-2xl px-2 flex items-center justify-between gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)] min-w-0"
                           >
                             <div className="flex items-center gap-2 min-w-0 flex-1">
                               <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-bg-deep shrink-0 border border-white/10">
@@ -1717,7 +1728,7 @@ export default function CompareClient({
 
               {/* Differences Empty Filter Hint */}
               {onlyDifferences && filteredSections.length === 0 && (
-                <div className="bg-[#081427] border border-gold-primary/30 rounded-2xl p-8 text-center">
+                <div className="glass-card rounded-2xl p-8 text-center">
                   <p className="text-base font-bold text-white font-el-messiri">
                     جميع المواصفات المقارنة متطابقة بين العناصر المختارة.
                   </p>
@@ -1728,9 +1739,10 @@ export default function CompareClient({
               {filteredSections.map((section) => (
                 <section
                   key={section.id}
-                  className="bg-[#081427] border border-gold-primary/35 rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,0.45)]"
+                  data-pf-reveal="up"
+                  className="glass-card rounded-2xl overflow-hidden"
                 >
-                  <div className="px-6 py-4 bg-[#0B1A33] border-b border-gold-primary/25 flex items-center gap-2">
+                  <div className="px-6 py-4 bg-[#0D1F3C]/55 border-b border-gold-primary/25 flex items-center gap-2">
                     <span className="w-1.5 h-4 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
                     <h2 className="pf-type-h3 font-bold text-white font-el-messiri">{section.title}</h2>
                   </div>
@@ -1773,7 +1785,7 @@ export default function CompareClient({
 
               {/* T16: Honest on-request notice when interactive tour/plans are not yet uploaded */}
               {missingInteractiveMediaNotice && (
-                <div className="bg-[#081427] border border-gold-primary/30 rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div data-pf-reveal="up" className="glass-card rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <p className="text-sm font-semibold text-slate-200 font-el-messiri text-center sm:text-start">
                     {missingInteractiveMediaNotice}
                   </p>
@@ -1792,7 +1804,7 @@ export default function CompareClient({
               )}
 
               {/* Desktop Conversion CTA Row */}
-              <section className="bg-[#081427] border border-gold-primary/40 rounded-2xl p-6 shadow-xl">
+              <section data-pf-reveal="up" className="glass-card-elevated rounded-2xl p-6">
                 <div className={`grid ${desktopGridClass} gap-4 items-center`}>
                   <div className="text-start font-el-messiri">
                     <span className="text-xs font-bold text-gold-light uppercase block">الخطوة التالية</span>
@@ -1878,7 +1890,7 @@ export default function CompareClient({
             <div className="lg:hidden space-y-4">
               {/* Mobile Swipe Hint & Quick Horizontal Arrows (shown when 3-4 items exist) */}
               {activeItemsCount > 2 && (
-                <div className="relative z-10 flex items-center justify-between gap-2 bg-[#081427] border border-gold-primary/35 rounded-2xl px-3 py-2">
+                <div className="relative z-10 flex items-center justify-between gap-2 glass-card-subtle rounded-2xl px-3 py-2">
                   <span className="text-xs font-bold text-gold-light font-el-messiri">
                     اسحب أفقياً للمقارنة بين {activeItemsCount} عناصر
                   </span>
@@ -1913,7 +1925,7 @@ export default function CompareClient({
                   {showcaseItems.map((item, index) => (
                     <article
                       key={`mobile-showcase-${item.slug}`}
-                      className={`${mobileColWidthClass} shrink-0 relative bg-[#081427] border border-gold-primary/40 rounded-2xl overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.5)] flex flex-col min-w-0`}
+                      className={`${mobileColWidthClass} shrink-0 relative glass-card rounded-2xl overflow-hidden flex flex-col min-w-0`}
                     >
                       <div className="relative w-full h-24 sm:h-28 bg-[#060D1A] overflow-hidden shrink-0">
                         <Image
@@ -1970,7 +1982,7 @@ export default function CompareClient({
                   ))}
 
                   {activeItemsCount === 1 && (
-                    <div className="w-[calc(50%-0.25rem)] shrink-0 bg-[#081427] border-2 border-dashed border-gold-primary/40 rounded-2xl p-3 flex flex-col items-center justify-center gap-3 text-center">
+                    <div className="w-[calc(50%-0.25rem)] shrink-0 glass-card border-2 border-dashed border-gold-primary/40 rounded-2xl p-3 flex flex-col items-center justify-center gap-3 text-center">
                       <span className="text-xs font-bold text-slate-200 font-el-messiri">
                         {activeTab === 'properties' ? 'أضف وحدة ثانية للمقارنة' : 'أضف مشروعاً ثانياً'}
                       </span>
@@ -1989,7 +2001,7 @@ export default function CompareClient({
 
               {/* Synced Track #2: Scroll-Triggered Razor-Slim Fixed Column Reference Ribbon (stays strictly inside top 25% header band) */}
               {showMobileStickyBar && activeItemsCount >= 2 && (
-                <div className="fixed top-[4.25rem] inset-x-0 z-20 px-4 sm:px-6 bg-[#060D1A] py-1 border-b border-gold-primary/25 shadow-[0_-96px_0_#060D1A,0_10px_24px_rgba(6,13,26,0.92)]">
+                <div className="pf-panel-in fixed top-[4.25rem] inset-x-0 z-20 px-4 sm:px-6 bg-[#060D1A]/85 backdrop-blur-xl py-1 border-b border-gold-primary/25 shadow-[0_-96px_0_#060D1A,0_10px_24px_rgba(6,13,26,0.92)]">
                   <div
                     ref={registerMobileTrack('sticky-pin')}
                     onScroll={handleMobileTrackScroll}
@@ -1998,7 +2010,7 @@ export default function CompareClient({
                     {showcaseItems.map((item, pos) => (
                       <div
                         key={`pin-${item.slug}`}
-                        className={`${mobileColWidthClass} shrink-0 h-12 bg-[#081427] border border-gold-primary/40 rounded-xl px-2 flex items-center gap-2 min-w-0`}
+                        className={`${mobileColWidthClass} shrink-0 h-12 bg-[#0B1A33]/82 backdrop-blur-lg border border-gold-primary/40 rounded-xl px-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center gap-2 min-w-0`}
                       >
                         <div className="relative w-8 h-8 rounded-lg overflow-hidden bg-bg-deep shrink-0 border border-white/10">
                           <Image src={item.image} alt={item.title} fill loading="eager" sizes="32px" className="object-cover" />
@@ -2022,7 +2034,7 @@ export default function CompareClient({
 
               {/* Differences Empty Filter Hint on Mobile */}
               {onlyDifferences && filteredSections.length === 0 && (
-                <div className="bg-[#081427] border border-gold-primary/30 rounded-2xl p-6 text-center">
+                <div className="glass-card rounded-2xl p-6 text-center">
                   <p className="text-base font-bold text-white font-el-messiri">
                     جميع المواصفات المقارنة متطابقة بين العناصر المختارة.
                   </p>
@@ -2031,7 +2043,7 @@ export default function CompareClient({
 
               {/* Synced Track #3..N: Mobile Section Cards (Pinned Row Label + Horizontally Synced Columns) */}
               {filteredSections.map((section) => (
-                <section key={section.id} className="space-y-3">
+                <section key={section.id} data-pf-reveal="up" className="space-y-3">
                   <div className="flex items-center gap-2 px-1">
                     <span className="w-1.5 h-4 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
                     <h2 className="pf-type-h3 font-bold text-white font-el-messiri">{section.title}</h2>
@@ -2041,11 +2053,11 @@ export default function CompareClient({
                     {section.rows.map((row) => (
                       <div
                         key={row.id}
-                        className={`bg-[#081427] border rounded-2xl overflow-hidden shadow-md ${
+                        className={`glass-card rounded-2xl overflow-hidden ${
                           row.differs ? 'border-gold-primary/45' : 'border-white/15'
                         }`}
                       >
-                        <div className="flex items-center justify-center gap-2 py-2 px-3 bg-[#0B1A33]/75 border-b border-white/10">
+                        <div className="flex items-center justify-center gap-2 py-2 px-3 bg-[#0D1F3C]/55 border-b border-white/10">
                           {row.differs && (
                             <span className="w-1.5 h-1.5 rounded-full bg-gold-primary shrink-0" aria-hidden="true" />
                           )}
@@ -2062,7 +2074,7 @@ export default function CompareClient({
                           {row.cells.map((cell) => (
                             <div
                               key={cell.slug}
-                              className={`${mobileColWidthClass} shrink-0 flex flex-col items-center justify-center text-center gap-1 text-sm sm:text-base font-el-messiri min-w-0 px-2 py-2 rounded-xl bg-[#060D1A]/60 border border-white/10`}
+                              className={`${mobileColWidthClass} shrink-0 flex flex-col items-center justify-center text-center gap-1 text-sm sm:text-base font-el-messiri min-w-0 px-2 py-2 rounded-xl bg-[#060D1A]/45 border border-white/10`}
                             >
                               {cell.badge && (
                                 <span className="inline-block px-2 py-1 rounded-full bg-[#137347] text-white text-xs font-bold leading-none">
@@ -2081,7 +2093,7 @@ export default function CompareClient({
 
               {/* T16: Honest on-request notice on mobile when interactive tour/plans are not yet uploaded */}
               {missingInteractiveMediaNotice && (
-                <div className="bg-[#081427] border border-gold-primary/30 rounded-2xl p-4 flex flex-col items-center gap-3 text-center">
+                <div data-pf-reveal="up" className="glass-card rounded-2xl p-4 flex flex-col items-center gap-3 text-center">
                   <p className="text-sm font-semibold text-slate-200 font-el-messiri">
                     {missingInteractiveMediaNotice}
                   </p>
@@ -2120,7 +2132,7 @@ export default function CompareClient({
                     return (
                       <div
                         key={`cta-${item.slug}`}
-                        className={`${mobileColWidthClass} shrink-0 bg-[#081427] border border-gold-primary/35 rounded-2xl p-3 flex flex-col gap-2 min-w-0`}
+                        className={`${mobileColWidthClass} shrink-0 glass-card rounded-2xl p-3 flex flex-col gap-2 min-w-0`}
                       >
                         <span className="block text-xs font-bold text-gold-light text-center line-clamp-1 font-el-messiri mb-1">
                           #{idx + 1} {item.title}

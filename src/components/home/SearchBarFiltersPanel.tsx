@@ -52,8 +52,8 @@ export default function SearchBarFiltersPanel({
   setMaxPrice,
 }: SearchBarFiltersPanelProps) {
   return (
-    <div className="w-full mt-4 relative z-40 overflow-visible transition-all duration-300">
-      <div className="p-4 sm:p-6 bg-[#071224]/92 backdrop-blur-2xl border border-gold-primary/30 rounded-2xl shadow-[0_24px_56px_rgba(6,13,26,0.72),inset_0_1px_1px_rgba(255,255,255,0.14)] flex flex-col gap-4">
+    <div className="w-full mt-4 relative z-40 overflow-visible pf-panel-in">
+      <div className="p-4 sm:p-6 glass-card-elevated rounded-2xl flex flex-col gap-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
           <div className="space-y-2">
             <label htmlFor="filter-city" className="text-sm font-bold text-text-muted mb-2 flex items-center gap-1 font-el-messiri">

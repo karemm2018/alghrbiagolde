@@ -36,7 +36,11 @@ export default function SearchBarSection({
 
   return (
     <section id="search-filter-section" className="relative z-40 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto -mt-20">
-      <form onSubmit={handleSearch} className="relative w-full max-w-[54rem] mx-auto">
+      <form
+        onSubmit={handleSearch}
+        style={{ '--pf-delay': '320ms' } as React.CSSProperties}
+        className="relative w-full max-w-[54rem] mx-auto pf-hero-rise"
+      >
         <div className="w-full relative z-50">
           <div className="liquid-glass-search w-full rounded-2xl p-2 flex items-center justify-between gap-2">
             {/* Search Input */}
@@ -79,7 +83,7 @@ export default function SearchBarSection({
                 className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center border transition-all duration-300 cursor-pointer shrink-0 ${
                   showMobileFilters
                     ? 'bg-gold-primary text-bg-midnight border-gold-primary shadow-[0_6px_16px_rgba(201,169,110,0.32),inset_0_1px_1px_rgba(255,255,255,0.4)] scale-95'
-                    : 'bg-white/[0.08] text-white border-white/[0.14] shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_4px_12px_rgba(0,0,0,0.28)] hover:bg-white/[0.15] hover:border-gold-primary/45'
+                    : 'glass-card-subtle text-white hover:border-gold-primary/65 hover:text-gold-light'
                 }`}
                 title="تصفية متقدمة"
                 aria-label="تصفية متقدمة"

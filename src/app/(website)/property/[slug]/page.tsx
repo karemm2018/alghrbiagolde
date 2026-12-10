@@ -180,7 +180,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
   return (
     <main
-      className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-20 pb-20 relative overflow-x-clip text-start"
+      className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] glass-section-ambient-dark pt-20 pb-20 relative overflow-x-clip text-start"
       dir="rtl"
       data-pf-full-bleed
     >
@@ -225,7 +225,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
         {/* 2. Title & Declared Filterable Attribute Chips Row (T31) */}
         <section className="border-b border-white/10 pb-6">
-          <div className="flex items-center justify-between gap-3 mb-3">
+          <div style={{ '--pf-delay': '0ms' } as React.CSSProperties} className="pf-hero-rise flex items-center justify-between gap-3 mb-3">
             <div className="flex flex-wrap items-center gap-2 min-w-0">
               {renderedHeaderChips.map(({ id, chip }) => (
                 <span
@@ -250,17 +250,17 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <PropertyFavoriteShare title={standaloneHeading} />
             </div>
           </div>
-          <h1 className="pf-type-h1 font-bold text-white font-el-messiri">
+          <h1 style={{ '--pf-delay': '120ms' } as React.CSSProperties} className="pf-hero-rise pf-type-h1 font-bold text-white font-el-messiri">
             {standaloneHeading}
           </h1>
-          <div className="flex items-center gap-2 mt-3 text-sm sm:text-base text-text-muted min-w-0">
+          <div style={{ '--pf-delay': '220ms' } as React.CSSProperties} className="pf-hero-rise flex items-center gap-2 mt-3 text-sm sm:text-base text-text-muted min-w-0">
             <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
             <span className="leading-snug">{locationLine}</span>
           </div>
         </section>
 
         {/* 3. Reusable Client Photo Gallery & Video Player (Full Width) */}
-        <div className="w-full">
+        <div data-pf-reveal="scale-up" className="w-full">
           <MediaGallery
             images={galleryImages}
             videos={property.media.videos}
@@ -273,7 +273,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           <div className="flex flex-col gap-6 justify-between h-full">
             {/* Pricing Card (T12: reconciled price-per-m²) */}
-            <section className="bg-[#081427]/90 backdrop-blur-xl border border-gold-primary/45 rounded-2xl p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.1)] relative overflow-hidden flex-1 flex flex-col justify-center">
+            <section data-pf-reveal="up" className="glass-card-elevated rounded-2xl p-6 sm:p-8 relative overflow-hidden flex-1 flex flex-col justify-center">
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep"></div>
 
               <span className="text-xs text-text-muted block mb-1">قيمة العقار الإجمالية</span>
@@ -299,14 +299,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             </section>
 
             {/* Inquiry Card */}
-            <section className="bg-[#081427]/88 backdrop-blur-xl border border-gold-primary/35 rounded-2xl p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] flex-1 flex flex-col justify-center">
+            <section data-pf-reveal="up" style={{ '--pf-delay': '100ms' } as React.CSSProperties} className="glass-card rounded-2xl p-6 sm:p-8 flex-1 flex flex-col justify-center">
               <h3 className="text-sm sm:text-base font-bold text-white mb-4 font-el-messiri">استفسر عن العقار</h3>
               <PropertySidebarInquiry whatsappLink={whatsappLink} />
             </section>
           </div>
 
           {/* Left side: Lazy-loaded Google Map (T24) */}
-          <section className="bg-[#081427]/88 backdrop-blur-xl border border-gold-primary/35 rounded-2xl p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between h-full min-h-[21.875rem]">
+          <section data-pf-reveal="up" style={{ '--pf-delay': '160ms' } as React.CSSProperties} className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full min-h-[21.875rem]">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div>
                 <h2 className="pf-type-h3 font-bold text-white font-el-messiri flex items-center gap-2">
@@ -329,15 +329,15 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         </div>
 
         {/* 5. Specifications Grid Panel (Full Width — T12, T14, T16) */}
-        <section className="bg-[#081427]/88 backdrop-blur-xl border border-gold-primary/35 rounded-2xl p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)]">
+        <section data-pf-reveal="up" className="glass-card rounded-2xl p-6 sm:p-8">
           <h2 className="pf-type-h3 font-bold text-white mb-6 font-el-messiri flex items-center gap-2">
             <Layers className="w-5 h-5 text-gold-primary" />
             <span>مواصفات وتفاصيل الوحدة</span>
           </h2>
 
-          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+          <div data-pf-stagger className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
             {/* Spec 1: Area (T12 shared precision formatter) */}
-            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-gold-primary/30 transition-all duration-300">
+            <div data-pf-item style={{ '--pf-i': 0 } as React.CSSProperties} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center justify-center text-center group hover:border-gold-primary/40 transition-all duration-300">
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Maximize2 className="w-5 h-5" />
               </div>
@@ -348,7 +348,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             </div>
 
             {/* Spec 2: Bedrooms */}
-            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-gold-primary/30 transition-all duration-300">
+            <div data-pf-item style={{ '--pf-i': 1 } as React.CSSProperties} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center justify-center text-center group hover:border-gold-primary/40 transition-all duration-300">
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Bed className="w-5 h-5" />
               </div>
@@ -357,7 +357,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             </div>
 
             {/* Spec 3: Bathrooms */}
-            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-gold-primary/30 transition-all duration-300">
+            <div data-pf-item style={{ '--pf-i': 2 } as React.CSSProperties} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center justify-center text-center group hover:border-gold-primary/40 transition-all duration-300">
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Bath className="w-5 h-5" />
               </div>
@@ -366,7 +366,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             </div>
 
             {/* Spec 4: Parking (T14 single source) */}
-            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-gold-primary/30 transition-all duration-300">
+            <div data-pf-item style={{ '--pf-i': 3 } as React.CSSProperties} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center justify-center text-center group hover:border-gold-primary/40 transition-all duration-300">
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Car className="w-5 h-5" />
               </div>
@@ -380,7 +380,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
             {/* Spec 5: Floor (only when recorded) */}
             {property.specs.floor !== undefined && property.specs.floor !== null && (
-              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-gold-primary/30 transition-all duration-300">
+              <div data-pf-item style={{ '--pf-i': 4 } as React.CSSProperties} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center justify-center text-center group hover:border-gold-primary/40 transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                   <Layers className="w-5 h-5" />
                 </div>
@@ -393,7 +393,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
             {/* Spec 6: Direction (T16: omitted completely when unrecorded) */}
             {directionLabel && (
-              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-gold-primary/30 transition-all duration-300">
+              <div data-pf-item style={{ '--pf-i': 5 } as React.CSSProperties} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center justify-center text-center group hover:border-gold-primary/40 transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                   <Compass className="w-5 h-5" />
                 </div>
@@ -404,7 +404,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
             {/* Spec 7: View (only when recorded) */}
             {property.specs.view && (
-              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-gold-primary/30 transition-all duration-300">
+              <div data-pf-item style={{ '--pf-i': 6 } as React.CSSProperties} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center justify-center text-center group hover:border-gold-primary/40 transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                   <Eye className="w-5 h-5" />
                 </div>
@@ -414,7 +414,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             )}
 
             {/* Spec 8: Kitchen */}
-            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-gold-primary/30 transition-all duration-300">
+            <div data-pf-item style={{ '--pf-i': 7 } as React.CSSProperties} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center justify-center text-center group hover:border-gold-primary/40 transition-all duration-300">
               <div className="w-10 h-10 rounded-xl bg-gold-primary/10 border border-gold-primary/20 flex items-center justify-center text-gold-primary mb-3 shadow-[0_4px_10px_rgba(201,169,110,0.15)] group-hover:scale-105 transition-transform duration-300">
                 <Building2 className="w-5 h-5" />
               </div>
@@ -427,8 +427,8 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         </section>
 
         {/* 6. Description (Full Width) */}
-        <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 start-0 w-24 h-24 bg-gold-primary/5 rounded-full blur-2xl pointer-events-none" />
+        <section data-pf-reveal="up" className="glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+          <div className="absolute top-0 start-0 w-24 h-24 bg-gold-primary/8 rounded-full blur-2xl pointer-events-none" />
           <h2 className="pf-type-h3 font-bold text-white mb-4 font-el-messiri">الوصف التفصيلي</h2>
           <p className="text-base text-text-secondary leading-relaxed max-w-[28rem] font-el-messiri text-start whitespace-pre-line">
             {property.description}
@@ -444,11 +444,12 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
         {/* 7. Amenities, Project Banner & Safety summary Cards Grid */}
         <div
+          data-pf-stagger
           className={`grid grid-cols-1 ${hasLinkedProject ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-8 items-stretch`}
         >
           {/* Amenities Checklist (T14: single-source parking & normalized labels) */}
           {displayAmenities.length > 0 && (
-            <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+            <section data-pf-item style={{ '--pf-i': 0 } as React.CSSProperties} className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <h2 className="pf-type-h3 font-bold text-white mb-6 font-el-messiri flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-gold-primary" />
@@ -459,7 +460,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                   {displayAmenities.map((feat, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.01] border border-white/5 hover:border-gold-primary/20 transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold-primary/30 transition-colors"
                     >
                       <CheckCircle className="w-4 h-4 text-gold-primary shrink-0" />
                       <span className="text-base font-bold text-slate-100">{feat}</span>
@@ -472,7 +473,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
           {/* Project Banner link (if associated) */}
           {hasLinkedProject && (
-            <section className="bg-gradient-to-br from-[#0F2342] to-[#0A1628] border border-gold-primary/40 rounded-3xl p-6 shadow-2xl flex flex-col justify-between">
+            <section data-pf-item style={{ '--pf-i': 1 } as React.CSSProperties} className="glass-card-elevated rounded-2xl p-6 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center gap-2 text-gold-primary">
                   <Building2 className="w-5 h-5 shrink-0" />
@@ -490,7 +491,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               <Link
                 href={`/projects/${property.project.slug}`}
                 prefetch={false}
-                className="w-full mt-6 py-3 text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-gold-primary/30 rounded-xl flex items-center justify-center gap-2 transition-all text-center"
+                className="w-full mt-6 py-3 text-base font-bold btn-premium-glass rounded-xl flex items-center justify-center gap-2 transition-all text-center"
               >
                 <span>عرض تفاصيل المشروع الكامل</span>
                 <ChevronLeft className="w-4 h-4" />
@@ -499,7 +500,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           )}
 
           {/* Safety & Warranties summary Card */}
-          <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+          <section data-pf-item style={{ '--pf-i': 2 } as React.CSSProperties} className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <h3 className="text-base font-bold text-white font-el-messiri flex items-center gap-2 mb-6">
                 <ShieldCheck className="w-5 h-5 text-gold-primary shrink-0" />

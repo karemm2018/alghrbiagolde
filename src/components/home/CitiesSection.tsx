@@ -47,16 +47,16 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
   ];
 
   return (
-    <div className="w-full bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-t border-border-gold/15 pt-20 pb-16" data-pf-full-bleed>
+    <div className="relative overflow-hidden w-full glass-section-ambient-dark border-t border-border-gold/15 pt-20 pb-16" data-pf-full-bleed>
       <section className="w-full px-6 sm:px-8 lg:px-0 lg:pt-8 lg:w-[var(--pf-framed-width)] mx-auto">
-        <ScrollReveal className="flex flex-col items-center text-center mb-8 sm:mb-12">
-          <span className="inline-block py-2 px-4 text-xs sm:text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-4">
+        <ScrollReveal stagger className="flex flex-col items-center text-center mb-8 sm:mb-12">
+          <span data-pf-item className="inline-block py-2 px-4 text-xs sm:text-sm font-bold text-gold-primary bg-gold-primary/10 border border-gold-primary/30 rounded-full mb-4">
             وجهاتنا الرئيسية
           </span>
-          <h2 className="pf-type-h2 font-bold text-text-primary mb-3 liquid-gold-heading">
+          <h2 data-pf-item className="pf-type-h2 font-bold text-text-primary mb-3 liquid-gold-heading">
             اختر وجهتك المفضلة
           </h2>
-          <p className="pf-type-caption text-text-secondary max-w-[24rem] mx-auto">
+          <p data-pf-item className="pf-type-caption text-text-secondary max-w-[24rem] mx-auto">
             أرقى الأحياء السكنية في جدة والرياض ومكة
           </p>
         </ScrollReveal>
@@ -108,8 +108,9 @@ export default function CitiesSection({ selectedCity, setSelectedCity, propertie
                 <div className="absolute bottom-4 start-4 sm:bottom-6 sm:start-6 z-20 text-start">
                   <h3 className="pf-type-h3 font-bold text-white mb-1 font-el-messiri">{city.name}</h3>
                   <p className="text-base text-gold-light font-semibold">{city.subtitle}</p>
-                  <p className="text-sm text-white/95 font-medium mt-2 font-el-messiri tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
-                    <span className="text-gold-pale font-bold">{city.count}</span> عقار متاح
+                  <p className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#081427]/55 backdrop-blur-md border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] text-sm text-white/95 font-medium mt-2 font-el-messiri tabular-nums">
+                    <span className="text-gold-pale font-bold">{city.count}</span>
+                    <span>عقار متاح</span>
                   </p>
                 </div>
                 </div>

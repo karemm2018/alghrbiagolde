@@ -73,9 +73,10 @@ export default function Footer() {
       className="relative bg-[#060D1A] bg-gradient-to-b from-[#060D1A] via-[#091426] to-[#050B16] pt-16 pb-0 overflow-hidden flex flex-col justify-between"
       dir="rtl"
     >
-      {/* Architectural Champagne Gold Top Hairline */}
+      {/* Architectural Champagne Gold Top Hairline & Ambient Glass Glow Pools */}
       <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-gold-primary/60 to-transparent z-20" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[38rem] h-[10rem] bg-gradient-to-r from-transparent via-gold-primary/[0.06] to-transparent rounded-full blur-3xl pointer-events-none z-0" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[38rem] h-[14rem] bg-gradient-to-r from-transparent via-gold-primary/18 to-transparent rounded-full blur-3xl pointer-events-none z-0" />
+      <div className="absolute bottom-16 end-[8%] w-[28rem] h-[18rem] bg-gradient-to-tr from-brand-royal/20 via-brand-primary/10 to-transparent rounded-full blur-3xl pointer-events-none z-0" />
 
       {/* Subtle Skyline Watermark */}
       <div className="absolute inset-0 select-none pointer-events-none z-0 footer-parallax-bg" />
@@ -116,9 +117,9 @@ export default function Footer() {
               نطوّر مجتمعات سكنية وفللاً فاخرة بمعايير معمارية راقية.
             </p>
 
-            {/* Sleek Smoked-Glass Official Accreditation Plaques — Equal Width & Height, Subtle Radius */}
+            {/* Sleek Frosted-Glass Official Accreditation Plaques — Equal Width & Height, Subtle Radius */}
             <div className="grid grid-cols-2 gap-3 pt-2 w-full max-w-[24rem]">
-              <div className="min-h-[8.5rem] h-full flex flex-col justify-between gap-3 p-4 rounded-lg bg-[#081427]/92 border border-gold-primary/40 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)]">
+              <div className="min-h-[8.5rem] h-full flex flex-col justify-between gap-3 p-4 rounded-lg glass-card-subtle glass-card-interactive">
                 <div className="w-full h-12 bg-white rounded-md px-3 py-2 flex items-center justify-center shadow-sm">
                   <ServerImage
                     src="/fal.webp"
@@ -136,7 +137,7 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="min-h-[8.5rem] h-full flex flex-col justify-between gap-3 p-4 rounded-lg bg-[#081427]/92 border border-gold-primary/40 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)]">
+              <div className="min-h-[8.5rem] h-full flex flex-col justify-between gap-3 p-4 rounded-lg glass-card-subtle glass-card-interactive">
                 <div className="w-full h-12 bg-white rounded-md px-3 py-2 flex items-center justify-center shadow-sm">
                   <ServerImage
                     src="/rega_logo.webp"
@@ -214,7 +215,7 @@ export default function Footer() {
             <div className="space-y-2 text-sm xl:text-base text-slate-200">
               <a
                 href={CONTACT_INFO.unifiedTelHref}
-                className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
+                className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl glass-card-subtle glass-card-interactive min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
@@ -229,7 +230,7 @@ export default function Footer() {
 
               <a
                 href={CONTACT_INFO.mobileTelHref}
-                className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
+                className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl glass-card-subtle glass-card-interactive min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
@@ -239,7 +240,7 @@ export default function Footer() {
                 </span>
               </a>
 
-              <div className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl bg-[#081427]/90 border border-gold-primary/30 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0">
+              <div className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl glass-card-subtle min-w-0">
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
@@ -250,7 +251,7 @@ export default function Footer() {
 
               <a
                 href={CONTACT_INFO.emailHref}
-                className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl bg-[#081427]/90 border border-gold-primary/30 hover:border-gold-primary/65 hover:bg-[#0D1E38] transition-all duration-250 shadow-[0_6px_18px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] min-w-0"
+                className="flex items-center justify-start gap-2 xl:gap-3 h-12 px-3 xl:px-4 rounded-xl glass-card-subtle glass-card-interactive min-w-0"
               >
                 <span className="w-8 h-8 rounded-lg bg-gold-primary/15 border border-gold-primary/35 flex items-center justify-center text-gold-primary shrink-0">
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -287,7 +288,7 @@ export default function Footer() {
                 href={href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
-                className="w-11 h-11 rounded-xl bg-[#081427]/90 border border-gold-primary/35 flex items-center justify-center text-gold-primary hover:bg-gold-primary hover:border-gold-primary hover:text-bg-midnight transition-all duration-250 shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
+                className="w-11 h-11 rounded-xl glass-card-subtle flex items-center justify-center text-gold-primary hover:bg-gold-primary hover:border-gold-primary hover:text-bg-midnight hover:-translate-y-0.5 transition-all duration-250"
                 aria-label={label}
               >
                 {icon}

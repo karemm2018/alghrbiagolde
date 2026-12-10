@@ -11,18 +11,18 @@ export default function VirtualTourSection() {
     >
       <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Info Details */}
-        <div className="lg:col-span-5 xl:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-start space-y-4 lg:space-y-6 z-10">
-          <span className="inline-block py-2 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
+        <div data-pf-stagger className="lg:col-span-5 xl:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-start space-y-4 lg:space-y-6 z-10">
+          <span data-pf-item className="inline-block py-2 px-4 text-sm font-bold text-gold-deep bg-gold-primary/10 border border-gold-primary/30 rounded-full">
             تجربة غامرة فريدة
           </span>
-          <h2 className="pf-type-h2 font-bold text-bg-midnight liquid-gold-heading">
+          <h2 data-pf-item className="pf-type-h2 font-bold text-bg-midnight liquid-gold-heading">
             جولة افتراضية 360°
           </h2>
-          <p className="pf-type-caption text-slate-600 leading-relaxed max-w-[19rem] text-center lg:text-start px-2 sm:px-0 [text-wrap:balance]">
+          <p data-pf-item className="pf-type-caption text-slate-600 leading-relaxed max-w-[19rem] text-center lg:text-start px-2 sm:px-0 [text-wrap:balance]">
             اسحب الصورة البانورامية لاستكشاف<br />
             التصميم والتشطيبات الفاخرة عن قرب.
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
+          <div data-pf-item className="flex flex-wrap gap-4 pt-2">
             <OpenInquiryButton className="py-3 px-6 text-base font-bold btn-premium-gold min-w-[12.5rem] min-h-[2.75rem] cursor-pointer">
               احجز جولة حضورية خاصة
             </OpenInquiryButton>

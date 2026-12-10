@@ -179,7 +179,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <main
-      className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] pt-20 pb-20 relative overflow-x-clip text-start"
+      className="min-h-screen bg-gradient-to-b from-[#0A1628] via-[#0E203D] to-[#0A1628] glass-section-ambient-dark pt-20 pb-20 relative overflow-x-clip text-start"
       dir="rtl"
       data-pf-full-bleed
     >
@@ -212,7 +212,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <section className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-6">
           <div>
             {renderedHeaderChips.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 mb-3">
+              <div style={{ '--pf-delay': '0ms' } as React.CSSProperties} className="pf-hero-rise flex flex-wrap items-center gap-2 mb-3">
                 {renderedHeaderChips.map(({ id, chip }) => (
                   <span
                     key={id}
@@ -223,18 +223,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 ))}
               </div>
             )}
-            <h1 className="pf-type-h1 font-bold text-white font-el-messiri">
+            <h1 style={{ '--pf-delay': '120ms' } as React.CSSProperties} className="pf-hero-rise pf-type-h1 font-bold text-white font-el-messiri">
               {project.name}
             </h1>
             {locationLine && (
-              <div className="flex items-center gap-2 mt-2 text-base text-text-muted">
+              <div style={{ '--pf-delay': '200ms' } as React.CSSProperties} className="pf-hero-rise flex items-center gap-2 mt-2 text-base text-text-muted">
                 <MapPin className="w-4 h-4 text-gold-primary shrink-0" />
                 <span>{locationLine}</span>
               </div>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div style={{ '--pf-delay': '240ms' } as React.CSSProperties} className="pf-hero-rise flex flex-wrap items-center gap-3">
             <CompareToggleButton
               type="projects"
               variant="pill"
@@ -260,7 +260,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </section>
 
         {/* 3. Media Gallery (Full Width) */}
-        <div className="w-full">
+        <div data-pf-reveal="scale-up" className="w-full">
           <MediaGallery images={galleryImages} videos={project.media.videos} title={project.name} />
         </div>
 
@@ -271,7 +271,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {/* Right side: Price Range and Inquiry stacked */}
           <div className="flex flex-col gap-6 justify-between h-full">
             {/* Price Range Panel (T2, T3 — derived strictly from published units) */}
-            <section className="bg-[#0E203D]/60 backdrop-blur-xl border border-gold-primary/45 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden flex-1 flex flex-col justify-center">
+            <section data-pf-reveal="up" className="glass-card-elevated rounded-2xl p-6 sm:p-8 relative overflow-hidden flex-1 flex flex-col justify-center">
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-deep via-gold-primary to-gold-deep"></div>
 
               <span className="text-xs text-text-muted block mb-1">نطاق أسعار وحدات المشروع السكنية</span>
@@ -309,14 +309,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </section>
 
             {/* Quick Contact Box */}
-            <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex-1 flex flex-col justify-center">
+            <section data-pf-reveal="up" style={{ '--pf-delay': '100ms' } as React.CSSProperties} className="glass-card rounded-2xl p-6 sm:p-8 flex-1 flex flex-col justify-center">
               <h3 className="text-sm sm:text-base font-bold text-white mb-4 font-el-messiri">استفسر عن المشروع</h3>
               <ProjectSidebarInquiry whatsappLink={whatsappLink} />
             </section>
           </div>
 
           {/* Left side: Lazy-loaded Google Map (T24) */}
-          <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between h-full min-h-[21.875rem]">
+          <section data-pf-reveal="up" style={{ '--pf-delay': '160ms' } as React.CSSProperties} className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full min-h-[21.875rem]">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div>
                 <h2 className="pf-type-h3 font-bold text-white font-el-messiri flex items-center gap-2">
@@ -339,29 +339,29 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         {/* 5. Project Highlights / Specifications Panel (Full Width — T3 honest inventory) */}
-        <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <section data-pf-reveal="up" className="glass-card rounded-2xl p-6 sm:p-8">
           <h2 className="pf-type-h3 font-bold text-white mb-6 font-el-messiri flex items-center gap-2">
             <Award className="w-5 h-5 text-gold-primary" />
             <span>مميزات ومواصفات المجمع السكني</span>
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
+          <div data-pf-stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+            <div data-pf-item style={{ '--pf-i': 0 } as React.CSSProperties} className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col items-center hover:border-gold-primary/40 transition-colors">
               <Building2 className="w-6 h-6 text-gold-primary mb-2" />
               <span className="text-xs text-text-muted mb-1">الوحدات المعروضة</span>
               <span className="text-base font-bold text-white font-el-messiri">{totalLabel}</span>
             </div>
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
+            <div data-pf-item style={{ '--pf-i': 1 } as React.CSSProperties} className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col items-center hover:border-gold-primary/40 transition-colors">
               <LayoutGrid className="w-6 h-6 text-gold-primary mb-2" />
               <span className="text-xs text-text-muted mb-1">الوحدات المتاحة</span>
               <span className="text-base font-bold text-gold-light font-el-messiri">{availableLabel}</span>
             </div>
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
+            <div data-pf-item style={{ '--pf-i': 2 } as React.CSSProperties} className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col items-center hover:border-gold-primary/40 transition-colors">
               <Calendar className="w-6 h-6 text-gold-primary mb-2" />
               <span className="text-xs text-text-muted mb-1">تاريخ الاستلام</span>
               <span className="text-base font-bold text-white">{project.specs.completionDate || 'قريباً'}</span>
             </div>
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center">
+            <div data-pf-item style={{ '--pf-i': 3 } as React.CSSProperties} className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col items-center hover:border-gold-primary/40 transition-colors">
               <Tag className="w-6 h-6 text-gold-primary mb-2" />
               <span className="text-xs text-text-muted mb-1">الحد الأدنى للسعر</span>
               <span className="text-base font-bold text-gold-light font-el-messiri">
@@ -372,9 +372,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </section>
 
         {/* 6. Description & Amenities Split Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-          <div className="lg:col-span-2 h-full">
-            <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl h-full">
+        <div data-pf-stagger className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          <div data-pf-item style={{ '--pf-i': 0 } as React.CSSProperties} className="lg:col-span-2 h-full">
+            <section className="glass-card rounded-2xl p-6 sm:p-8 h-full">
               <h2 className="pf-type-h3 font-bold text-white mb-4 font-el-messiri">عن المشروع</h2>
               <p className="text-base text-text-secondary leading-relaxed max-w-[28rem] font-el-messiri text-start whitespace-pre-line">
                 {project.description}
@@ -382,7 +382,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </section>
           </div>
 
-          <section className="bg-[#0E203D]/50 backdrop-blur-xl border border-gold-primary/35 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between h-full">
+          <section data-pf-item style={{ '--pf-i': 1 } as React.CSSProperties} className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full">
             <div>
               <h3 className="text-base font-bold text-white font-el-messiri flex items-center gap-2 mb-6">
                 <ShieldCheck className="w-5 h-5 text-gold-primary shrink-0" />
@@ -400,7 +400,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* 7. Associated Properties List (T4, T22 — strictly units where project_id === project.id) */}
         <section className="border-t border-white/10 pt-16">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div data-pf-reveal="up" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
               <h2 className="pf-type-h2 font-bold text-white font-el-messiri">
                 وحدات سكنية متاحة في <span className="text-gold-primary">{project.name}</span>
@@ -413,7 +413,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <Link
               href={`/properties?project=${project.slug}`}
               prefetch={false}
-              className="px-6 py-3 text-sm font-bold bg-white/5 hover:bg-gold-primary/10 text-white hover:text-gold-light border border-white/10 hover:border-gold-primary/30 rounded-xl transition-all text-center self-start sm:self-center"
+              className="px-6 py-3 text-sm font-bold btn-premium-glass rounded-xl transition-all text-center self-start sm:self-center"
             >
               عرض كافة الوحدات
             </Link>
@@ -422,7 +422,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {associatedProperties.length > 0 ? (
             <UnitsCarousel properties={associatedProperties} />
           ) : (
-            <div className="p-12 rounded-3xl bg-[#0F2342]/20 border border-white/5 text-center flex flex-col items-center justify-center max-w-2xl mx-auto">
+            <div data-pf-reveal="up" className="p-12 rounded-2xl glass-card text-center flex flex-col items-center justify-center max-w-2xl mx-auto">
               <Info className="w-10 h-10 text-gold-primary mb-3" />
               <h3 className="text-base font-bold text-white mb-1">لا توجد وحدات سكنية معروضة حالياً</h3>
               <p className="text-xs text-text-muted">

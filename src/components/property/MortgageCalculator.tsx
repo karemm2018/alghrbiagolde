@@ -67,7 +67,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
   const loanAmount = price - downPaymentAmount;
 
   return (
-    <div className="w-full bg-bg-navy/80 backdrop-blur-md border border-border-gold rounded-2xl p-6 md:p-8 text-start">
+    <div className="w-full glass-card-elevated rounded-2xl p-6 md:p-8 text-start">
       {/* Header */}
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-border-white/10">
         <div className="flex items-center gap-2">
@@ -175,7 +175,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
         </div>
 
         {/* Results Panel */}
-        <div className="flex flex-col justify-between p-6 bg-bg-royal/60 border border-border-gold/30 rounded-2xl text-center">
+        <div className="flex flex-col justify-between p-6 glass-card-subtle rounded-2xl text-center">
           {/* Main Installment Output */}
           <div className="py-4">
             <h4 className="text-xs font-bold text-text-muted uppercase mb-1">

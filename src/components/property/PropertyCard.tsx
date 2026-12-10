@@ -65,7 +65,7 @@ export default function PropertyCard({ property, loadMedia = true }: PropertyCar
 
   return (
     <ScrollReveal
-      className="group relative flex flex-col h-full bg-[#081427]/88 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/30 transition-all duration-500 shadow-[0_14px_38px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.1)] hover:-translate-y-2 hover:border-gold-primary/60 hover:bg-[#0B1B34]/92 hover:shadow-[0_24px_50px_rgba(0,0,0,0.6),0_0_20px_rgba(201,169,110,0.12)]"
+      className="group relative flex flex-col h-full glass-card glass-card-interactive rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2"
     >
       {/* Top Gold Shimmer Bar */}
       <div className="absolute top-0 start-0 w-full h-[2.5px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
@@ -78,7 +78,7 @@ export default function PropertyCard({ property, loadMedia = true }: PropertyCar
         {/* Unified Image Overlay Badges (Flex-col justify-between prevents top/bottom overlap at 200% zoom) */}
         <div className="absolute inset-0 p-3 z-20 flex flex-col justify-between gap-2 pointer-events-none">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1 px-3 py-1 text-sm font-semibold text-white bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-full shadow-md max-w-[65%] min-w-0">
+            <div className="flex items-center gap-1 px-3 py-1 text-sm font-semibold text-white bg-[#0A1628]/60 backdrop-blur-md border border-white/25 rounded-full shadow-[0_4px_14px_rgba(4,10,22,0.4),inset_0_1px_0_rgba(255,255,255,0.24)] max-w-[65%] min-w-0">
               <MapPin className="w-3 h-3 text-gold-primary shrink-0" />
               <span className="truncate">{property.location.district}، {property.location.city}</span>
             </div>
@@ -116,47 +116,45 @@ export default function PropertyCard({ property, loadMedia = true }: PropertyCar
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-col flex-1 p-4 text-start justify-between min-w-0">
-        <div>
-          {/* Project Name */}
-          <div className="flex items-center gap-2 mb-2 text-base font-semibold text-text-muted">
-            <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
-            <span className="line-clamp-1">{property.project.name}</span>
+      <div data-pf-stagger className="flex flex-col flex-1 p-4 text-start min-w-0">
+        {/* Project Name */}
+        <div data-pf-item style={{ '--pf-i': 0 } as React.CSSProperties} className="flex items-center gap-2 mb-2 text-base font-semibold text-text-muted">
+          <Building2 className="w-3.5 h-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+          <span className="line-clamp-1">{property.project.name}</span>
+        </div>
+
+        {/* Title */}
+        <h3 data-pf-item style={{ '--pf-i': 1 } as React.CSSProperties} className="text-base font-bold text-text-primary mb-3 line-clamp-1 leading-snug group-hover:text-gold-light transition-colors">
+          {property.title}
+        </h3>
+
+        {/* Key Specs Icons (Always 3 columns in a single compact row) */}
+        <div data-pf-item style={{ '--pf-i': 2 } as React.CSSProperties} className="grid grid-cols-3 gap-1 py-2 px-1 sm:px-2 rounded-xl bg-white/[0.04] border border-white/12 mb-3 text-sm text-text-secondary">
+          <div className="flex flex-col items-center justify-center gap-1 text-center min-w-0">
+            <span className="text-xs text-text-muted uppercase">الغرف</span>
+            <div className="flex items-center gap-1">
+              <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" />
+              <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{property.specs.bedrooms}</span>
+            </div>
           </div>
-
-          {/* Title */}
-          <h3 className="text-base font-bold text-text-primary mb-3 line-clamp-1 leading-snug group-hover:text-gold-light transition-colors">
-            {property.title}
-          </h3>
-
-          {/* Key Specs Icons (Always 3 columns in a single compact row) */}
-          <div className="grid grid-cols-3 gap-1 py-2 px-1 sm:px-2 rounded-xl bg-white/[0.04] border border-white/10 mb-3 text-sm text-text-secondary">
-            <div className="flex flex-col items-center justify-center gap-1 text-center min-w-0">
-              <span className="text-xs text-text-muted uppercase">الغرف</span>
-              <div className="flex items-center gap-1">
-                <Bed className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{property.specs.bedrooms}</span>
-              </div>
+          <div className="flex flex-col items-center justify-center gap-1 text-center border-x border-white/10 min-w-0">
+            <span className="text-xs text-text-muted uppercase">الحمامات</span>
+            <div className="flex items-center gap-1">
+              <Bath className="w-3.5 h-3.5 text-gold-primary shrink-0" />
+              <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{property.specs.bathrooms}</span>
             </div>
-            <div className="flex flex-col items-center justify-center gap-1 text-center border-x border-white/10 min-w-0">
-              <span className="text-xs text-text-muted uppercase">الحمامات</span>
-              <div className="flex items-center gap-1">
-                <Bath className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{property.specs.bathrooms}</span>
-              </div>
-            </div>
-            <div className="flex flex-col items-center justify-center gap-1 text-center min-w-0">
-              <span className="text-xs text-text-muted uppercase">المساحة</span>
-              <div className="flex items-center gap-1">
-                <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" />
-                <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{formatAreaWithUnit(property.specs.area)}</span>
-              </div>
+          </div>
+          <div className="flex flex-col items-center justify-center gap-1 text-center min-w-0">
+            <span className="text-xs text-text-muted uppercase">المساحة</span>
+            <div className="flex items-center gap-1">
+              <Ruler className="w-3.5 h-3.5 text-gold-primary shrink-0" />
+              <span className="font-bold text-text-primary font-el-messiri tabular-nums text-base">{formatAreaWithUnit(property.specs.area)}</span>
             </div>
           </div>
         </div>
 
         {/* Bottom Row: Price and Button (Wraps cleanly on ultra-narrow screens) */}
-        <div className="border-t border-white/10 pt-3 mt-auto flex flex-wrap items-center justify-between gap-2 min-w-0">
+        <div data-pf-item style={{ '--pf-i': 3 } as React.CSSProperties} className="border-t border-white/10 pt-3 mt-auto flex flex-wrap items-center justify-between gap-2 min-w-0">
           <div className="text-start min-w-0">
             <span className="text-sm text-text-muted block leading-none mb-1">السعر الإجمالي</span>
             <span className="text-base font-bold text-gold-primary font-el-messiri whitespace-nowrap leading-none block">
@@ -166,10 +164,10 @@ export default function PropertyCard({ property, loadMedia = true }: PropertyCar
           <Link
             href={`/property/${property.slug}`}
             prefetch={false}
-            className="shrink-0 flex items-center justify-center gap-2 py-2 px-6 h-9 text-base font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md whitespace-nowrap"
+            className="group/btn shrink-0 flex items-center justify-center gap-2 py-2 px-6 h-9 text-base font-bold btn-premium-gold rounded-full cursor-pointer font-el-messiri transition-all hover:scale-102 active:scale-98 shadow-md whitespace-nowrap"
           >
             <span>عرض التفاصيل</span>
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300" />
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:-translate-x-1" />
           </Link>
         </div>
       </div>

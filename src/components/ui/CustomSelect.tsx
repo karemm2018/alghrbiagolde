@@ -79,7 +79,7 @@ export default function CustomSelect({
         onClick={() => setIsOpen(!isOpen)}
         className={
           buttonClassName ||
-          'w-full flex items-center justify-between bg-white/10 border border-border-gold/30 hover:border-gold-primary/50 rounded-xl px-4 py-3 text-sm text-text-primary font-semibold focus:outline-none focus:border-gold-primary transition-all duration-300 cursor-pointer'
+          'w-full flex items-center justify-between bg-[#0E2040]/55 backdrop-blur-md border border-gold-primary/35 hover:border-gold-primary/65 rounded-xl px-4 py-3 text-sm text-text-primary font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] focus:outline-none focus:border-gold-primary transition-all duration-300 cursor-pointer'
         }
       >
         <span className="truncate">{activeOption.label}</span>
@@ -92,13 +92,13 @@ export default function CustomSelect({
 
       {/* Dropdown Panel */}
       {isOpen && (
-        <div className="absolute z-50 w-full top-full mt-2 left-0 transition-all duration-200">
+        <div className="absolute z-50 w-full top-full mt-2 left-0 pf-panel-in">
           <ul
             ref={listRef}
             role="listbox"
             aria-label={title}
             aria-activedescendant={`${id}-opt-${value}`}
-            className="w-full bg-bg-midnight/95 backdrop-blur-2xl border border-border-gold/30 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] max-h-60 overflow-y-auto py-2 focus:outline-none"
+            className="w-full glass-card-elevated bg-[#081427]/88 rounded-2xl max-h-60 overflow-y-auto py-2 focus:outline-none"
           >
             {options.map((opt) => {
               const isSelected = opt.value === value;

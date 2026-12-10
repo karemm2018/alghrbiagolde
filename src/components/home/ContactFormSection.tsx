@@ -85,10 +85,10 @@ const initialFormData: ContactFormData = {
 };
 
 const fieldClassName =
-  'w-full min-w-0 h-11 bg-[#102344]/80 border border-white/20 focus:border-gold-primary/80 focus:bg-[#152a4c] rounded-xl px-4 text-sm sm:text-base text-white text-right placeholder:text-text-muted/75 placeholder:text-right focus:outline-none focus:ring-2 focus:ring-gold-primary/35 transition-colors font-el-messiri';
+  'w-full min-w-0 h-11 bg-[#0E2040]/55 backdrop-blur-md border border-white/20 focus:border-gold-primary/80 focus:bg-[#132950]/75 rounded-xl px-4 text-sm sm:text-base text-white text-right placeholder:text-text-muted/75 placeholder:text-right focus:outline-none focus:ring-2 focus:ring-gold-primary/35 transition-colors font-el-messiri';
 
 const customSelectBtnClass =
-  'w-full min-w-0 h-11 flex items-center justify-between gap-2 bg-[#102344]/80 border border-white/20 hover:border-gold-primary/60 focus:border-gold-primary/80 rounded-xl px-3 text-sm sm:text-base text-white font-medium text-right focus:outline-none focus:ring-2 focus:ring-gold-primary/35 transition-colors cursor-pointer font-el-messiri';
+  'w-full min-w-0 h-11 flex items-center justify-between gap-2 bg-[#0E2040]/55 backdrop-blur-md border border-white/20 hover:border-gold-primary/60 focus:border-gold-primary/80 rounded-xl px-3 text-sm sm:text-base text-white font-medium text-right focus:outline-none focus:ring-2 focus:ring-gold-primary/35 transition-colors cursor-pointer font-el-messiri';
 
 function FieldLabel({ htmlFor, icon: Icon, children, required = false, tone = 'text-gold-primary' }: {
   htmlFor: string;
@@ -172,28 +172,28 @@ export default function ContactFormSection() {
   };
 
   return (
-    <section id="contact-section" className="relative w-full py-16 sm:py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 z-10 overflow-x-clip" data-pf-full-bleed>
-      <div className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[37.5rem] h-[37.5rem] bg-gradient-to-r from-gold-primary/10 via-brand-primary/10 to-gold-primary/10 rounded-full blur-3xl z-0 pointer-events-none opacity-80"></div>
+    <section id="contact-section" className="relative w-full py-16 sm:py-20 glass-section-ambient-dark border-y border-border-gold/15 z-10 overflow-x-clip" data-pf-full-bleed>
+      <div className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[37.5rem] h-[37.5rem] bg-gradient-to-r from-gold-primary/18 via-brand-primary/16 to-gold-primary/16 rounded-full blur-3xl z-0 pointer-events-none opacity-85"></div>
 
       <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10 text-center">
-        <div className="space-y-3 sm:space-y-4 max-w-3xl mx-auto px-2 sm:px-0">
-          <div className="flex items-center justify-center gap-3">
+        <div data-pf-stagger className="space-y-3 sm:space-y-4 max-w-3xl mx-auto px-2 sm:px-0">
+          <div data-pf-item className="flex items-center justify-center gap-3">
             <div className="h-[2px] w-12 bg-gold-primary"></div>
             <span className="text-xs sm:text-sm font-bold text-gold-primary font-el-messiri">اتصل بنا</span>
             <div className="h-[2px] w-12 bg-gold-primary"></div>
           </div>
-          <h2 className="pf-type-h2 font-bold text-white leading-tight font-el-messiri">أبق على اتصال</h2>
-          <p className="pf-type-caption text-text-secondary leading-relaxed max-w-[25.5rem] mx-auto font-el-messiri">
+          <h2 data-pf-item className="pf-type-h2 font-bold text-white leading-tight font-el-messiri liquid-gold-heading">أبق على اتصال</h2>
+          <p data-pf-item className="pf-type-caption text-text-secondary leading-relaxed max-w-[25.5rem] mx-auto font-el-messiri">
             تواصل معنا لحجز معاينة خاصة أو استشارة عقارية مجانية.
           </p>
         </div>
 
         <ScrollReveal className="w-full max-w-4xl mx-auto mt-8 sm:mt-12 z-10">
-          <div className="relative bg-[#071224]/92 backdrop-blur-2xl border border-gold-primary/35 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-[0_28px_68px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.14)]">
+          <div className="relative glass-card-elevated p-4 sm:p-6 lg:p-8 rounded-2xl">
             <div className="absolute top-0 start-10 end-10 h-[1.5px] bg-gradient-to-r from-transparent via-gold-light/70 to-transparent pointer-events-none"></div>
 
             {submitSuccess ? (
-              <div className="py-12 px-4 text-center space-y-4">
+              <div className="py-12 px-4 text-center space-y-4 pf-panel-in">
                 <CheckCircle className="w-16 h-16 text-emerald-300 mx-auto" />
                 <h3 className="pf-type-h3 font-bold text-white font-el-messiri">تم إرسال طلبك بنجاح!</h3>
                 <p className="pf-type-caption text-text-secondary max-w-[25.5rem] mx-auto">

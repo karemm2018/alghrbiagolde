@@ -64,11 +64,11 @@ export default function InquiryModalDialog() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="inquiry-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060D1A]/80 backdrop-blur-md transition-all duration-300"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060D1A]/80 backdrop-blur-md pf-backdrop-in"
       onClick={close}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[85dvh] overflow-y-auto bg-white/95 backdrop-blur-3xl border border-gold-primary/30 shadow-[0_40px_80px_rgba(201,169,110,0.15)] rounded-2xl p-6 sm:p-8 text-start transform transition-all duration-300"
+        className="relative w-full max-w-3xl max-h-[85dvh] overflow-y-auto bg-white/95 backdrop-blur-3xl border border-gold-primary/30 shadow-[0_40px_80px_rgba(201,169,110,0.15)] rounded-2xl p-6 sm:p-8 text-start pf-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="absolute top-0 end-0 w-40 h-40 bg-gradient-to-br from-gold-primary/5 to-transparent blur-3xl pointer-events-none rounded-full" />
@@ -169,7 +169,7 @@ export default function InquiryModalDialog() {
         </form>
 
         {inquirySuccess && (
-          <div className="absolute inset-0 bg-white rounded-2xl p-8 flex flex-col items-center justify-center text-center space-y-4 transition-opacity duration-300">
+          <div className="absolute inset-0 bg-white rounded-2xl p-8 flex flex-col items-center justify-center text-center space-y-4 pf-backdrop-in">
             <div className="w-16 h-16 rounded-full bg-gold-primary/10 border border-gold-primary flex items-center justify-center">
               <CheckCircle className="w-8 h-8 text-gold-primary" />
             </div>

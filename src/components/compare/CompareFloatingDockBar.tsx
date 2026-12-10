@@ -47,16 +47,16 @@ export default function CompareFloatingDockBar() {
       {notice && (
         <div
           role="status"
-          className="pointer-events-auto px-4 py-2 rounded-xl bg-[#060D1A] border border-gold-primary/50 text-gold-light text-xs font-bold font-el-messiri shadow-xl text-center transition-opacity duration-200"
+          className="pointer-events-auto px-4 py-2 rounded-xl glass-card-elevated pf-panel-in text-gold-light text-xs font-bold font-el-messiri text-center transition-opacity duration-200"
         >
           {notice}
         </div>
       )}
 
       {totalCount > 0 && (
-        <div className="pointer-events-auto w-full bg-[#071326] border border-gold-primary/45 rounded-2xl shadow-[0_18px_48px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.14)] overflow-hidden">
+        <div className="pointer-events-auto w-full glass-card-elevated pf-panel-in rounded-2xl overflow-hidden">
           {expanded && (
-            <div className="overflow-hidden border-b border-white/10">
+            <div className="overflow-hidden border-b border-white/10 pf-panel-in">
               <div className="p-3 space-y-3">
                 {propertySlugs.length > 0 && projectSlugs.length > 0 && (
                   <div className="grid grid-cols-2 gap-2 p-1 bg-white/[0.04] rounded-xl border border-white/10">

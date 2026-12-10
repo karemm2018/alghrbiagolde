@@ -40,7 +40,7 @@ export default function CompareToggleButton({
         className={`inline-flex items-center justify-center gap-2 h-11 pf-control text-sm font-bold rounded-full border transition-all duration-300 cursor-pointer font-el-messiri whitespace-nowrap shrink-0 ${
           isSelected
             ? 'bg-gold-primary text-bg-midnight border-gold-light shadow-[0_4px_16px_rgba(201,169,110,0.35)]'
-            : 'bg-[#081427]/90 hover:bg-[#0D1E38] text-gold-light border-gold-primary/40 hover:border-gold-primary shadow-[0_4px_14px_rgba(0,0,0,0.35)]'
+            : 'glass-card-subtle text-gold-light hover:border-gold-primary hover:bg-[#102344]/65'
         } ${className}`}
       >
         {isSelected ? (
@@ -65,10 +65,10 @@ export default function CompareToggleButton({
       aria-pressed={isSelected}
       aria-label={isSelected ? `إزالة ${item.title} من المقارنة` : `إضافة ${item.title} للمقارنة`}
       title={isSelected ? 'في المقارنة (اضغط للإزالة)' : 'إضافة للمقارنة'}
-      className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer shadow-[0_6px_18px_rgba(0,0,0,0.4)] ${
+      className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer ${
         isSelected
-          ? 'bg-gold-primary border-gold-light text-bg-midnight'
-          : 'bg-[#081427]/90 border-gold-primary/35 hover:border-gold-primary text-gold-light hover:bg-[#0D1E38]'
+          ? 'bg-gold-primary border-gold-light text-bg-midnight shadow-[0_6px_18px_rgba(0,0,0,0.4)]'
+          : 'glass-card-subtle text-gold-light hover:border-gold-primary hover:bg-[#102344]/65'
       } ${className}`}
     >
       {isSelected ? (

@@ -106,8 +106,8 @@ export default function ContactPageClient() {
     <div dir="rtl" className="bg-[#060D1A] text-white min-h-screen relative overflow-x-clip font-el-messiri bg-[linear-gradient(rgba(201,169,110,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,0.015)_1px,transparent_1px)] bg-[size:50px_50px]">
       
       {/* Static Glowing spots - radial gradient, zero CPU overhead (no keyframe animations) */}
-      <div className="absolute top-[20%] right-[10%] w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-gold-primary/8 to-transparent rounded-full blur-[130px] pointer-events-none -z-10" />
-      <div className="absolute bottom-[20%] left-[10%] w-[31.25rem] h-[31.25rem] bg-gradient-to-tr from-brand-primary/8 to-transparent rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute top-[20%] right-[10%] w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-gold-primary/20 to-transparent rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute bottom-[20%] left-[10%] w-[31.25rem] h-[31.25rem] bg-gradient-to-tr from-brand-primary/18 to-transparent rounded-full blur-[130px] pointer-events-none -z-10" />
 
       {/* ----------------------------------------------------
          1. Parallax Luxury Hero Banner (100vh with 4 Direct Contact Cards Inside)
@@ -171,7 +171,7 @@ export default function ContactPageClient() {
               {/* Card 1: Direct Phone */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#081427]/92 backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_18px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/70 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 glass-card glass-card-interactive rounded-2xl flex flex-col items-center justify-between text-center relative group transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
                   <span className="text-xs text-text-muted block mb-1">الاتصال المباشر</span>
@@ -197,7 +197,7 @@ export default function ContactPageClient() {
               {/* Card 2: WhatsApp */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#081427]/92 backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_18px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/70 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 glass-card glass-card-interactive rounded-2xl flex flex-col items-center justify-between text-center relative group transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
                   <span className="text-xs text-text-muted block mb-1">خدمة فورية</span>
@@ -225,7 +225,7 @@ export default function ContactPageClient() {
               {/* Card 3: Official Email */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#081427]/92 backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_18px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/70 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 glass-card glass-card-interactive rounded-2xl flex flex-col items-center justify-between text-center relative group transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
                   <span className="text-xs text-text-muted block mb-1">المراسلات الرسمية</span>
@@ -251,7 +251,7 @@ export default function ContactPageClient() {
               {/* Card 4: Main Office */}
               <motion.div
                 variants={fadeUpVariants}
-                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 bg-[#081427]/92 backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_18px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col items-center justify-between text-center relative group hover:border-gold-primary/70 transition-all duration-300"
+                className="min-w-0 p-4 sm:p-6 lg:px-3 lg:py-4 xl:p-6 glass-card glass-card-interactive rounded-2xl flex flex-col items-center justify-between text-center relative group transition-all duration-300"
               >
                 <div className="w-full text-center mb-3">
                   <span className="text-xs text-text-muted block mb-1">مقر الإدارة العامة</span>
@@ -294,7 +294,7 @@ export default function ContactPageClient() {
             variants={fadeUpVariants}
             className="lg:col-span-7 min-w-0"
           >
-            <div className="p-6 sm:p-8 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_30px_70px_rgba(201,169,110,0.12)] h-full flex flex-col justify-between relative overflow-hidden group">
+            <div className="p-6 sm:p-8 bg-[rgba(250,248,245,0.92)] backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_28px_68px_rgba(6,13,26,0.45),inset_0_1.5px_0_rgba(255,255,255,0.92)] h-full flex flex-col justify-between relative overflow-hidden group">
               {/* Metallic Gold Top Accent Bar */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
@@ -514,7 +514,7 @@ export default function ContactPageClient() {
             variants={fadeUpVariants}
             className="lg:col-span-5 min-w-0"
           >
-            <div className="p-4 sm:p-8 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_30px_70px_rgba(201,169,110,0.12)] h-full flex flex-col justify-between gap-6 relative overflow-hidden group">
+            <div className="p-4 sm:p-8 bg-[rgba(250,248,245,0.92)] backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_28px_68px_rgba(6,13,26,0.45),inset_0_1.5px_0_rgba(255,255,255,0.92)] h-full flex flex-col justify-between gap-6 relative overflow-hidden group">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-primary/5 to-transparent blur-2xl pointer-events-none rounded-full" />
               
@@ -746,7 +746,7 @@ export default function ContactPageClient() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[rgba(250,248,245,0.92)] backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_20px_50px_rgba(6,13,26,0.38),inset_0_1.5px_0_rgba(255,255,255,0.92)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
@@ -775,7 +775,7 @@ export default function ContactPageClient() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[rgba(250,248,245,0.92)] backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_20px_50px_rgba(6,13,26,0.38),inset_0_1.5px_0_rgba(255,255,255,0.92)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
@@ -804,7 +804,7 @@ export default function ContactPageClient() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[rgba(250,248,245,0.92)] backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_20px_50px_rgba(6,13,26,0.38),inset_0_1.5px_0_rgba(255,255,255,0.92)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />
@@ -833,7 +833,7 @@ export default function ContactPageClient() {
           <motion.div
             variants={fadeUpVariants}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="p-6 bg-[#FAF8F5] border border-gold-primary/35 rounded-2xl shadow-[0_15px_40px_rgba(201,169,110,0.08)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
+            className="p-6 bg-[rgba(250,248,245,0.92)] backdrop-blur-xl border border-gold-primary/40 rounded-2xl shadow-[0_20px_50px_rgba(6,13,26,0.38),inset_0_1.5px_0_rgba(255,255,255,0.92)] flex flex-col justify-between items-start text-start transition-all duration-300 relative group h-full min-w-0"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-primary to-transparent" />
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-primary/5 to-transparent blur-xl pointer-events-none rounded-full" />

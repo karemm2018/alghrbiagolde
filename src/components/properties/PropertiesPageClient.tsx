@@ -4,7 +4,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { SECTION_VIEWPORT, LUXURY_EASE } from '@/lib/motion';
 import type { Property } from '@/lib/mockData';
 import { CONTACT_INFO, buildWhatsAppUrl } from '@/lib/contact';
@@ -46,17 +46,18 @@ import {
 
 // Sub-component for horizontal detailed card view
 const DetailedPropertyCard = ({ property, openInquiry }: { property: Property; openInquiry: () => void }) => {
+  const shouldReduceMotion = useReducedMotion();
   const typeLabel = getUnitTypeLabel(property.type);
   const pricePerMeter = computeReconciledPricePerMeter(property.pricing.price, property.specs.area);
   const displayFeatures = getUnitDisplayAmenities(property.specs.features, property.specs.parking);
 
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={SECTION_VIEWPORT}
-      transition={{ duration: 1.0, ease: LUXURY_EASE }}
-      className="group flex flex-col lg:flex-row bg-[#081427]/90 backdrop-blur-xl border border-gold-primary/35 rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300 hover:border-gold-primary/65"
+      transition={{ duration: shouldReduceMotion ? 0.05 : 1.0, ease: LUXURY_EASE }}
+      className="group flex flex-col lg:flex-row glass-card glass-card-interactive rounded-2xl overflow-hidden transition-all duration-300"
     >
       {/* Image Block */}
       <div className="relative w-full lg:w-[35%] aspect-[16/10] lg:aspect-auto min-h-[15rem] overflow-hidden bg-bg-deep">
@@ -218,6 +219,7 @@ interface PropertiesPageClientProps {
 export default function PropertiesPageClient({ initialProperties }: PropertiesPageClientProps) {
   const dbProperties = initialProperties;
   const openInquiry = useInquiryStore((state) => state.open);
+  const shouldReduceMotion = useReducedMotion();
   const { ref: listingsRef, shouldLoad: loadListingMedia } = useSectionPreload<HTMLDivElement>('0px');
 
   // Layout switcher state
@@ -531,7 +533,7 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
   }, [filteredProperties]);
 
   return (
-    <main className="min-h-screen bg-bg-midnight relative overflow-x-clip" dir="rtl" data-pf-full-bleed>
+    <main className="min-h-screen bg-bg-midnight glass-section-ambient-dark relative overflow-x-clip" dir="rtl" data-pf-full-bleed>
       {/* ----------------------------------------------------
          1. Full-screen Hero Section (100vh & Full Width)
          ---------------------------------------------------- */}
@@ -554,25 +556,25 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
         {/* Banner Contents (Centered vertically and horizontally with balanced padding) */}
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto text-center flex flex-col items-center justify-center pt-16 pb-8">
           <motion.span 
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: shouldReduceMotion ? 0.05 : 0.5 }}
             className="text-xs font-bold text-gold-primary tracking-widest uppercase block mb-4 font-serif text-center"
           >
             LIVING GOLDEN LUXURY
           </motion.span>
           <motion.h1 
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: shouldReduceMotion ? 0.05 : 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="pf-type-h1 font-bold text-white font-el-messiri mb-4 drop-shadow-xl text-center"
           >
             وحداتنا <span className="bg-gradient-to-r from-gold-light via-gold-primary to-gold-warm text-gold-gradient">العقارية الفاخرة</span>
           </motion.h1>
           <motion.p 
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: shouldReduceMotion ? 0.05 : 0.7, delay: shouldReduceMotion ? 0 : 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="text-sm sm:text-base text-text-secondary leading-relaxed mb-6 max-w-[24rem] sm:max-w-[28rem] drop-shadow-md text-center"
           >
             وحدات سكنية فاخرة بمواقع استراتيجية وتشطيبات راقية تواكب تطلعاتك.
@@ -580,9 +582,9 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
 
           {/* Call To Actions */}
           <motion.div 
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: shouldReduceMotion ? 0.05 : 0.8, delay: shouldReduceMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-[23rem] sm:max-w-none"
           >
             <button
@@ -606,14 +608,14 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
       </section>
 
       {/* Background ambient light effects */}
-      <div className="absolute top-[80vh] start-0 w-[45vw] h-[45vw] bg-gradient-to-br from-gold-primary/8 to-transparent rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-[20%] end-0 w-[35vw] h-[35vw] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute top-[80vh] start-0 w-[45vw] h-[45vw] bg-gradient-to-br from-gold-primary/22 to-transparent rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-[20%] end-0 w-[35vw] h-[35vw] bg-gradient-to-tr from-brand-primary/18 to-transparent rounded-full blur-[120px] pointer-events-none -z-10" />
 
       {/* 2. Listings Wrapper */}
       <div ref={listingsRef} id="properties-listings-section" className="w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto py-20 relative z-10">
 
         {/* Filter panel card */}
-        <section className="bg-[#081427]/90 backdrop-blur-xl border border-gold-primary/35 rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] mb-8 transition-all duration-300">
+        <section className="glass-card-elevated rounded-2xl p-6 sm:p-8 mb-8 transition-all duration-300">
           <div className="flex flex-col gap-6">
             
             {/* Primary filter row */}
@@ -628,7 +630,7 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="ابحث باسم الوحدة، الحي، أو المشروع..."
-                    className="w-full bg-white/10 border border-border-gold/30 hover:border-gold-primary/50 focus:border-gold-primary rounded-xl ps-12 pe-4 py-3 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-gold-primary transition-all duration-300"
+                    className="w-full bg-[#0E2040]/55 backdrop-blur-md border border-border-gold/35 hover:border-gold-primary/55 focus:border-gold-primary rounded-xl ps-12 pe-4 py-3 text-sm text-text-primary placeholder:text-text-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] focus:outline-none focus:ring-1 focus:ring-gold-primary transition-all duration-300"
                   />
                   <Search className="w-5 h-5 text-text-muted absolute top-1/2 start-4 -translate-y-1/2" />
                 </div>
@@ -781,8 +783,8 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
                   onClick={() => setShowAdvanced(!showAdvanced)}
                   className={`px-4 py-3 rounded-xl border text-sm font-bold flex items-center gap-2 cursor-pointer transition-all duration-300 ${
  showAdvanced 
- ? 'bg-white/10 border-gold-primary/50 text-gold-primary' 
- : 'bg-white/5 border-white/10 text-text-secondary hover:border-gold-primary/40 hover:text-white'
+ ? 'bg-gold-primary/15 border-gold-primary/55 text-gold-light' 
+ : 'glass-card-subtle text-text-secondary hover:border-gold-primary/45 hover:text-white'
  }`}
                 >
                   <Filter className="w-4 h-4" />
@@ -819,7 +821,7 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
           </h2>
 
           {/* Buttons Group */}
-          <div className="flex items-center gap-1 bg-bg-royal/30 border border-border-gold/15 rounded-xl p-1 shrink-0 select-none">
+          <div className="flex items-center gap-1 glass-card-subtle rounded-xl p-1 shrink-0 select-none">
             {/* Grid */}
             <button
               type="button"
@@ -955,7 +957,7 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
                     onClick={() => handleCarouselNav('prev')}
                     aria-label="السابق"
                     title="الرجوع للخلف"
-                    className="absolute top-1/2 -start-4 -translate-y-1/2 z-20 p-3 rounded-full bg-bg-midnight/90 border border-gold-primary/30 hover:border-gold-primary text-gold-primary shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 hidden sm:flex cursor-pointer"
+                    className="absolute top-1/2 -start-4 -translate-y-1/2 z-20 p-3 rounded-full glass-card-subtle hover:border-gold-primary text-gold-primary hover:scale-105 active:scale-95 transition-all duration-300 hidden sm:flex cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -965,7 +967,7 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
                     onClick={() => handleCarouselNav('next')}
                     aria-label="التالي"
                     title="التمرير للأمام"
-                    className="absolute top-1/2 -end-4 -translate-y-1/2 z-20 p-3 rounded-full bg-bg-midnight/90 border border-gold-primary/30 hover:border-gold-primary text-gold-primary shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 hidden sm:flex cursor-pointer"
+                    className="absolute top-1/2 -end-4 -translate-y-1/2 z-20 p-3 rounded-full glass-card-subtle hover:border-gold-primary text-gold-primary hover:scale-105 active:scale-95 transition-all duration-300 hidden sm:flex cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -983,7 +985,7 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
                 >
                   <div 
                     ref={tableWrapperRef} 
-                    className="custom-table-wrapper w-full max-h-[60vh] overflow-auto rounded-2xl border-2 border-gold-primary/50 bg-[#0F2342]/90 backdrop-blur-xl shadow-2xl" 
+                    className="custom-table-wrapper w-full max-h-[60vh] overflow-auto rounded-2xl glass-card-elevated border-gold-primary/45" 
                     dir="rtl"
                   >
                     <table className="w-full min-w-[59.375rem] text-start text-xs sm:text-sm table-auto border-collapse">
@@ -1074,9 +1076,10 @@ export default function PropertiesPageClient({ initialProperties }: PropertiesPa
           ) : (
             /* Empty state */
             <motion.div 
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-center py-16 bg-bg-royal/10 border border-border-gold/15 rounded-2xl max-w-md mx-auto shadow-2xl backdrop-blur-md"
+              transition={{ duration: shouldReduceMotion ? 0.05 : 0.35 }}
+              className="text-center py-16 glass-card rounded-2xl max-w-md mx-auto"
             >
               <Building className="w-12 h-12 text-text-muted mx-auto mb-4" />
               <h3 className="pf-type-h3 font-bold text-white font-el-messiri mb-2">لا توجد نتائج مطابقة</h3>

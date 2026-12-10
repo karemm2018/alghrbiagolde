@@ -24,7 +24,7 @@ function formatProjectUnitsSummary(project: Project): string {
 function FeaturedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
   const brochure = resolveProjectBrochure(project);
   return (
-    <div className="group relative w-full bg-[#081427]/88 backdrop-blur-xl rounded-2xl overflow-hidden border border-gold-primary/45 shadow-[0_18px_50px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-gold-primary/75 transition-all duration-500 mb-12">
+    <div className="group relative w-full glass-card-elevated glass-card-interactive rounded-2xl overflow-hidden mb-12">
       <div className="absolute top-0 start-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
@@ -158,7 +158,7 @@ function FeaturedProjectCard({ project, preloadMedia }: { project: Project; prel
 function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; preloadMedia: boolean }) {
   const brochure = resolveProjectBrochure(project);
   return (
-    <div className="group relative flex flex-col h-full bg-[#081427]/85 backdrop-blur-md rounded-2xl overflow-hidden border border-gold-primary/25 shadow-[0_12px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-500 hover:border-gold-primary/55 hover:bg-[#0B1B34]/90 hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
+    <div className="group relative flex flex-col h-full glass-card glass-card-interactive rounded-2xl overflow-hidden hover:-translate-y-1 w-[17.5rem] sm:w-[17.8125rem] md:w-[19.375rem] shrink-0">
       <div className="absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
 
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-deep">
@@ -240,10 +240,10 @@ function SimplifiedProjectCard({ project, preloadMedia }: { project: Project; pr
             <Link
               href={`/projects/${project.slug}`}
               prefetch={false}
-              className="py-2 px-5 min-w-[5.75rem] h-10 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri text-center whitespace-nowrap"
+              className="group/btn py-2 px-5 min-w-[5.75rem] h-10 text-sm font-bold btn-premium-gold flex items-center justify-center gap-2 cursor-pointer font-el-messiri text-center whitespace-nowrap"
             >
               <span>استعرض</span>
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:-translate-x-1" />
             </Link>
           </div>
         </div>
@@ -291,13 +291,13 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
   }, [projectsViewMode]);
 
   return (
-    <section ref={preloadRef} id="projects-section" data-pf-full-bleed className="bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 py-20">
+    <section ref={preloadRef} id="projects-section" data-pf-full-bleed className="relative overflow-x-clip glass-section-ambient-dark border-y border-border-gold/15 py-20">
       <div className="w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto">
-        <ScrollReveal className="text-center mb-12 sm:mb-16">
-          <span className="block text-xs font-semibold text-gold-primary uppercase">مشاريعنا العقارية الكبرى</span>
-          <h2 className="pf-type-h2 font-bold text-text-primary mt-1 liquid-gold-heading">مجتمعات سكنية متكاملة</h2>
+        <ScrollReveal stagger className="text-center mb-12 sm:mb-16">
+          <span data-pf-item className="block text-xs font-semibold text-gold-primary uppercase">مشاريعنا العقارية الكبرى</span>
+          <h2 data-pf-item className="pf-type-h2 font-bold text-text-primary mt-1 liquid-gold-heading">مجتمعات سكنية متكاملة</h2>
 
-          <div className="flex justify-center mt-6">
+          <div data-pf-item className="flex justify-center mt-6">
             <div className="flex items-center bg-bg-royal/40 border border-border-gold/15 rounded-lg p-1 shrink-0">
               <button
                 type="button"
@@ -326,7 +326,7 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
         </ScrollReveal>
 
         {projectsViewMode === 'table' ? (
-          <div ref={projectsTableRef} className="custom-table-wrapper w-full max-h-[60vh] overflow-auto rounded-2xl border-2 border-gold-primary/50 bg-[#0F2342]/90 backdrop-blur-xl shadow-2xl mb-12" dir="rtl">
+          <div ref={projectsTableRef} className="custom-table-wrapper w-full max-h-[60vh] overflow-auto rounded-2xl border-2 border-gold-primary/50 glass-card-elevated mb-12" dir="rtl">
             <table className="w-full min-w-[59.375rem] text-start text-xs sm:text-sm table-auto border-collapse" dir="rtl">
               <thead className="sticky top-0 z-20 shadow-md">
                 <tr className="border-b border-border-gold/30 text-gold-primary font-el-messiri bg-[#18325C]">
@@ -404,7 +404,11 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
           </div>
         ) : (
           <>
-            {featuredProject && <FeaturedProjectCard project={featuredProject} preloadMedia={preloadMedia} />}
+            {featuredProject && (
+              <ScrollReveal>
+                <FeaturedProjectCard project={featuredProject} preloadMedia={preloadMedia} />
+              </ScrollReveal>
+            )}
             {carouselProjects.length > 0 && (
               <InteractiveMarqueeCarousel
                 ariaLabel="المزيد من المشاريع العقارية"
@@ -423,7 +427,7 @@ export default function ProjectHighlightSection({ projects }: ProjectHighlightSe
         <div className="text-center mt-6">
           <Link
             href="/projects"
-            className="py-4 px-8 text-sm font-bold btn-premium-gold inline-flex items-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem]"
+            className="group py-4 px-8 text-sm font-bold btn-premium-gold inline-flex items-center gap-2 cursor-pointer font-el-messiri min-h-[2.75rem]"
           >
             <span>عرض جميع المشاريع العقارية</span>
             <ArrowLeft className="w-4 h-4 transition-transform duration-300 -translate-x-0.5 group-hover:-translate-x-1.5" />

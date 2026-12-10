@@ -78,11 +78,11 @@ export default function ComparePickerModal({
       aria-modal="true"
       aria-labelledby="compare-picker-title"
       dir="rtl"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#030710]/80 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#030710]/72 backdrop-blur-md pf-backdrop-in"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[84dvh] flex flex-col bg-[#081427] border border-gold-primary/45 rounded-2xl shadow-[0_32px_80px_rgba(0,0,0,0.85)] overflow-hidden"
+        className="w-full max-w-2xl max-h-[84dvh] flex flex-col glass-card-elevated pf-modal-in rounded-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -99,14 +99,14 @@ export default function ComparePickerModal({
             type="button"
             onClick={onClose}
             aria-label="إغلاق النافذة"
-            className="w-11 h-11 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
+            className="w-11 h-11 rounded-xl glass-card-subtle hover:border-gold-primary/60 text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Search Input */}
-        <div className="p-4 border-b border-white/10 bg-[#060D1A]">
+        <div className="p-4 border-b border-white/10 bg-[#060D1A]/55">
           <div className="relative">
             <Search className="w-4 h-4 text-gold-primary absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
@@ -115,7 +115,7 @@ export default function ComparePickerModal({
               onChange={(e) => setQuery(e.target.value)}
               placeholder={type === 'properties' ? 'ابحث باسم الوحدة أو الحي أو المشروع...' : 'ابحث باسم المشروع أو الحي...'}
               aria-label="البحث في القائمة"
-              className="w-full bg-[#0A182F] border border-gold-primary/30 focus:border-gold-light rounded-xl ps-12 pe-4 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none font-el-messiri"
+              className="w-full bg-[#0A182F]/65 backdrop-blur-md border border-gold-primary/35 focus:border-gold-light rounded-xl ps-12 pe-4 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none font-el-messiri"
             />
           </div>
         </div>
@@ -284,7 +284,7 @@ export default function ComparePickerModal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-white/10 bg-[#060D1A] flex justify-end">
+        <div className="p-4 border-t border-white/10 bg-[#060D1A]/55 flex justify-end">
           <button
             type="button"
             onClick={onClose}

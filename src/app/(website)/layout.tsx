@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer';
 import InquiryModal from '@/components/layout/InquiryModal';
 import FloatingContact from '@/components/layout/FloatingContact';
 import CompareFloatingDock from '@/components/compare/CompareFloatingDock';
+import ScrollRevealObserver from '@/components/ui/ScrollRevealObserver';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildOrganizationSchema } from '@/lib/schema';
 
@@ -18,6 +19,7 @@ export default function WebsiteLayout({
     <>
       {/* T10: Exactly ONE Organization structured-data node mounted site-wide */}
       <JsonLd data={buildOrganizationSchema()} />
+      <ScrollRevealObserver />
       <Navbar
         logo={
           <ServerImage

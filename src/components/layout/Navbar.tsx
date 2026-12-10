@@ -92,7 +92,7 @@ export default function Navbar({ logo }: NavbarProps) {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 liquid-glass-nav-pill rounded-xl transition-all duration-300"
+                    className="absolute inset-0 liquid-glass-nav-pill rounded-xl pf-backdrop-in transition-all duration-300"
                   />
                 )}
                 <Icon
@@ -147,7 +147,7 @@ export default function Navbar({ logo }: NavbarProps) {
       {/* Mobile Navigation Drawer Dropdown (Pure CSS transition — keeps framer-motion off initial bundle, T26) */}
       {showMobileMenu && (
         <div className="lg:hidden absolute top-full left-0 right-0 w-full mt-3 z-40 max-h-[75dvh] overflow-y-auto rounded-2xl animate-fade-in">
-          <div className="p-6 bg-[#071326]/92 backdrop-blur-2xl border border-gold-primary/30 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.82),inset_0_1px_1px_rgba(255,255,255,0.18)] flex flex-col gap-3">
+          <div className="p-6 glass-card-elevated bg-[#081427]/78 rounded-2xl flex flex-col gap-3">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               const Icon = link.icon;

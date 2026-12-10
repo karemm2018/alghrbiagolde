@@ -92,23 +92,20 @@ export default function TestimonialsSection() {
   const activeItem = TESTIMONIALS[currentTestimonialIndex];
 
   return (
-    <section className="relative w-full overflow-hidden py-20 bg-gradient-to-b from-bg-deep via-bg-navy to-bg-deep border-y border-border-gold/15 z-10" data-pf-full-bleed>
-      <div className="absolute top-0 end-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-br from-gold-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
-      <div className="absolute bottom-0 start-1/4 w-[31.25rem] h-[31.25rem] bg-gradient-to-tr from-brand-primary/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
-
+    <section className="relative w-full overflow-hidden py-20 glass-section-ambient-dark border-y border-border-gold/15 z-10" data-pf-full-bleed>
       <div className="relative w-full px-6 sm:px-8 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto z-10">
-        <ScrollReveal className="flex flex-col items-center text-center mb-12 sm:mb-16">
-          <span className="inline-block py-2 px-4 text-xs font-bold text-gold-primary bg-bg-royal/60 border border-border-gold/20 rounded-full uppercase mb-4">
+        <ScrollReveal stagger className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <span data-pf-item className="inline-block py-2 px-4 text-xs font-bold text-gold-primary bg-bg-royal/60 border border-border-gold/20 rounded-full uppercase mb-4">
             آراء عملائنا
           </span>
-          <h2 className="pf-type-h2 font-bold text-text-primary liquid-gold-heading leading-tight font-el-messiri">
+          <h2 data-pf-item className="pf-type-h2 font-bold text-text-primary liquid-gold-heading leading-tight font-el-messiri">
             تجارب عملائنا
           </h2>
         </ScrollReveal>
 
-        <div className="relative max-w-4xl mx-auto px-0 sm:px-12">
+        <ScrollReveal className="relative max-w-4xl mx-auto px-0 sm:px-12">
           <div
-            className="relative bg-[#081427]/88 backdrop-blur-2xl border border-gold-primary/45 rounded-2xl p-8 sm:p-12 md:p-16 shadow-[0_32px_72px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] hover:shadow-[0_40px_84px_rgba(201,169,110,0.16)] hover:-translate-y-1 transition-all duration-500 overflow-hidden text-center min-h-[23.75rem] sm:min-h-[21.25rem] flex flex-col justify-between cursor-pointer"
+            className="relative glass-card-elevated glass-card-interactive rounded-2xl p-8 sm:p-12 md:p-16 hover:scale-[1.01] hover:-translate-y-1 overflow-hidden text-center min-h-[23.75rem] sm:min-h-[21.25rem] flex flex-col justify-between cursor-pointer"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
@@ -123,7 +120,7 @@ export default function TestimonialsSection() {
 
             <div
               key={currentTestimonialIndex}
-              className="flex flex-col items-center justify-center flex-1 transition-opacity duration-300"
+              className="flex flex-col items-center justify-center flex-1 pf-slide-swap"
             >
               <div className="flex gap-1 text-gold-primary mb-6 drop-shadow-[0_2px_8px_rgba(201,169,110,0.45)]">
                 {[...Array(activeItem.rating)].map((_, i) => (
@@ -159,7 +156,7 @@ export default function TestimonialsSection() {
             <button
               type="button"
               onClick={handlePrev}
-              className="md:absolute md:top-1/2 md:-end-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full bg-bg-royal/80 backdrop-blur-md border border-border-gold/20 hover:border-gold-primary text-white hover:text-gold-primary flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer z-10 min-w-[2.75rem] min-h-[2.75rem]"
+              className="md:absolute md:top-1/2 md:-end-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full glass-card-subtle hover:border-gold-primary text-white hover:text-gold-primary flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer z-10 min-w-[2.75rem] min-h-[2.75rem]"
               aria-label="التقييم السابق"
             >
               <ChevronRight className="w-5 h-5" />
@@ -168,7 +165,7 @@ export default function TestimonialsSection() {
             <button
               type="button"
               onClick={handleNext}
-              className="md:absolute md:top-1/2 md:-start-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full bg-bg-royal/80 backdrop-blur-md border border-border-gold/20 hover:border-gold-primary text-white hover:text-gold-primary flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer z-10 min-w-[2.75rem] min-h-[2.75rem]"
+              className="md:absolute md:top-1/2 md:-start-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full glass-card-subtle hover:border-gold-primary text-white hover:text-gold-primary flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer z-10 min-w-[2.75rem] min-h-[2.75rem]"
               aria-label="التقييم التالي"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -199,7 +196,7 @@ export default function TestimonialsSection() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
