@@ -29,7 +29,7 @@ export default function AboutPageClient() {
   const shouldReduceMotion = useReducedMotion();
   const [activeTimelineYear, setActiveTimelineYear] = useState<number | null>(null);
   const statsRef = useRef<HTMLDivElement | null>(null);
-  const statsInView = useInView(statsRef, { once: true, margin: '0px 0px -18% 0px' });
+  const statsInView = useInView(statsRef, { once: true, amount: 'some' });
 
   // Unified deliberate luxury animation variants
   const fadeUpVariants = createFadeUpVariants(shouldReduceMotion);
@@ -122,7 +122,7 @@ export default function AboutPageClient() {
         <div className="absolute top-[8%] right-[8%] w-[37.5rem] h-[37.5rem] bg-gradient-to-br from-gold-primary/15 via-transparent to-transparent rounded-full blur-[140px] pointer-events-none -z-10" />
 
         {/* Hero Content Area - Optically Centered Vertically and Horizontally */}
-        <div className="relative z-20 text-center w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col items-center justify-center pt-20 pb-12 lg:pt-20 lg:pb-12">
+        <div className="relative z-20 text-center w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col items-center justify-center pt-20 pb-8 lg:pt-20 lg:pb-6">
           <motion.div
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -181,8 +181,8 @@ export default function AboutPageClient() {
             </Link>
           </motion.div>
 
-          {/* Liquid Glass Statistics Bar — Nested cleanly inside the dark Hero directly below CTA buttons */}
-          <div ref={statsRef} className="relative z-30 w-full mt-8 sm:mt-12">
+          {/* Liquid Glass Statistics Bar — Nested cleanly inside the dark Hero with generous spacing below CTAs */}
+          <div ref={statsRef} className="relative z-30 w-full mt-12 sm:mt-16 lg:mt-20">
             <motion.div
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 18 }}
               animate={{ opacity: 1, y: 0 }}
