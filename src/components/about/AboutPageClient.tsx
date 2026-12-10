@@ -122,7 +122,7 @@ export default function AboutPageClient() {
         <div className="absolute top-[8%] right-[8%] w-[37.5rem] h-[37.5rem] bg-gradient-to-br from-gold-primary/15 via-transparent to-transparent rounded-full blur-[140px] pointer-events-none -z-10" />
 
         {/* Hero Content Area - Optically Centered Vertically and Horizontally */}
-        <div className="relative z-20 text-center w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col items-center justify-center pt-20 pb-8">
+        <div className="relative z-20 text-center w-full px-4 sm:px-6 lg:px-0 lg:w-[var(--pf-framed-width)] mx-auto flex flex-col items-center justify-center pt-20 pb-12 lg:pt-20 lg:pb-12">
           <motion.div
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -180,75 +180,71 @@ export default function AboutPageClient() {
               <span>مشاريعنا العقارية</span>
             </Link>
           </motion.div>
+
+          {/* Liquid Glass Statistics Bar — Nested cleanly inside the dark Hero directly below CTA buttons */}
+          <div ref={statsRef} className="relative z-30 w-full mt-8 sm:mt-12">
+            <motion.div
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: shouldReduceMotion ? 0 : 0.5, duration: shouldReduceMotion ? 0.05 : 0.85, ease: LUXURY_EASE }}
+              className="liquid-glass-stats rounded-2xl relative overflow-hidden"
+            >
+              {/* Subtle luminous gold hairline on top edge */}
+              <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-gold-light/70 to-transparent pointer-events-none" />
+              
+              {/* Crisp Glass Grid with Visible Dividers on Mobile (2x2) and Desktop (4 cols) */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 relative z-10">
+                {/* Stat 1 */}
+                <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-b border-e border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
+                  <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
+                    {statsInView ? <CountUp end={15} duration={shouldReduceMotion ? 0.1 : 3.2} /> : 0}+
+                  </span>
+                  <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
+                    عاماً من الخبرة العقارية
+                  </span>
+                </div>
+
+                {/* Stat 2 */}
+                <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-b border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
+                  <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
+                    {statsInView ? <CountUp end={5} duration={shouldReduceMotion ? 0.1 : 3.2} /> : 0}K+
+                  </span>
+                  <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
+                    وحدة سكنية واستثمارية
+                  </span>
+                </div>
+
+                {/* Stat 3 */}
+                <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-e border-white/15 lg:border-e lg:border-gold-primary/25">
+                  <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
+                    {statsInView ? <CountUp end={2.5} decimals={1} duration={shouldReduceMotion ? 0.1 : 3.2} /> : '0.0'}B+
+                  </span>
+                  <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
+                    ريال حجم الاستثمارات
+                  </span>
+                </div>
+
+                {/* Stat 4 */}
+                <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6">
+                  <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
+                    {statsInView ? <CountUp end={98} duration={shouldReduceMotion ? 0.1 : 3.2} /> : 0}%
+                  </span>
+                  <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
+                    نسبة رضا وسعادة العملاء
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Seamless Dark Runway below 100dvh Hero so Stats Card straddles dark/light seam cleanly on scroll without peeking at y=0 */}
-      <div className="w-full h-[6.25rem] sm:h-[5.75rem] lg:h-[5.5rem] bg-[#060D1A]" aria-hidden="true" />
-
       {/* ----------------------------------------------------
-         2. Legacy & Identity Section (Our Story) with Scroll-Revealed Glass Statistics Card straddling seam
+         2. Legacy & Identity Section (Our Story)
          ---------------------------------------------------- */}
       <div className="bg-[#FAF8F5] bg-gradient-to-br from-[#FAF8F5] via-[#FFFFFF] to-[#F5EFE4] border-y border-slate-200/50 relative z-10">
-        
-        {/* 1.5. Floating Liquid Glass Statistics Card — straddles 50/50 across Dark & Light seam, reveals on scroll */}
-        <div ref={statsRef} className="relative z-30 w-[calc(100%-2rem)] lg:w-[var(--pf-framed-width)] mx-auto -mt-20 mb-4">
-          <motion.div
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-            animate={statsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-            transition={{ duration: shouldReduceMotion ? 0.05 : 1.1, ease: LUXURY_EASE }}
-            className="liquid-glass-stats rounded-2xl relative overflow-hidden"
-          >
-            {/* Subtle luminous gold hairline on top edge */}
-            <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-gold-light/70 to-transparent pointer-events-none" />
-            
-            {/* Crisp Glass Grid with Visible Dividers on Mobile (2x2) and Desktop (4 cols) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 relative z-10">
-              {/* Stat 1 */}
-              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-b border-e border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
-                <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  {statsInView ? <CountUp end={15} duration={shouldReduceMotion ? 0.1 : 3.2} /> : 0}+
-                </span>
-                <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
-                  عاماً من الخبرة العقارية
-                </span>
-              </div>
-
-              {/* Stat 2 */}
-              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-b border-white/15 lg:border-b-0 lg:border-e lg:border-gold-primary/25">
-                <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  {statsInView ? <CountUp end={5} duration={shouldReduceMotion ? 0.1 : 3.2} /> : 0}K+
-                </span>
-                <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
-                  وحدة سكنية واستثمارية
-                </span>
-              </div>
-
-              {/* Stat 3 */}
-              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6 border-e border-white/15 lg:border-e lg:border-gold-primary/25">
-                <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  {statsInView ? <CountUp end={2.5} decimals={1} duration={shouldReduceMotion ? 0.1 : 3.2} /> : '0.0'}B+
-                </span>
-                <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
-                  ريال حجم الاستثمارات
-                </span>
-              </div>
-
-              {/* Stat 4 */}
-              <div className="text-center flex flex-col items-center justify-center group cursor-default py-6 px-3 sm:py-8 sm:px-6">
-                <span className="block pf-type-h2 font-bold text-gold-light font-el-messiri tabular-nums leading-none mb-2 drop-shadow-[0_2px_12px_rgba(201,169,110,0.3)]">
-                  {statsInView ? <CountUp end={98} duration={shouldReduceMotion ? 0.1 : 3.2} /> : 0}%
-                </span>
-                <span className="block text-xs sm:text-base font-bold text-white/95 font-el-messiri">
-                  نسبة رضا وسعادة العملاء
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
         {/* Our Story section */}
-        <section className="relative w-full overflow-hidden pt-12 pb-20 glass-section-ambient-light" data-pf-full-bleed>
+        <section className="relative w-full overflow-hidden py-16 sm:py-20 glass-section-ambient-light" data-pf-full-bleed>
           {/* Soft Gold glows to enhance light theme luxury */}
           <div className="absolute top-10 left-1/4 w-[21.875rem] h-[21.875rem] bg-gold-primary/14 rounded-full blur-3xl -z-10 pointer-events-none" />
           
