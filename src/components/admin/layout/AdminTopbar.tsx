@@ -38,7 +38,8 @@ export default function AdminTopbar({
           alt="الغربية الذهبية"
           width={36}
           height={36}
-          className="rounded-lg shrink-0 object-contain"\n          style={{ width: 36, height: 36, maxWidth: 36, maxHeight: 36 }}
+          className="rounded-lg shrink-0 object-contain"
+          style={{ width: 36, height: 36, maxWidth: 36, maxHeight: 36 }}
           priority
         />
         <div className="flex flex-col min-w-0">
