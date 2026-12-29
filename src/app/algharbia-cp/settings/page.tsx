@@ -4,7 +4,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import AdminBreadcrumb from '../../../components/admin/layout/AdminBreadcrumb';
-import { uploadFile, deleteFile } from '../../../lib/supabase/storage';
+import { uploadFile } from '../../../lib/supabase/storage';
 import { compressImageToWebP } from '../../../lib/image';
 import { getSiteSettingsAdmin, saveSiteSettingsAdmin } from '@/app/actions/settings';
 import { SITE_CONFIG } from '@/lib/siteConfig';
@@ -104,18 +104,7 @@ export default function SettingsPage() {
     setUploadingIndex(index);
 
     try {
-      const oldUrl = sliderImages[index];
-      if (oldUrl && oldUrl.includes('/storage/')) {
-        const getStoragePathFromUrl = (url: string) => {
-          const match = url.match(/\/storage\/v1\/object\/public\/media\/(.+)$/);
-          return match && match[1] ? decodeURIComponent(match[1]) : null;
-        };
-        const oldPath = getStoragePathFromUrl(oldUrl);
-        if (oldPath) {
-          await deleteFile('media', oldPath);
-        }
-      }
-
+      // Keep the previous image available until settings are saved.
       const webpFile = await compressImageToWebP(file);
       const uniqueName = `hero-slider-${index}-${Date.now()}.webp`;
       const filePath = `settings/${uniqueName}`;

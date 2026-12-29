@@ -11,7 +11,6 @@ import {
   MessageCircle,
   Clock,
   CheckCircle2,
-  Eye,
   Filter,
   MessageSquareText,
   Trash2,
@@ -132,7 +131,8 @@ export default function SubmissionsPage() {
     return matchSearch && matchStatus && matchType;
   });
 
-  const selectedSubmission = submissions.find((s) => s.id === selectedId);
+  const selectedSubmission = filtered.find((s) => s.id === selectedId);
+  const toggleDesktopDetails = (id: string) => setSelectedId((current) => current === id ? null : id);
 
   return (
     <div>
@@ -187,9 +187,9 @@ export default function SubmissionsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-5">
         {/* Submissions List */}
-        <div className="xl:col-span-2">
+        <div className="min-w-0">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20 text-center neu-card">
               <Loader2 className="w-10 h-10 text-[var(--neu-gold)] animate-spin mb-3" />
@@ -214,13 +214,15 @@ export default function SubmissionsPage() {
                       <tr
                         key={sub.id}
                         className={`cursor-pointer ${selectedId === sub.id ? '!bg-[var(--neu-gold-glow)]' : ''}`}
-                        onClick={() => setSelectedId(sub.id)}
+                        onClick={() => toggleDesktopDetails(sub.id)}
                       >
                         <td>
-                          <div>
-                            <p className="font-semibold text-[var(--neu-text-heading)]">{sub.name}</p>
-                            <p className="text-xs text-[var(--neu-text-muted)] mt-0.5">{sub.subject}</p>
-                          </div>
+                          <button type="button" className="block w-full text-start focus-visible:outline-2 focus-visible:outline-[var(--neu-gold)] rounded-md"
+                            aria-expanded={selectedId === sub.id} aria-controls="submission-details"
+                            onClick={(event) => { event.stopPropagation(); toggleDesktopDetails(sub.id); }}>
+                            <span className="block font-semibold text-[var(--neu-text-heading)]">{sub.name}</span>
+                            <span className="block text-xs text-[var(--neu-text-muted)] mt-0.5">{sub.subject}</span>
+                          </button>
                         </td>
                         <td className="hidden sm:table-cell">
                           <span className="text-xs text-[var(--neu-text-secondary)]">{TYPE_MAP[sub.type]}</span>
@@ -368,7 +370,7 @@ export default function SubmissionsPage() {
 
                           <div>
                             <p className="text-xs text-[var(--neu-text-muted)] mb-1">محتوى الرسالة</p>
-                            <p className="text-xs text-[var(--neu-text-primary)] leading-relaxed neu-inset-sm rounded-xl p-3 bg-black/25">
+                            <p className="text-xs text-[var(--neu-text-primary)] leading-relaxed neu-inset-sm rounded-xl p-3 whitespace-pre-wrap break-words">
                               {sub.message}
                             </p>
                           </div>
@@ -448,13 +450,15 @@ export default function SubmissionsPage() {
           )}
         </div>
 
-        {/* Detail Panel */}
-        <div className="hidden xl:block">
-          {selectedSubmission ? (
-            <div className="neu-card sticky top-[calc(var(--topbar-height)+28px)]">
-              <h3 className="text-lg font-bold text-[var(--neu-text-heading)] mb-4">تفاصيل الاستفسار</h3>
+        {/* Full-width selected details below the desktop table */}
+        {selectedSubmission && (
+          <section id="submission-details" aria-label="تفاصيل الاستفسار" className="hidden md:block neu-card min-w-0">
+              <div className="flex items-center justify-between gap-3 mb-5">
+                <h3 className="text-lg font-bold text-[var(--neu-text-heading)]">تفاصيل الاستفسار</h3>
+                <button type="button" className="neu-btn neu-btn-secondary neu-btn-sm" onClick={() => setSelectedId(null)}>إغلاق التفاصيل</button>
+              </div>
 
-              <div className="space-y-4">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-5">
                 <div>
                   <p className="text-xs text-[var(--neu-text-muted)] mb-1">الاسم</p>
                   <p className="font-semibold text-[var(--neu-text-heading)]">{selectedSubmission.name}</p>
@@ -468,7 +472,7 @@ export default function SubmissionsPage() {
                 {selectedSubmission.email && (
                   <div>
                     <p className="text-xs text-[var(--neu-text-muted)] mb-1">البريد الإلكتروني</p>
-                    <a href={`mailto:${selectedSubmission.email}`} className="text-sm text-[var(--neu-text-secondary)] hover:text-[var(--neu-gold)]" dir="ltr">
+                    <a href={`mailto:${selectedSubmission.email}`} className="text-sm text-[var(--neu-text-secondary)] hover:text-[var(--neu-gold)] break-all" dir="ltr">
                       {selectedSubmission.email}
                     </a>
                   </div>
@@ -483,15 +487,15 @@ export default function SubmissionsPage() {
                     {selectedSubmission.resident_type === 'citizen' ? 'مواطن' : 'مقيم'}
                   </p>
                 </div>
-                <div>
-                  <p className="text-xs text-[var(--neu-text-muted)] mb-1">الرسالة</p>
-                  <p className="text-sm text-[var(--neu-text-primary)] leading-relaxed neu-inset-sm rounded-xl p-3">
+                <div className="col-span-full min-w-0">
+                  <p className="text-sm font-semibold text-[var(--neu-text-secondary)] mb-2">الرسالة</p>
+                  <p className="text-base text-[var(--neu-text-primary)] leading-relaxed neu-inset-sm rounded-xl p-4 whitespace-pre-wrap break-words">
                     {selectedSubmission.message}
                   </p>
                 </div>
 
                 {/* Status Change */}
-                <div>
+                <div className="col-span-full">
                   <p className="text-xs text-[var(--neu-text-muted)] mb-2">تغيير الحالة</p>
                   <div className="flex gap-2">
                     {(['new', 'reviewed', 'closed'] as const).map((s) => (
@@ -512,7 +516,7 @@ export default function SubmissionsPage() {
                 </div>
 
                 {/* Admin Notes */}
-                <div>
+                <div className="col-span-full">
                   <p className="text-xs text-[var(--neu-text-muted)] mb-2">ملاحظات إدارية</p>
                   <textarea
                     placeholder="أضف ملاحظاتك هنا..."
@@ -524,7 +528,7 @@ export default function SubmissionsPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex gap-2 pt-2">
+                <div className="col-span-full flex gap-2 pt-2">
                   <a
                     href={`https://wa.me/966${selectedSubmission.phone.replace(/^0/, '')}`}
                     target="_blank"
@@ -543,14 +547,8 @@ export default function SubmissionsPage() {
                   </a>
                 </div>
               </div>
-            </div>
-          ) : (
-            <div className="neu-card flex flex-col items-center justify-center py-16 text-center sticky top-[calc(var(--topbar-height)+28px)]">
-              <Eye className="w-10 h-10 text-[var(--neu-text-muted)] mb-3 opacity-30" />
-              <p className="text-sm text-[var(--neu-text-muted)]">اختر استفساراً لعرض التفاصيل</p>
-            </div>
-          )}
-        </div>
+          </section>
+        )}
       </div>
 
       {/* Custom Neumorphic Delete Confirmation Modal */}

@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Media is prepared before upload; serve the stored image directly.
+    unoptimized: true,
     minimumCacheTTL: 2678400, // 31 days — eliminates max-age=0 revalidation on repeat visits (T27)
     remotePatterns: [
       {

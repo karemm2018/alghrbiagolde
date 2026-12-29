@@ -1245,12 +1245,12 @@
    Keep the dark theme's existing palette and soft depth intact.
    ------------------------------------------------------------ */
 :root:not([data-theme="dark"]) {
-  --neu-base: #FAFBFC;
+  --neu-base: #F5F7F9;
   --neu-raised: #FFFFFF;
   --neu-depressed: #F3F5F7;
   --neu-surface: #EEF1F4;
-  --neu-shell: #E5E7EB;
-  --neu-border: #D4DAE2;
+  --neu-shell: #DDE2E8;
+  --neu-border: #B9C3D0;
   --neu-border-gold: rgba(138, 104, 46, 0.22);
 
   /* No white highlights: even less common controls remain free of halos. */
@@ -1264,15 +1264,15 @@
   --neu-elevation-overlay: 0 10px 28px rgba(25, 31, 40, 0.14);
 
   /* Deeper gold stays readable on white; primary buttons use a lighter fill. */
-  --neu-gold: #8A682E;
+  --neu-gold: #785820;
   --neu-gold-light: #D9BD80;
   --neu-gold-warm: #B58C4A;
   --neu-gold-deep: #805B23;
   --neu-gold-glow: rgba(138, 104, 46, 0.08);
   --neu-gold-glow-strong: rgba(138, 104, 46, 0.16);
-  --neu-text-primary: #192C43;
-  --neu-text-secondary: #405168;
-  --neu-text-muted: #5C6776;
+  --neu-text-primary: #14273E;
+  --neu-text-secondary: #34465A;
+  --neu-text-muted: #46566A;
   --neu-text-heading: #102139;
 
   --neu-success: #1B7A4A;
@@ -1334,7 +1334,7 @@
 
 :root:not([data-theme="dark"]) .sidebar-nav-item.active {
   color: var(--neu-text-heading);
-  background: #F6F7F9;
+  background: #FFFFFF;
   box-shadow: inset 0 0 0 1px rgba(25, 44, 67, 0.14);
 }
 
@@ -1374,7 +1374,7 @@
 }
 
 :root:not([data-theme="dark"]) .neu-table td {
-  border-bottom-color: #E5E9EE;
+  border-bottom-color: var(--neu-border);
 }
 
 :root:not([data-theme="dark"]) .neu-table tbody tr:hover {
@@ -1417,4 +1417,21 @@
   :root:not([data-theme="dark"]) .admin-sidebar.collapsed .sidebar-logout-btn:hover {
     box-shadow: var(--neu-elevation-hover) !important;
   }
+}
+
+
+/* Keep the light dashboard scrollbars neutral instead of inheriting the public navy scrollbars. */
+:root:not([data-theme="dark"]):has(.admin-layout),
+:root:not([data-theme="dark"]) .admin-layout * {
+  scrollbar-width: thin;
+  scrollbar-color: #7B8899 #E9EDF2;
+}
+:root:not([data-theme="dark"]):has(.admin-layout)::-webkit-scrollbar-track,
+:root:not([data-theme="dark"]) .admin-layout ::-webkit-scrollbar-track {
+  background: #E9EDF2;
+}
+:root:not([data-theme="dark"]):has(.admin-layout)::-webkit-scrollbar-thumb,
+:root:not([data-theme="dark"]) .admin-layout ::-webkit-scrollbar-thumb {
+  background: #7B8899;
+  border-radius: 6px;
 }

@@ -136,12 +136,7 @@ const getStoragePathFromUrl = (url: string) => {
 
     setUploadingHero(true);
     try {
-      if (heroImage) {
-        const oldPath = getStoragePathFromUrl(heroImage);
-        if (oldPath) {
-          await deleteFile('media', oldPath);
-        }
-      }
+      // Preserve the prior image if conversion, upload, or saving the form fails.
       // Compress to WebP
       const compressedFile = await compressImageToWebP(file);
       

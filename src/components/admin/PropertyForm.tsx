@@ -295,12 +295,7 @@ const getStoragePathFromUrl = (url: string) => {
     setError('');
 
     try {
-      if (thumbnail) {
-        const oldPath = getStoragePathFromUrl(thumbnail);
-        if (oldPath) {
-          await deleteFile('media', oldPath);
-        }
-      }
+      // Preserve the prior image if conversion, upload, or saving the form fails.
       const webpFile = await compressImageToWebP(file);
       const uniqueName = `thumbnail-${Date.now()}.webp`;
       const filePath = `properties/${uniqueName}`;

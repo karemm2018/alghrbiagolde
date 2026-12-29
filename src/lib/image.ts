@@ -1,49 +1,41 @@
-// src/lib/image.ts
-
-// Helper to compress and convert to WebP in browser using Canvas
+// Convert photos to WebP once in the dashboard before upload.
 export async function compressImageToWebP(file: File, quality = 0.8): Promise<File> {
+  if (!file.size) throw new Error('Image file is empty.');
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.readAsDataURL(file);
     reader.onload = (event) => {
       const img = window.document.createElement('img');
-      img.src = event.target?.result as string;
       img.onload = () => {
         const canvas = window.document.createElement('canvas');
         const MAX_WIDTH = 1920;
-        let width = img.width;
-        let height = img.height;
-
+        let width = img.naturalWidth;
+        let height = img.naturalHeight;
+        if (!width || !height) return reject(new Error('Invalid image dimensions.'));
         if (width > MAX_WIDTH) {
-          height = Math.round((height * MAX_WIDTH) / width);
+          height = Math.max(1, Math.round((height * MAX_WIDTH) / width));
           width = MAX_WIDTH;
         }
-
         canvas.width = width;
         canvas.height = height;
-
         const ctx = canvas.getContext('2d');
-        ctx?.drawImage(img, 0, 0, width, height);
-
-        canvas.toBlob(
-          (blob) => {
-            if (blob) {
-              const newFileName = file.name.replace(/\.[^/.]+$/, '') + '.webp';
-              const compressedFile = new File([blob], newFileName, {
-                type: 'image/webp',
-                lastModified: Date.now(),
-              });
-              resolve(compressedFile);
-            } else {
-              reject(new Error('Image conversion to WebP failed.'));
+        if (!ctx) return reject(new Error('Unable to initialize image canvas.'));
+        try {
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob((blob) => {
+            if (!blob?.size || blob.type !== 'image/webp') {
+              return reject(new Error('Image conversion to WebP failed.'));
             }
-          },
-          'image/webp',
-          quality
-        );
+            const newFileName = file.name.replace(/\.[^/.]+$/, '') + '.webp';
+            resolve(new File([blob], newFileName, { type: 'image/webp', lastModified: Date.now() }));
+          }, 'image/webp', quality);
+        } catch (error) {
+          reject(error);
+        }
       };
-      img.onerror = (err) => reject(err);
+      img.onerror = () => reject(new Error('Failed to load image.'));
+      img.src = event.target?.result as string;
     };
-    reader.onerror = (err) => reject(err);
+    reader.onerror = () => reject(new Error('Failed to read image file.'));
+    reader.readAsDataURL(file);
   });
 }
